@@ -59,7 +59,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onSelectSubservice }) => {
           {/* LEFT: JUSTDIRECT AI Logo & Name - Prominent Enterprise Sizing */}
           <a
             href="#"
-            className="flex items-center gap-3 group focus:outline-none"
+            className="flex items-center gap-3 group focus:outline-none shrink-0"
           >
             <div className="relative flex items-center h-10 sm:h-11 md:h-12 w-auto">
               <Image
@@ -74,18 +74,18 @@ export const Navbar: React.FC<NavbarProps> = ({ onSelectSubservice }) => {
           </a>
 
           {/* CENTER: Exact Navigation Links - Clean, Centered, Symmetrical */}
-          <nav className="hidden xl:flex items-center gap-1.5">
+          <nav className="hidden xl:flex items-center gap-0.5 2xl:gap-1.5">
             {navLinks.map((link) => {
               if (link.isMegaMenu) {
                 return (
                   <div
                     key={link.label}
-                    className="relative"
+                    className="relative shrink-0"
                     onMouseEnter={() => setIsServicesOpen(true)}
                   >
                     <button
                       onClick={() => setIsServicesOpen((prev) => !prev)}
-                      className={`px-3.5 py-2 rounded-lg text-[13.5px] font-semibold transition-all flex items-center gap-1.5 ${
+                      className={`px-2.5 2xl:px-3.5 py-2 rounded-lg text-[13px] 2xl:text-[13.5px] font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 ${
                         isServicesOpen
                           ? "text-primaryGreen bg-paleMint/70"
                           : "text-forest hover:text-primaryGreen hover:bg-lightGreen/70"
@@ -106,7 +106,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onSelectSubservice }) => {
                 <a
                   key={link.label}
                   href={link.href}
-                  className="px-3.5 py-2 rounded-lg text-[13.5px] font-semibold text-forest hover:text-primaryGreen hover:bg-lightGreen/70 transition-colors"
+                  className="px-2.5 2xl:px-3.5 py-2 rounded-lg text-[13px] 2xl:text-[13.5px] font-semibold whitespace-nowrap text-forest hover:text-primaryGreen hover:bg-lightGreen/70 transition-colors"
                 >
                   {link.label}
                 </a>
@@ -119,33 +119,33 @@ export const Navbar: React.FC<NavbarProps> = ({ onSelectSubservice }) => {
             <button
               onClick={() => setIsServicesOpen((prev) => !prev)}
               onMouseEnter={() => setIsServicesOpen(true)}
-              className="px-3 py-2 rounded-lg text-xs sm:text-[13px] font-semibold text-forest hover:text-primaryGreen hover:bg-lightGreen/70 flex items-center gap-1"
+              className="px-3 py-2 rounded-lg text-xs sm:text-[13px] font-semibold whitespace-nowrap text-forest hover:text-primaryGreen hover:bg-lightGreen/70 flex items-center gap-1"
             >
               <span>Services</span>
               <ChevronDown className="w-3.5 h-3.5" />
             </button>
-            <a href="#philosophy" className="px-3 py-2 rounded-lg text-xs sm:text-[13px] font-semibold text-forest hover:text-primaryGreen">
+            <a href="#philosophy" className="px-3 py-2 rounded-lg text-xs sm:text-[13px] font-semibold whitespace-nowrap text-forest hover:text-primaryGreen">
               Philosophy
             </a>
-            <a href="#industries" className="px-3 py-2 rounded-lg text-xs sm:text-[13px] font-semibold text-forest hover:text-primaryGreen">
+            <a href="#industries" className="px-3 py-2 rounded-lg text-xs sm:text-[13px] font-semibold whitespace-nowrap text-forest hover:text-primaryGreen">
               Industries
             </a>
-            <a href="#technologies" className="px-3 py-2 rounded-lg text-xs sm:text-[13px] font-semibold text-forest hover:text-primaryGreen">
+            <a href="#technologies" className="px-3 py-2 rounded-lg text-xs sm:text-[13px] font-semibold whitespace-nowrap text-forest hover:text-primaryGreen">
               Tech
             </a>
-            <a href="#about" className="px-3 py-2 rounded-lg text-xs sm:text-[13px] font-semibold text-forest hover:text-primaryGreen">
+            <a href="#about" className="px-3 py-2 rounded-lg text-xs sm:text-[13px] font-semibold whitespace-nowrap text-forest hover:text-primaryGreen">
               About
             </a>
           </nav>
 
           {/* RIGHT: Primary CTA Button "LET'S BUILD TOGETHER" */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 shrink-0">
             <a
               href="#contact"
-              className="px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl text-xs sm:text-[13.5px] font-bold text-white bg-darkEmerald hover:bg-darkEmerald-hover shadow-sm hover:shadow-card hover:scale-[1.02] transition-all duration-200 flex items-center gap-2 group active:scale-95"
+              className="px-4 py-2.5 sm:px-5 sm:py-2.5 rounded-xl text-xs sm:text-[13px] font-bold whitespace-nowrap text-white bg-darkEmerald hover:bg-darkEmerald-hover shadow-sm hover:shadow-card hover:scale-[1.02] transition-all duration-200 flex items-center gap-2 group active:scale-95"
             >
               <span>LET&apos;S BUILD TOGETHER</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="w-3.5 h-3.5 shrink-0 group-hover:translate-x-1 transition-transform" />
             </a>
 
             {/* Mobile Menu Toggle */}

@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import {
   ArrowRight,
@@ -12,10 +12,48 @@ import {
   Sparkles,
   PhoneCall,
   CheckCircle2,
+  X,
+  ShieldCheck,
 } from "lucide-react";
 import { SERVICE_CATEGORIES } from "@/data/servicesData";
 
+type PolicyKey = "privacy" | "terms" | "ai-charter";
+
+const POLICIES: Record<
+  PolicyKey,
+  { title: string; subtitle: string; points: string[] }
+> = {
+  privacy: {
+    title: "Privacy Policy",
+    subtitle: "Enterprise Data Confidentiality & Zero-Retention Principles",
+    points: [
+      "Client inquiry details submitted through Justdirect AI are used strictly for technical scoping and discovery coordination.",
+      "Enterprise model pipelines are architected with strict tenant isolation and zero public model training on proprietary customer data.",
+      "Systems are engineered to align with SOC2 Type II, HIPAA, and GDPR data governance controls.",
+    ],
+  },
+  terms: {
+    title: "Terms & Conditions",
+    subtitle: "Engagement Governance & Intellectual Property",
+    points: [
+      "All custom software, model weights fine-tuned on client IP, and infrastructure templates built under statement of work remain client-owned upon delivery.",
+      "Production engagements operate under mutually agreed Service Level Agreements (SLAs) and security review gates.",
+      "Architecture concepts and interactive previews on this portal are provided for informational and evaluation purposes.",
+    ],
+  },
+  "ai-charter": {
+    title: "Responsible AI Charter",
+    subtitle: "Deterministic Safety, Auditability & Human Oversight",
+    points: [
+      "We prioritize deterministic guardrails, structured validation, and human-in-the-loop escalation paths for mission-critical workflows.",
+      "Every autonomous agent system includes continuous telemetry, traceability logs, and automated hallucination monitoring.",
+      "Bias evaluation, explainability, and fail-safe rollback policies are built directly into our engineering lifecycle.",
+    ],
+  },
+};
+
 export const Footer: React.FC = () => {
+  const [activePolicy, setActivePolicy] = useState<PolicyKey | null>(null);
   return (
     <footer className="bg-forest text-white pt-20 pb-12 border-t border-forest-light relative overflow-hidden">
       {/* Subtle Circuit Lighting Overlay */}
@@ -82,7 +120,7 @@ export const Footer: React.FC = () => {
                 <Linkedin className="w-4 h-4" />
               </a>
               <a
-                href="https://github.com"
+                href="https://github.com/sshivomshi/Justdirect-AI"
                 target="_blank"
                 rel="noreferrer"
                 className="w-9 h-9 rounded-lg bg-white/10 hover:bg-brightEmerald hover:text-forest flex items-center justify-center text-gray-300 transition-colors"
@@ -215,19 +253,87 @@ export const Footer: React.FC = () => {
           <div>
             © {new Date().getFullYear()} JUSTDIRECT AI. All rights reserved.
           </div>
-          <div className="flex items-center gap-6">
-            <a href="#" className="hover:text-brightEmerald transition-colors">
+          <div className="flex flex-wrap items-center justify-center gap-6">
+            <button
+              type="button"
+              onClick={() => setActivePolicy("privacy")}
+              className="hover:text-brightEmerald transition-colors"
+            >
               Privacy Policy
-            </a>
-            <a href="#" className="hover:text-brightEmerald transition-colors">
-              Terms & Conditions
-            </a>
-            <a href="#" className="hover:text-brightEmerald transition-colors">
+            </button>
+            <button
+              type="button"
+              onClick={() => setActivePolicy("terms")}
+              className="hover:text-brightEmerald transition-colors"
+            >
+              Terms &amp; Conditions
+            </button>
+            <button
+              type="button"
+              onClick={() => setActivePolicy("ai-charter")}
+              className="hover:text-brightEmerald transition-colors"
+            >
               Responsible AI Charter
-            </a>
+            </button>
           </div>
         </div>
       </div>
+
+      {/* Policy Information Modal */}
+      {activePolicy && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 backdrop-blur-sm p-4"
+          onClick={() => setActivePolicy(null)}
+        >
+          <div
+            className="w-full max-w-lg rounded-2xl bg-white text-forest border border-[#D8EDE2] shadow-2xl p-6 sm:p-7 space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4 border-b border-[#D8EDE2] pb-4">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-xl bg-paleMint border border-mint flex items-center justify-center text-primaryGreen shrink-0">
+                  <ShieldCheck className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="text-lg font-heading font-extrabold text-forest">
+                    {POLICIES[activePolicy].title}
+                  </h3>
+                  <p className="text-xs text-bodyText">
+                    {POLICIES[activePolicy].subtitle}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActivePolicy(null)}
+                className="p-1.5 rounded-lg text-bodyText hover:text-forest hover:bg-paleMint transition-colors"
+                aria-label="Close policy dialog"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <ul className="space-y-3 text-sm text-bodyText leading-relaxed">
+              {POLICIES[activePolicy].points.map((point) => (
+                <li key={point} className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-primaryGreen shrink-0 mt-0.5" />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="pt-2 flex justify-end">
+              <button
+                type="button"
+                onClick={() => setActivePolicy(null)}
+                className="px-4 py-2 rounded-xl bg-darkEmerald text-white text-xs font-bold hover:bg-darkEmerald-hover transition-colors"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </footer>
   );
 };
