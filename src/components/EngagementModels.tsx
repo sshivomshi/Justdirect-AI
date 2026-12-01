@@ -12,8 +12,8 @@ export const EngagementModels: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4 mb-10 md:mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-paleMint text-darkEmerald text-xs font-bold tracking-wider uppercase border border-mint/60">
-            <Sparkles className="w-3.5 h-3.5 text-primaryGreen" />
+          <div className="theme-pill">
+            <Sparkles className="w-3.5 h-3.5 text-[var(--color-emerald)]" />
             <span>Collaboration Frameworks</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-extrabold text-forest tracking-tight">
@@ -36,10 +36,10 @@ export const EngagementModels: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.15 }}
-                className={`relative rounded-2xl p-8 flex flex-col justify-between transition-all duration-300 backdrop-blur-md ${
+                className={`relative rounded-[20px] p-8 flex flex-col justify-between transition-all duration-300 backdrop-blur-md ${
                   isPopular
-                    ? "bg-[#E6F6EE]/85 border-2 border-primaryGreen shadow-card-hover ring-1 ring-primaryGreen/20"
-                    : "bg-white/75 hover:bg-white/95 border border-[#D8EDE2] hover:border-[#35B979] hover:shadow-card"
+                    ? "bg-gradient-to-br from-[#F2FBF6]/95 via-[#E4F6EC]/92 to-[#D0EDE0]/90 border-2 border-[#079568] shadow-card-hover ring-1 ring-[#079568]/20"
+                    : "theme-card"
                 }`}
               >
                 {/* Popular Badge */}

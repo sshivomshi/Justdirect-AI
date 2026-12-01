@@ -15,8 +15,8 @@ export const DevelopmentProcess: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4 mb-10 md:mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-paleMint text-darkEmerald text-xs font-bold tracking-wider uppercase border border-mint/60">
-            <Sparkles className="w-3.5 h-3.5 text-primaryGreen" />
+          <div className="theme-pill">
+            <Sparkles className="w-3.5 h-3.5 text-[var(--color-emerald)]" />
             <span>Structured Methodology</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-extrabold text-forest tracking-tight">
@@ -79,7 +79,7 @@ export const DevelopmentProcess: React.FC = () => {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3 }}
-          className="bg-white/75 backdrop-blur-md rounded-2xl border border-[#D8EDE2] p-8 sm:p-10 shadow-card max-w-4xl mx-auto"
+          className="rounded-2xl border border-[#BCE3CE] bg-gradient-to-br from-white/95 via-[#F2FBF6]/90 to-[#E3F5EC]/88 backdrop-blur-md p-8 sm:p-10 shadow-card max-w-4xl mx-auto"
         >
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-mint/60 pb-6 mb-6">
             <div className="flex items-center gap-4">

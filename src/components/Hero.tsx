@@ -7,12 +7,12 @@ import { HeroVideo } from "./HeroVideo";
 
 export const Hero: React.FC = () => {
   return (
-    <section className="theme-section relative pt-28 pb-10 md:pt-32 md:pb-12 overflow-hidden bg-transparent">
-      {/* Background Tech Circuit Grid */}
-      <div className="absolute inset-0 bg-tech-grid opacity-25 pointer-events-none" />
+    <section className="theme-section relative pt-24 pb-10 md:pt-28 md:pb-12 overflow-hidden bg-transparent">
+      {/* Subtle Ambient Hero Backdrop Accent */}
+      <div className="absolute inset-0 bg-tech-grid opacity-20 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-8 min-h-[520px]">
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-8 min-h-[480px]">
           {/* LEFT COLUMN: 48% Width for Text and CTAs */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -20,16 +20,12 @@ export const Hero: React.FC = () => {
             transition={{ duration: 0.6, ease: "easeOut" }}
             className="w-full lg:w-[48%] space-y-6 text-left"
           >
-            {/* Small Introductory Badge */}
-            <div className="theme-pill inline-flex items-center gap-2 px-3.5 py-1.5 shadow-xs">
-              <span className="w-2 h-2 rounded-full bg-[var(--color-emerald)] animate-ping" />
-              <span>INTELLIGENCE ENGINEERED, POSSIBILITIES UNLOCKED.</span>
-            </div>
-
             {/* Main Headline */}
-            <h1 className="text-4xl sm:text-5xl xl:text-6xl font-heading font-extrabold text-[var(--color-deep-green)] leading-[1.12] tracking-tight">
+            <h1 className="text-4xl sm:text-5xl xl:text-[3.6rem] font-heading font-extrabold text-[var(--color-deep-green)] leading-[1.1] tracking-tight">
               Organic Growth. <br />
-              <span className="text-[var(--color-emerald)]">Powered by Autonomous AI.</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#079568] via-[#0B875B] to-[#065F46]">
+                Powered by Autonomous AI.
+              </span>
             </h1>
 
             {/* Description */}
@@ -60,7 +56,7 @@ export const Hero: React.FC = () => {
             </div>
 
             {/* Subtle Enterprise Trust Badges */}
-            <div className="pt-6 border-t border-[var(--border-color)] flex items-center gap-6 text-xs text-[var(--text-secondary)] font-medium">
+            <div className="pt-6 border-t border-[var(--border-color)] flex flex-wrap items-center gap-6 text-xs text-[var(--text-secondary)] font-semibold">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-[var(--color-emerald)]" />
                 <span>Enterprise SLA Guarantee</span>

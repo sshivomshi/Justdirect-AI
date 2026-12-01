@@ -87,44 +87,44 @@ export function GlobalBackground() {
       className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
       style={{
         background:
-          "linear-gradient(180deg, #EDFAF3 0%, #E2F6EC 42%, #D7F2E3 78%, #E4F6ED 100%)",
+          "linear-gradient(180deg, #F3FBF7 0%, #E7F6EE 36%, #DCF1E5 72%, #E9F7F0 100%)",
       }}
     >
-      {/* 1. Soft Light-Green Ambient Light from Top */}
+      {/* 1. Luminous Pearl-to-Mint Hero Spotlight for Clean Editorial Contrast */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 100% 70% at 50% -10%, rgba(167, 243, 208, 0.45) 0%, rgba(209, 250, 229, 0.35) 45%, transparent 80%)",
+            "radial-gradient(ellipse 90% 58% at 50% 0%, rgba(255, 255, 255, 0.72) 0%, rgba(236, 250, 243, 0.45) 48%, transparent 82%)",
         }}
       />
 
-      {/* 2. Gentle Luminous Light-Green Sheen */}
+      {/* 2. Balanced Light-Green Atmospheric Depth */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(circle 800px at 15% 40%, rgba(186, 242, 216, 0.35) 0%, transparent 70%), radial-gradient(circle 850px at 85% 70%, rgba(167, 243, 208, 0.35) 0%, transparent 70%)",
+            "radial-gradient(circle 850px at 14% 42%, rgba(186, 242, 216, 0.28) 0%, transparent 72%), radial-gradient(circle 900px at 86% 74%, rgba(167, 243, 208, 0.30) 0%, transparent 72%)",
         }}
       />
 
-      {/* 3. Subtle Architectural Grid Overlay */}
+      {/* 3. Whisper-Subtle Architectural Grid Overlay */}
       <div
-        className="absolute inset-0 opacity-30"
+        className="absolute inset-0 opacity-25"
         style={{
           backgroundImage:
-            "linear-gradient(to right, rgba(14, 58, 38, 0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(14, 58, 38, 0.035) 1px, transparent 1px)",
+            "linear-gradient(to right, rgba(6, 63, 48, 0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(6, 63, 48, 0.03) 1px, transparent 1px)",
           backgroundSize: "48px 48px",
         }}
       />
 
-      {/* 4. Patch 1: Top-Right Soft Light-Mint Drift */}
+      {/* 4. Patch 1: Top-Right Soft Botanical Mint Glow */}
       <div
         ref={patch1Ref}
         className="absolute -top-20 right-[-8%] h-[44rem] w-[44rem] rounded-full blur-3xl will-change-transform"
         style={{
           background:
-            "radial-gradient(circle at 45% 45%, rgba(110, 231, 183, 0.28), rgba(167, 243, 208, 0.22) 50%, transparent 75%)",
+            "radial-gradient(circle at 45% 45%, rgba(110, 231, 183, 0.22), rgba(167, 243, 208, 0.16) 52%, transparent 76%)",
         }}
       />
 
@@ -134,17 +134,17 @@ export function GlobalBackground() {
         className="absolute top-[18%] -left-24 h-[40rem] w-[40rem] rounded-full blur-3xl will-change-transform"
         style={{
           background:
-            "radial-gradient(circle at 50% 50%, rgba(167, 243, 208, 0.32), rgba(209, 250, 229, 0.25) 55%, transparent 78%)",
+            "radial-gradient(circle at 50% 50%, rgba(167, 243, 208, 0.26), rgba(209, 250, 229, 0.22) 55%, transparent 78%)",
         }}
       />
 
-      {/* 6. Patch 3: Mid-Page Gentle Light-Green Bloom */}
+      {/* 6. Patch 3: Mid-Page Gentle Sage Bloom */}
       <div
         ref={patch3Ref}
         className="absolute top-[48%] right-[4%] h-[42rem] w-[46rem] rounded-full blur-3xl will-change-transform"
         style={{
           background:
-            "radial-gradient(ellipse at 50% 50%, rgba(110, 231, 183, 0.26), rgba(186, 242, 216, 0.24) 52%, transparent 75%)",
+            "radial-gradient(ellipse at 50% 50%, rgba(16, 185, 129, 0.14), rgba(186, 242, 216, 0.22) 52%, transparent 75%)",
         }}
       />
 
@@ -154,7 +154,7 @@ export function GlobalBackground() {
         className="absolute bottom-[-8%] left-[6%] h-[42rem] w-[42rem] rounded-full blur-3xl will-change-transform"
         style={{
           background:
-            "radial-gradient(circle at 45% 55%, rgba(167, 243, 208, 0.28), rgba(209, 250, 229, 0.24) 55%, transparent 78%)",
+            "radial-gradient(circle at 45% 55%, rgba(167, 243, 208, 0.24), rgba(209, 250, 229, 0.20) 55%, transparent 78%)",
         }}
       />
 
@@ -164,7 +164,7 @@ export function GlobalBackground() {
         className="absolute top-[70%] right-[20%] h-[40rem] w-[40rem] rounded-full blur-3xl will-change-transform"
         style={{
           background:
-            "radial-gradient(circle at 50% 50%, rgba(110, 231, 183, 0.25), rgba(167, 243, 208, 0.22) 55%, transparent 76%)",
+            "radial-gradient(circle at 50% 50%, rgba(110, 231, 183, 0.18), rgba(167, 243, 208, 0.20) 55%, transparent 76%)",
         }}
       />
     </div>

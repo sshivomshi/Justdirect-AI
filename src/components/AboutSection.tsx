@@ -56,8 +56,8 @@ export const AboutSection: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left Column: Mission Narrative & Story */}
           <div className="lg:col-span-6 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-paleMint text-darkEmerald text-xs font-bold tracking-wider uppercase border border-mint/60">
-              <Sparkles className="w-3.5 h-3.5 text-primaryGreen" />
+            <div className="theme-pill">
+              <Sparkles className="w-3.5 h-3.5 text-[var(--color-emerald)]" />
               <span>About JUSTDIRECT AI</span>
             </div>
 
@@ -102,7 +102,7 @@ export const AboutSection: React.FC = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: idx * 0.08 }}
-                  className="p-5 rounded-2xl bg-white/75 hover:bg-white/95 backdrop-blur-md border border-[#D8EDE2] hover:border-[#35B979] hover:shadow-card transition-all"
+                  className="theme-card p-5"
                 >
                   <div className="w-10 h-10 rounded-xl bg-paleMint flex items-center justify-center text-primaryGreen mb-3 border border-mint/60">
                     <Icon className="w-5 h-5" />

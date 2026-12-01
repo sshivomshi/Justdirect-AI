@@ -96,9 +96,9 @@ export const CorePhilosophy: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, ease: "easeOut" }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/75 backdrop-blur-md border border-[#D8EDE2] text-[#0E3A26] text-xs font-bold tracking-wider uppercase shadow-xs mb-5"
+            className="theme-pill mb-5"
           >
-            <span className="w-2 h-2 rounded-full bg-[#35B979] animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-[var(--color-emerald)] animate-pulse" />
             <span>OUR CORE PHILOSOPHY</span>
           </motion.div>
 
@@ -108,10 +108,10 @@ export const CorePhilosophy: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
-            className="text-3xl sm:text-5xl lg:text-6xl font-heading font-extrabold text-[#0E3A26] tracking-tight leading-[1.12] mb-6"
+            className="text-3xl sm:text-5xl lg:text-6xl font-heading font-extrabold text-[var(--color-deep-green)] tracking-tight leading-[1.12] mb-6"
           >
             Technology That Moves{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#219B65] via-[#145C3D] to-[#35B979]">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#079568] via-[#0B875B] to-[#065F46]">
               Businesses Forward.
             </span>
           </motion.h2>
@@ -122,7 +122,7 @@ export const CorePhilosophy: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-            className="text-base sm:text-lg md:text-xl text-[#53645A] leading-relaxed max-w-3xl mx-auto font-normal mb-8"
+            className="text-base sm:text-lg md:text-xl text-[var(--text-secondary)] leading-relaxed max-w-3xl mx-auto font-normal mb-8"
           >
             We engineer dependable, enterprise-grade AI built to perform at scale. From autonomous multi-agent workflows to resilient cloud infrastructure, we deliver production systems your business can rely on.
           </motion.p>
@@ -138,7 +138,7 @@ export const CorePhilosophy: React.FC = () => {
             {capabilities.map((cap, i) => (
               <div
                 key={i}
-                className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white/75 backdrop-blur-md border border-[#D8EDE2] text-xs sm:text-sm font-semibold text-[#0E3A26] shadow-xs hover:border-[#35B979] hover:bg-white/90 hover:shadow-sm hover:-translate-y-0.5 transition-all duration-200"
+                className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-white/92 to-[#ECF9F2]/90 backdrop-blur-md border border-[#BCE3CE] text-xs sm:text-sm font-semibold text-[#063F30] shadow-subtle hover:border-[#079568] hover:shadow-sm hover:-translate-y-0.5 transition-all duration-200"
               >
                 <div className="w-5 h-5 rounded-full bg-[#E6F6EE] border border-[#B7E8CE] flex items-center justify-center flex-shrink-0">
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#219B65]" />

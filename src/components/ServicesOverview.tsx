@@ -253,8 +253,8 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4 mb-10 md:mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-paleMint text-darkEmerald text-xs font-bold tracking-wider uppercase border border-mint/60">
-            <Sparkles className="w-3.5 h-3.5 text-primaryGreen" />
+          <div className="theme-pill">
+            <Sparkles className="w-3.5 h-3.5 text-[var(--color-emerald)]" />
             <span>Complete Technology Capabilities</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-extrabold text-forest tracking-tight">
@@ -278,7 +278,7 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
               transition={{ duration: 0.5, delay: idx * 0.1 }}
               onMouseEnter={() => setHoveredCard(cat.id)}
               onMouseLeave={() => setHoveredCard(null)}
-              className="group bg-white/75 hover:bg-white/90 backdrop-blur-md rounded-2xl border border-[#D8EDE2] hover:border-[#35B979] hover:ring-2 hover:ring-[#35B979]/25 shadow-[0_8px_24px_rgba(33,155,101,0.08)] hover:shadow-[0_22px_50px_rgba(33,155,101,0.22)] hover:-translate-y-2 transition-all duration-300 p-6 flex flex-col justify-between relative overflow-hidden cursor-pointer"
+              className="theme-card group p-6 flex flex-col justify-between relative overflow-hidden cursor-pointer"
             >
               <div className="space-y-4">
                 {/* Visual Asset Header */}

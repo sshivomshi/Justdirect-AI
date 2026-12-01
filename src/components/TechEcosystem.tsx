@@ -19,8 +19,8 @@ export const TechEcosystem: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4 mb-10 md:mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-paleMint text-darkEmerald text-xs font-bold tracking-wider uppercase border border-mint/60">
-            <Sparkles className="w-3.5 h-3.5 text-primaryGreen" />
+          <div className="theme-pill">
+            <Sparkles className="w-3.5 h-3.5 text-[var(--color-emerald)]" />
             <span>Enterprise Stack</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-extrabold text-forest tracking-tight">
@@ -82,7 +82,7 @@ export const TechEcosystem: React.FC = () => {
                     initial={{ opacity: 0, scale: 0.98 }}
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
-                    className="p-4 rounded-xl bg-white/75 hover:bg-white/95 backdrop-blur-md border border-[#D8EDE2] hover:border-[#35B979] hover:shadow-card transition-all duration-200 flex flex-col justify-between"
+                    className="theme-card p-4 flex flex-col justify-between"
                   >
                     <div>
                       <div className="flex items-center justify-between mb-2">

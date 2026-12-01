@@ -111,8 +111,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
           {/* Left Column: Direct Consultation Info */}
           <div className="lg:col-span-5 space-y-8">
             <div className="space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-paleMint text-darkEmerald text-xs font-bold tracking-wider uppercase border border-mint/60">
-                <Sparkles className="w-3.5 h-3.5 text-primaryGreen" />
+              <div className="theme-pill">
+                <Sparkles className="w-3.5 h-3.5 text-[var(--color-emerald)]" />
                 <span>Let&apos;s Connect</span>
               </div>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-extrabold text-forest tracking-tight">
@@ -181,7 +181,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
           </div>
 
           {/* Right Column: High-Conversion Form */}
-          <div className="lg:col-span-7 bg-white/75 backdrop-blur-md rounded-3xl border border-[#D8EDE2] p-6 sm:p-10 shadow-card">
+          <div className="lg:col-span-7 rounded-3xl border border-[#BCE3CE] bg-gradient-to-br from-white/95 via-[#F2FBF6]/90 to-[#E3F5EC]/88 backdrop-blur-md p-6 sm:p-10 shadow-card">
             {isSubmitted ? (
               <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
