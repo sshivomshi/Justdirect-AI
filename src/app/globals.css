@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap');
+@import "../styles/theme.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-manrope: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sora: 'Sora', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Mapped Brand Palette Hooked directly to Central Theme Variables */
+  --color-forest: var(--color-deep-green);
+  --color-dark-emerald: var(--color-deep-green);
+  --color-primary-green: var(--color-emerald);
+  --color-bright-emerald: var(--color-emerald);
+  --color-mint: var(--color-sage);
+  --color-pale-mint: var(--color-mint);
+  --color-light-green: var(--background-main);
+  --color-pure-white: #FFFFFF;
+  --color-soft-grey: var(--background-main);
+  --color-body-text: var(--text-secondary);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-manrope), var(--font-inter), sans-serif;
+  color: var(--text-primary);
+  background: var(--background-gradient, var(--background-main));
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  overflow-x: hidden;
+  background: var(--background-gradient, var(--background-main));
+  background-attachment: fixed;
+  color: var(--text-primary);
+}
+
+/* Headings font */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-sora), var(--font-manrope), sans-serif;
+  color: var(--color-deep-green);
+  letter-spacing: -0.02em;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-mint);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-sage);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-emerald);
+}
+
+/* Subtle Technical Circuit & Grid Backgrounds */
+.bg-tech-grid {
+  background-size: 48px 48px;
+  background-image: 
+    linear-gradient(to right, rgba(6, 63, 48, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(6, 63, 48, 0.03) 1px, transparent 1px);
+}
+
+.bg-dot-matrix {
+  background-image: radial-gradient(rgba(7, 149, 104, 0.12) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.gradient-green-radial {
+  background: radial-gradient(circle at 50% 50%, rgba(208, 240, 224, 0.45) 0%, rgba(239, 255, 247, 0.3) 50%, transparent 80%);
+}
+
+.glow-pill {
+  box-shadow: 0 0 15px rgba(7, 149, 104, 0.2);
+}
+
+/* Glassmorphism Subtle */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-color);
+}
+
+/* Shimmer animation */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.6) 50%, rgba(255,255,255,0) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite;
+}
