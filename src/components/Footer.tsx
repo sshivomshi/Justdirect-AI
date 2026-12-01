@@ -164,45 +164,40 @@ export const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* Industries (Cols 8-9) */}
+          {/* Quick Navigation (Cols 8-9) */}
           <div className="lg:col-span-2 space-y-4">
             <h4 className="text-xs font-bold uppercase tracking-wider text-mint">
-              Industries
+              Explore
             </h4>
             <ul className="space-y-2 text-xs text-gray-300">
               <li>
-                <a href="#industries" className="hover:text-brightEmerald transition-colors">
-                  Healthcare & Medical
+                <a href="#philosophy" className="hover:text-brightEmerald transition-colors">
+                  Core Philosophy
                 </a>
               </li>
               <li>
-                <a href="#industries" className="hover:text-brightEmerald transition-colors">
-                  Banking & Financial
+                <a href="#services-overview" className="hover:text-brightEmerald transition-colors">
+                  AI Solutions
                 </a>
               </li>
               <li>
-                <a href="#industries" className="hover:text-brightEmerald transition-colors">
-                  EdTech & Learning
+                <a href="#technologies" className="hover:text-brightEmerald transition-colors">
+                  Tech Ecosystem
                 </a>
               </li>
               <li>
-                <a href="#industries" className="hover:text-brightEmerald transition-colors">
-                  E-Commerce & Retail
+                <a href="#process" className="hover:text-brightEmerald transition-colors">
+                  Delivery Process
                 </a>
               </li>
               <li>
-                <a href="#industries" className="hover:text-brightEmerald transition-colors">
-                  Manufacturing & Vision
+                <a href="#about" className="hover:text-brightEmerald transition-colors">
+                  About Justdirect AI
                 </a>
               </li>
               <li>
-                <a href="#industries" className="hover:text-brightEmerald transition-colors">
-                  Real Estate & PropTech
-                </a>
-              </li>
-              <li>
-                <a href="#industries" className="hover:text-brightEmerald transition-colors">
-                  Logistics & Cargo
+                <a href="#contact" className="hover:text-brightEmerald transition-colors">
+                  Contact Us
                 </a>
               </li>
             </ul>

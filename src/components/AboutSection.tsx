@@ -48,7 +48,7 @@ export const AboutSection: React.FC = () => {
   ];
 
   return (
-    <section id="about" className="py-20 md:py-28 bg-transparent relative overflow-hidden">
+    <section id="about" className="py-14 md:py-16 bg-transparent relative overflow-hidden">
       {/* Background Graphic Accents */}
       <div className="absolute inset-0 bg-tech-grid opacity-30 pointer-events-none" />
 

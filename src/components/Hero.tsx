@@ -7,7 +7,7 @@ import { HeroVideo } from "./HeroVideo";
 
 export const Hero: React.FC = () => {
   return (
-    <section className="theme-section relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden bg-transparent">
+    <section className="theme-section relative pt-28 pb-10 md:pt-32 md:pb-12 overflow-hidden bg-transparent">
       {/* Background Tech Circuit Grid */}
       <div className="absolute inset-0 bg-tech-grid opacity-25 pointer-events-none" />
 

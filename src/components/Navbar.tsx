@@ -34,10 +34,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onSelectSubservice }) => {
     { label: "Home", href: "#" },
     { label: "Services", href: "#services-overview", isMegaMenu: true },
     { label: "Philosophy", href: "#philosophy" },
-    { label: "Solutions", href: "#solutions" },
-    { label: "Industries", href: "#industries" },
+    { label: "Solutions", href: "#services-overview" },
     { label: "Technologies", href: "#technologies" },
-    { label: "Projects", href: "#case-studies" },
     { label: "About Us", href: "#about" },
     { label: "Contact", href: "#contact" },
   ];
@@ -127,8 +125,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onSelectSubservice }) => {
             <a href="#philosophy" className="px-3 py-2 rounded-lg text-xs sm:text-[13px] font-semibold whitespace-nowrap text-forest hover:text-primaryGreen">
               Philosophy
             </a>
-            <a href="#industries" className="px-3 py-2 rounded-lg text-xs sm:text-[13px] font-semibold whitespace-nowrap text-forest hover:text-primaryGreen">
-              Industries
+            <a href="#services-overview" className="px-3 py-2 rounded-lg text-xs sm:text-[13px] font-semibold whitespace-nowrap text-forest hover:text-primaryGreen">
+              Solutions
             </a>
             <a href="#technologies" className="px-3 py-2 rounded-lg text-xs sm:text-[13px] font-semibold whitespace-nowrap text-forest hover:text-primaryGreen">
               Tech
@@ -254,18 +252,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onSelectSubservice }) => {
               Philosophy
             </a>
             <a
-              href="#solutions"
+              href="#services-overview"
               onClick={() => setMobileMenuOpen(false)}
               className="px-3 py-2 rounded-lg text-sm font-bold text-forest hover:bg-paleMint"
             >
               Solutions
-            </a>
-            <a
-              href="#industries"
-              onClick={() => setMobileMenuOpen(false)}
-              className="px-3 py-2 rounded-lg text-sm font-bold text-forest hover:bg-paleMint"
-            >
-              Industries
             </a>
             <a
               href="#technologies"
@@ -273,13 +264,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onSelectSubservice }) => {
               className="px-3 py-2 rounded-lg text-sm font-bold text-forest hover:bg-paleMint"
             >
               Technologies
-            </a>
-            <a
-              href="#case-studies"
-              onClick={() => setMobileMenuOpen(false)}
-              className="px-3 py-2 rounded-lg text-sm font-bold text-forest hover:bg-paleMint"
-            >
-              Projects
             </a>
             <a
               href="#about"

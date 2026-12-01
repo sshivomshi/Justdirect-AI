@@ -62,7 +62,7 @@ export const CorePhilosophy: React.FC = () => {
     <section
       id="philosophy"
       ref={sectionRef}
-      className="py-24 md:py-32 relative overflow-hidden bg-transparent text-[#53645A]"
+      className="py-14 md:py-16 relative overflow-hidden bg-transparent text-[#53645A]"
     >
       {/* Top Hairline Transition Border */}
       <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#D8EDE2] to-transparent z-10" />
@@ -88,7 +88,7 @@ export const CorePhilosophy: React.FC = () => {
           CENTERED CORE PHILOSOPHY HEADER CONTENT
       ───────────────────────────────────────────────────────────── */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center max-w-4xl mx-auto mb-16 md:mb-20">
+        <div className="text-center max-w-4xl mx-auto mb-10 md:mb-12">
           
           {/* Mint Pill Badge (Centered) */}
           <motion.div
@@ -122,9 +122,9 @@ export const CorePhilosophy: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-            className="text-base sm:text-lg md:text-xl text-[#53645A] leading-relaxed max-w-3xl mx-auto font-normal mb-10"
+            className="text-base sm:text-lg md:text-xl text-[#53645A] leading-relaxed max-w-3xl mx-auto font-normal mb-8"
           >
-            At Justdirect AI, we architect enterprise intelligence from the silicon to the application layer. We reject superficial wrappers in favor of deterministic neural systems, self-healing multi-agent pipelines, and robust digital foundations engineered to deliver durable competitive advantage.
+            We engineer dependable, enterprise-grade AI built to perform at scale. From autonomous multi-agent workflows to resilient cloud infrastructure, we deliver production systems your business can rely on.
           </motion.p>
 
           {/* Centered Architecture Badges Cluster */}
@@ -162,23 +162,20 @@ export const CorePhilosophy: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.12, ease: "easeOut" }}
-                className="relative group rounded-2xl p-7 sm:p-8 flex flex-col justify-between overflow-hidden bg-white/75 hover:bg-white/90 backdrop-blur-md border border-[#D8EDE2] hover:border-[#35B979] hover:ring-2 hover:ring-[#35B979]/25 shadow-[0_8px_24px_rgba(33,155,101,0.08)] hover:shadow-[0_22px_50px_rgba(33,155,101,0.22)] hover:-translate-y-2 transition-all duration-300 cursor-pointer"
+                className="relative group rounded-2xl p-7 sm:p-8 flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#F3FCF7]/95 via-[#E7F7EE]/92 to-[#D5EFE2]/90 hover:from-[#EAF9F1] hover:via-[#DCF3E7] hover:to-[#C8EBDA] backdrop-blur-md border border-[#BCE3CE] hover:border-[#219B65] hover:ring-2 hover:ring-[#35B979]/25 shadow-[0_8px_24px_rgba(33,155,101,0.10)] hover:shadow-[0_22px_50px_rgba(33,155,101,0.22)] hover:-translate-y-2 transition-all duration-300 cursor-pointer"
               >
                 {/* Subtle Inner Ambient Glow Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-br from-[#B7E8CE]/20 via-transparent to-[#35B979]/10 pointer-events-none rounded-2xl opacity-50 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="absolute inset-0 bg-gradient-to-br from-[#B7E8CE]/35 via-transparent to-[#35B979]/15 pointer-events-none rounded-2xl opacity-70 group-hover:opacity-100 transition-opacity duration-300" />
 
                 {/* Top Ambient Highlight on Card Hover */}
                 <div className="absolute top-0 inset-x-6 h-1 bg-gradient-to-r from-transparent via-[#35B979] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-t-full" />
 
                 <div className="relative z-10">
-                  {/* Top Row: Rounded Square Icon Box on Left, Muted Green Number on Right */}
+                  {/* Top Row: Rounded Square Icon Box */}
                   <div className="flex items-center justify-between mb-6">
-                    <div className="w-12 h-12 rounded-xl bg-white/90 border border-[#D8EDE2] flex items-center justify-center text-[#1E8A57] shadow-xs group-hover:bg-[#219B65] group-hover:border-[#145C3D] group-hover:text-white group-hover:scale-110 group-hover:shadow-[0_8px_20px_rgba(33,155,101,0.35)] transition-all duration-300">
+                    <div className="w-12 h-12 rounded-xl bg-white/95 border border-[#C6E8D5] flex items-center justify-center text-[#1E8A57] shadow-xs group-hover:bg-[#219B65] group-hover:border-[#145C3D] group-hover:text-white group-hover:scale-110 group-hover:shadow-[0_8px_20px_rgba(33,155,101,0.35)] transition-all duration-300">
                       <Icon className="w-6 h-6 stroke-[1.85]" />
                     </div>
-                    <span className="font-mono text-2xl font-bold text-[#219B65]/40 group-hover:text-[#219B65] group-hover:scale-105 transition-all duration-300">
-                      {card.number}
-                    </span>
                   </div>
 
                   {/* Pill Tag: Pale Mint (#E6F6EE) with Dark Green Text */}

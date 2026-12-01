@@ -5,10 +5,8 @@ import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { CorePhilosophy } from "@/components/CorePhilosophy";
 import { ServicesOverview } from "@/components/ServicesOverview";
-import { Industries } from "@/components/Industries";
 import { TechEcosystem } from "@/components/TechEcosystem";
 import { DevelopmentProcess } from "@/components/DevelopmentProcess";
-import { SuccessStories } from "@/components/SuccessStories";
 import { EngagementModels } from "@/components/EngagementModels";
 import { AboutSection } from "@/components/AboutSection";
 import { ContactSection } from "@/components/ContactSection";
@@ -64,19 +62,13 @@ export default function HomePage() {
           onSelectSubservice={handleSelectSubservice}
         />
 
-        {/* 3. Industries We Serve (10 Industries) */}
-        <Industries />
-
-        {/* 4. Technology Ecosystem */}
+        {/* 3. Technology Ecosystem */}
         <TechEcosystem />
 
-        {/* 5. Our Development Process (6-Phase Timeline) */}
+        {/* 4. Our Development Process (6-Phase Timeline) */}
         <DevelopmentProcess />
 
-        {/* 6. Success Stories & Case Studies (Projects) */}
-        <SuccessStories />
-
-        {/* 7. Engagement Models */}
+        {/* 5. Engagement Models */}
         <EngagementModels />
 
         {/* 8. About Justdirect AI */}
