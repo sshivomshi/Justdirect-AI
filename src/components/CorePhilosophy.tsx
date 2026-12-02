@@ -53,72 +53,70 @@ export const CorePhilosophy: React.FC = () => {
       <div className="absolute top-0 inset-x-0 h-px bg-gray-100 z-10" />
 
       {/* ─────────────────────────────────────────────────────────────
-          SPLIT EDITORIAL CORE PHILOSOPHY HEADER
+          CENTERED HEADER + 4-COLUMN ARCHITECTURAL STRIP
       ───────────────────────────────────────────────────────────── */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-12 md:mb-14">
-          {/* Left Column: Badge, Headline & Summary */}
-          <div className="lg:col-span-6 text-left">
-            <motion.div
-              initial={{ opacity: 0, y: -12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, ease: "easeOut" }}
-              className="theme-pill mb-5"
-            >
-              <span className="w-2 h-2 rounded-full bg-[var(--color-emerald)] animate-pulse" />
-              <span>OUR CORE PHILOSOPHY</span>
-            </motion.div>
-
-            <motion.h2
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
-              className="text-3xl sm:text-4xl lg:text-5xl font-heading font-extrabold tracking-tight leading-[1.12] mb-5"
-            >
-              <span className="text-[#111827] hover:text-[#C30A0F] transition-colors duration-200 cursor-default">
-                Technology That Moves
-              </span>{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#C30A0F] via-[#DC2626] to-[#9E060A]">
-                Businesses Forward.
-              </span>
-            </motion.h2>
-
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-              className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed font-normal"
-            >
-              We engineer dependable, enterprise-grade AI built to perform at scale. From autonomous multi-agent workflows to resilient cloud infrastructure, we deliver production systems your business can rely on.
-            </motion.p>
-          </div>
-
-          {/* Right Column: Balanced 2x2 Capability Grid */}
+        <div className="text-center max-w-3xl mx-auto mb-10 md:mb-12">
           <motion.div
+            initial={{ opacity: 0, y: -12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
+            className="theme-pill mb-5"
+          >
+            <span className="w-2 h-2 rounded-full bg-[var(--color-emerald)] animate-pulse" />
+            <span>OUR CORE PHILOSOPHY</span>
+          </motion.div>
+
+          <motion.h2
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
-            className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5"
+            transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
+            className="text-3xl sm:text-5xl lg:text-[3.25rem] font-heading font-extrabold tracking-tight leading-[1.12] mb-5"
           >
-            {capabilities.map((cap, i) => (
-              <div
-                key={i}
-                className="group flex items-center gap-3 px-4 py-3.5 rounded-xl bg-white border border-gray-200 text-xs sm:text-sm font-semibold text-[#111827] shadow-xs hover:border-[#0A0A0A] hover:shadow-sm hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
-              >
-                <div className="w-6 h-6 rounded-full bg-red-50 border border-red-200 group-hover:border-[#0A0A0A] flex items-center justify-center flex-shrink-0 transition-colors duration-200">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#C30A0F]" />
-                </div>
-                <span className="text-[#111827] group-hover:text-[#C30A0F] transition-colors duration-200">
-                  {cap}
-                </span>
-              </div>
-            ))}
-          </motion.div>
+            <span className="text-[#111827] hover:text-[#C30A0F] transition-colors duration-200 cursor-default">
+              Technology That Moves
+            </span>{" "}
+            <br className="hidden sm:block" />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#C30A0F] via-[#DC2626] to-[#9E060A]">
+              Businesses Forward.
+            </span>
+          </motion.h2>
+
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
+            className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed max-w-2xl mx-auto font-normal"
+          >
+            We engineer dependable, enterprise-grade AI built to perform at scale — combining autonomous multi-agent workflows with resilient cloud infrastructure.
+          </motion.p>
         </div>
+
+        {/* Full-Width 4-Column Symmetrical Capability Bar */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.25, ease: "easeOut" }}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8 md:mb-10"
+        >
+          {capabilities.map((cap, i) => (
+            <div
+              key={i}
+              className="group h-full flex items-center gap-3.5 p-4 rounded-2xl bg-white border border-gray-200 shadow-xs hover:border-[#0A0A0A] hover:shadow-card hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
+            >
+              <div className="w-8 h-8 rounded-lg bg-red-50 border border-red-200 group-hover:bg-[#C30A0F] group-hover:border-[#0A0A0A] flex items-center justify-center flex-shrink-0 transition-all duration-200">
+                <CheckCircle2 className="w-4 h-4 text-[#C30A0F] group-hover:text-white transition-colors duration-200" />
+              </div>
+              <span className="text-[13.5px] font-bold text-[#111827] group-hover:text-[#C30A0F] leading-snug transition-colors duration-200">
+                {cap}
+              </span>
+            </div>
+          ))}
+        </motion.div>
 
         {/* ─────────────────────────────────────────────────────────────
             THREE-COLUMN CLEAN WHITE CARD GRID
