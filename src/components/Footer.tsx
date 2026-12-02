@@ -73,7 +73,7 @@ export const Footer: React.FC = () => {
           </div>
           <a
             href="#contact"
-            className="px-6 py-3.5 rounded-xl bg-brightEmerald hover:bg-brightEmerald/90 text-forest font-bold text-sm shadow-md transition-all flex items-center gap-2 shrink-0 group active:scale-95"
+            className="px-6 py-3.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow-md hover:shadow-[0_10px_25px_-5px_rgba(220,38,38,0.4)] transition-all flex items-center gap-2 shrink-0 group active:scale-95"
           >
             <span>Let&apos;s Build Together</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

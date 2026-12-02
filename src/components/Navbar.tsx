@@ -140,7 +140,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onSelectSubservice }) => {
           <div className="flex items-center gap-3 shrink-0">
             <a
               href="#contact"
-              className="px-4 py-2.5 sm:px-5 sm:py-2.5 rounded-xl text-xs sm:text-[13px] font-bold whitespace-nowrap text-white bg-darkEmerald hover:bg-darkEmerald-hover shadow-sm hover:shadow-card hover:scale-[1.02] transition-all duration-200 flex items-center gap-2 group active:scale-95"
+              className="px-4 py-2.5 sm:px-5 sm:py-2.5 rounded-xl text-xs sm:text-[13px] font-bold whitespace-nowrap text-white bg-red-600 hover:bg-red-700 shadow-sm hover:shadow-[0_10px_25px_-5px_rgba(220,38,38,0.35)] hover:scale-[1.02] transition-all duration-200 flex items-center gap-2 group active:scale-95"
             >
               <span>LET&apos;S BUILD TOGETHER</span>
               <ArrowRight className="w-3.5 h-3.5 shrink-0 group-hover:translate-x-1 transition-transform" />
