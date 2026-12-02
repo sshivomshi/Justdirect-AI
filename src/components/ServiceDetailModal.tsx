@@ -55,15 +55,15 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
           className="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-mint/60 overflow-hidden z-10 my-8"
         >
           {/* Header Bar */}
-          <div className="bg-gradient-to-r from-paleMint to-lightGreen px-6 py-5 border-b border-mint/40 flex items-center justify-between">
+          <div className="bg-white px-6 py-5 border-b border-gray-200 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-darkEmerald px-2.5 py-1 bg-white/80 rounded-md border border-mint/80">
+              <span className="text-xs font-bold uppercase tracking-wider text-emerald-300 px-2.5 py-1 bg-gradient-to-br from-[#062E22] to-[#0B4D39] rounded-md border border-emerald-500/30">
                 Division {category.number} • {category.title}
               </span>
             </div>
             <button
               onClick={onClose}
-              className="p-1.5 rounded-full text-bodyText hover:text-forest hover:bg-white/80 transition-colors"
+              className="p-1.5 rounded-full text-bodyText hover:text-forest hover:bg-gray-100 transition-colors"
               aria-label="Close modal"
             >
               <X className="w-5 h-5" />
@@ -73,7 +73,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
           {/* Modal Body */}
           <div className="p-6 sm:p-8 space-y-6">
             <div className="flex items-start gap-4">
-              <div className="w-14 h-14 rounded-xl bg-paleMint flex items-center justify-center text-primaryGreen shrink-0 border border-mint/60 shadow-sm">
+              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#062E22] via-[#073D2D] to-[#0B4D39] flex items-center justify-center text-[#6EE7B7] shrink-0 border border-[#10B981]/35 shadow-[0_8px_18px_-4px_rgba(6,63,48,0.35),inset_0_1px_0_rgba(255,255,255,0.18)]">
                 <DynamicIcon name={service.iconName} className="w-7 h-7" />
               </div>
               <div>
@@ -142,7 +142,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
                 <button
                   type="button"
                   onClick={handleInquire}
-                  className="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-darkEmerald hover:bg-darkEmerald-hover text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-sm transition-all hover:shadow"
+                  className="theme-btn-red w-full sm:w-auto px-5 py-2.5 text-sm"
                 >
                   <span>Discuss This Service</span>
                   <ArrowRight className="w-4 h-4" />

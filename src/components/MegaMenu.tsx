@@ -157,10 +157,10 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({
                       }}
                       className="group p-2.5 rounded-xl border border-gray-100/80 bg-white/60 hover:border-mint hover:bg-lightGreen/70 transition-all cursor-pointer flex items-start gap-2.5 shadow-xs"
                     >
-                      <div className="w-7 h-7 rounded-lg bg-paleMint/70 text-darkEmerald group-hover:bg-darkEmerald group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
+                      <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#062E22] to-[#0B4D39] text-[#6EE7B7] border border-[#10B981]/30 group-hover:from-[#079568] group-hover:to-[#063F30] group-hover:text-white flex items-center justify-center shrink-0 transition-all shadow-xs">
                         <DynamicIcon
                           name={subservice.iconName}
-                          className="w-3.5 h-3.5"
+                          className="w-4 h-4"
                         />
                       </div>
                       <div className="flex-1 min-w-0">
