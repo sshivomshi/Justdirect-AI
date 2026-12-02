@@ -544,13 +544,13 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
   };
 
   return (
-    <section id="services-overview" className="py-14 md:py-16 bg-white relative overflow-hidden">
+    <section id="services-overview" className="py-10 md:py-12 bg-white relative overflow-hidden scroll-mt-20">
       {/* Hairline Divider */}
       <div className="absolute top-0 inset-x-0 h-px bg-gray-100" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-4 mb-10 md:mb-12">
+        <div className="text-center max-w-3xl mx-auto space-y-3 mb-8 md:mb-10">
           <div className="theme-pill">
             <Sparkles className="w-3.5 h-3.5 text-[var(--color-emerald)]" />
             <span>Complete Technology Capabilities</span>
@@ -566,7 +566,7 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
         </div>
 
         {/* 6 Showcase Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {SERVICE_CATEGORIES.map((cat, idx) => (
             <motion.div
               key={cat.id}
@@ -576,42 +576,42 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
               transition={{ duration: 0.5, delay: idx * 0.1 }}
               onMouseEnter={() => setHoveredCard(cat.id)}
               onMouseLeave={() => setHoveredCard(null)}
-              className="theme-card group p-6 flex flex-col justify-between relative overflow-hidden cursor-pointer"
+              className="theme-card group p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden cursor-pointer"
             >
-              <div className="space-y-4">
+              <div className="space-y-2.5">
                 {/* Visual Asset Header */}
                 {renderVisual(cat.illustrationType)}
 
                 {/* Service Header Info */}
-                <div className="flex items-center justify-between pt-2">
-                  <span className="text-xs font-mono font-bold text-[#C30A0F] bg-red-50 px-2.5 py-0.5 rounded-md border border-red-200">
+                <div className="flex items-center justify-between pt-1">
+                  <span className="text-[11px] font-mono font-bold text-[#C30A0F] bg-red-50 px-2 py-0.5 rounded-md border border-red-200 group-hover:border-[#0A0A0A] transition-colors">
                     Division {cat.number}
                   </span>
-                  <span className="text-xs text-bodyText-muted font-medium">
+                  <span className="text-[11px] text-bodyText-muted font-medium">
                     {cat.subservices.length} Specialized Offerings
                   </span>
                 </div>
 
                 {/* Category Title */}
-                <h3 className="text-xl font-heading font-bold text-[#111827] group-hover:text-[#C30A0F] transition-colors">
+                <h3 className="text-[18px] font-heading font-bold text-[#111827] group-hover:text-[#C30A0F] leading-snug transition-colors">
                   {cat.title}
                 </h3>
 
                 {/* Short Description */}
-                <p className="text-sm text-bodyText leading-relaxed">
+                <p className="text-[13px] text-bodyText leading-snug line-clamp-2">
                   {cat.shortDescription}
                 </p>
 
-                {/* Capabilities Pills */}
-                <div className="space-y-1.5 pt-2">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-bodyText-muted">
+                {/* Compact Capabilities Pills */}
+                <div className="space-y-1.5 pt-1">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-bodyText-muted">
                     Key Capabilities
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {cat.capabilities.map((cap) => (
                       <span
                         key={cap}
-                        className="text-xs font-medium px-2.5 py-0.5 rounded-md bg-gray-50 text-[#111827] border border-gray-200"
+                        className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-gray-50 text-[#111827] border border-gray-200 group-hover:border-gray-300 transition-colors"
                       >
                         {cap}
                       </span>
@@ -621,17 +621,17 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
               </div>
 
               {/* Card Footer: Explore Services CTA */}
-              <div className="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between">
+              <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between">
                 <button
                   type="button"
                   onClick={() => onSelectCategoryModal(cat)}
-                  className="text-sm font-bold text-[#111827] group-hover:text-[#C30A0F] flex items-center gap-1.5 transition-colors"
+                  className="text-[13px] font-bold text-[#111827] group-hover:text-[#C30A0F] flex items-center gap-1.5 transition-colors"
                 >
                   <span>Explore All {cat.subservices.length} Offerings</span>
                   <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </button>
-                <div className="w-8 h-8 rounded-full bg-red-50 group-hover:bg-[#C30A0F] group-hover:text-white text-[#C30A0F] flex items-center justify-center transition-colors">
-                  <ArrowRight className="w-4 h-4" />
+                <div className="w-7 h-7 rounded-full bg-red-50 group-hover:bg-[#C30A0F] group-hover:text-white text-[#C30A0F] flex items-center justify-center transition-colors">
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </div>
               </div>
             </motion.div>
