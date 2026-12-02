@@ -11,8 +11,8 @@ interface ChatMessage {
   text: string;
 }
 
-const PET_W = 72;
-const PET_H = 76;
+const PET_W = 92;
+const PET_H = 98;
 const PAD = 20;
 const CHAT_W = 320;
 const CHAT_H = 385;
@@ -400,7 +400,7 @@ export const MugguPet: React.FC = () => {
       >
         <div id="muggu-tooltip">{tooltipText}</div>
         <div id="muggu-body-wrap">
-          <svg viewBox="0 0 100 106" width="72" height="76" xmlns="http://www.w3.org/2000/svg">
+          <svg viewBox="0 0 100 106" width="92" height="98" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <radialGradient id="mugguGrad" cx="40%" cy="30%" r="70%">
                 <stop offset="0%" stopColor="#FFFFFF" />
