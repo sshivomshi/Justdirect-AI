@@ -153,17 +153,17 @@ export const TechMegaMenu: React.FC<TechMegaMenuProps> = ({
                     {activeCategory.items.map((item) => (
                       <div
                         key={item.name}
-                        className="group p-3 rounded-xl border border-gray-200 bg-white hover:border-[#0A0A0A] hover:shadow-sm transition-all flex items-start gap-2.5"
+                        className="group p-2.5 rounded-xl border border-gray-200 bg-white hover:border-[#0A0A0A] hover:shadow-sm transition-all flex items-start gap-2.5"
                       >
                         <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#141416] to-[#2B090C] text-[#F87171] border border-[#C30A0F]/35 group-hover:from-[#C30A0F] group-hover:to-[#9E060A] group-hover:text-white flex items-center justify-center shrink-0 transition-all shadow-xs mt-0.5">
                           <DynamicIcon name={item.iconName} className="w-4 h-4" />
                         </div>
-                        <div className="flex-1 min-w-0 flex flex-col justify-between gap-1.5">
+                        <div className="flex-1 min-w-0 flex flex-col justify-between gap-1">
                           <div className="flex items-center justify-between gap-1.5">
-                            <h5 className="text-xs sm:text-sm font-extrabold text-[#111827] group-hover:text-[#C30A0F] transition-colors truncate">
+                            <h5 className="text-[13px] font-extrabold text-[#111827] group-hover:text-[#C30A0F] transition-colors whitespace-nowrap">
                               {item.name}
                             </h5>
-                            <span className="text-[9.5px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-red-50 text-[#C30A0F] border border-red-200/80 group-hover:border-[#0A0A0A] shrink-0 transition-colors">
+                            <span className="text-[8.5px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded bg-red-50 text-[#C30A0F] border border-red-200/80 group-hover:border-[#0A0A0A] shrink-0 transition-colors">
                               {item.tag}
                             </span>
                           </div>
