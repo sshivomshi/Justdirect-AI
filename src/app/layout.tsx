@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "@/styles/theme.css";
-import { GlobalBackground } from "@/components/GlobalBackground";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://justdirect.ai"),
@@ -52,11 +51,8 @@ export default function RootLayout({
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       </head>
-      <body className="min-h-screen text-[var(--text-primary)] antialiased relative selection:bg-mint selection:text-forest">
-        {/* Reusable Global Watercolor & Atmospheric Background */}
-        <GlobalBackground />
-        
-        {/* All routes and pages inherit the theme */}
+      <body className="min-h-screen bg-white text-[var(--text-primary)] antialiased relative selection:bg-mint selection:text-forest">
+        {/* All routes and pages inherit the clean white theme */}
         {children}
       </body>
     </html>

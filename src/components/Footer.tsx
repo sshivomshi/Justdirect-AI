@@ -56,10 +56,6 @@ export const Footer: React.FC = () => {
   const [activePolicy, setActivePolicy] = useState<PolicyKey | null>(null);
   return (
     <footer className="bg-forest text-white pt-20 pb-12 border-t border-forest-light relative overflow-hidden">
-      {/* Subtle Circuit Lighting Overlay */}
-      <div className="absolute inset-0 bg-tech-grid opacity-10 pointer-events-none" />
-      <div className="absolute top-0 right-1/4 w-96 h-96 bg-brightEmerald/10 rounded-full blur-3xl pointer-events-none" />
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Top Pre-Footer Banner */}
         <div className="bg-darkEmerald/80 rounded-2xl p-8 sm:p-10 mb-16 border border-mint/20 backdrop-blur-sm flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">

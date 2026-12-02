@@ -245,10 +245,9 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
   };
 
   return (
-    <section id="services-overview" className="py-14 md:py-16 bg-transparent relative overflow-hidden">
-      {/* Background Decor */}
-      <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-mint to-transparent" />
-      <div className="absolute inset-0 bg-tech-grid opacity-20 pointer-events-none" />
+    <section id="services-overview" className="py-14 md:py-16 bg-white relative overflow-hidden">
+      {/* Hairline Divider */}
+      <div className="absolute top-0 inset-x-0 h-px bg-gray-100" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}

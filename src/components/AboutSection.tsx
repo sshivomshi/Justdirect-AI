@@ -48,10 +48,7 @@ export const AboutSection: React.FC = () => {
   ];
 
   return (
-    <section id="about" className="py-14 md:py-16 bg-transparent relative overflow-hidden">
-      {/* Background Graphic Accents */}
-      <div className="absolute inset-0 bg-tech-grid opacity-30 pointer-events-none" />
-
+    <section id="about" className="py-14 md:py-16 bg-white relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left Column: Mission Narrative & Story */}

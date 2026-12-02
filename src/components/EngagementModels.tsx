@@ -36,9 +36,9 @@ export const EngagementModels: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.15 }}
-                className={`relative rounded-[20px] p-8 flex flex-col justify-between transition-all duration-300 backdrop-blur-md ${
+                className={`relative rounded-[20px] p-8 flex flex-col justify-between transition-all duration-300 ${
                   isPopular
-                    ? "bg-gradient-to-br from-[#F2FBF6]/95 via-[#E4F6EC]/92 to-[#D0EDE0]/90 border-2 border-[#079568] shadow-card-hover ring-1 ring-[#079568]/20"
+                    ? "bg-white border-2 border-[#079568] shadow-card-hover ring-1 ring-[#079568]/20"
                     : "theme-card"
                 }`}
               >

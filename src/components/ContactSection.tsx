@@ -181,7 +181,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
           </div>
 
           {/* Right Column: High-Conversion Form */}
-          <div className="lg:col-span-7 rounded-3xl border border-[#BCE3CE] bg-gradient-to-br from-white/95 via-[#F2FBF6]/90 to-[#E3F5EC]/88 backdrop-blur-md p-6 sm:p-10 shadow-card">
+          <div className="lg:col-span-7 rounded-3xl border border-gray-200 bg-white p-6 sm:p-10 shadow-card">
             {isSubmitted ? (
               <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}

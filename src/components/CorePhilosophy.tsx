@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import React from "react";
+import { motion } from "framer-motion";
 import {
   Cpu,
   ShieldCheck,
@@ -10,16 +10,6 @@ import {
 } from "lucide-react";
 
 export const CorePhilosophy: React.FC = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  // Scroll-driven parallax progress across this section
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-
-  const rotateWheel1 = useTransform(scrollYProgress, [0, 1], [0, 120]);
-  const rotateWheel2 = useTransform(scrollYProgress, [0, 1], [360, 240]);
 
   const capabilities = [
     "Deterministic Neural Reasoning",
@@ -61,28 +51,10 @@ export const CorePhilosophy: React.FC = () => {
   return (
     <section
       id="philosophy"
-      ref={sectionRef}
-      className="py-14 md:py-16 relative overflow-hidden bg-transparent text-[#53645A]"
+      className="py-14 md:py-16 relative overflow-hidden bg-white text-[var(--text-secondary)]"
     >
       {/* Top Hairline Transition Border */}
-      <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#D8EDE2] to-transparent z-10" />
-
-      {/* Rotating SVG Cybernetic Radar / Halo Rings */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden -z-10 opacity-25">
-        <motion.div
-          style={{ rotate: rotateWheel1 }}
-          className="w-[850px] h-[850px] rounded-full border border-dashed border-[#219B65]/20 flex items-center justify-center"
-        >
-          <div className="w-[650px] h-[650px] rounded-full border border-[#35B979]/15" />
-        </motion.div>
-      </div>
-
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden -z-10 opacity-15">
-        <motion.div
-          style={{ rotate: rotateWheel2 }}
-          className="w-[1050px] h-[1050px] rounded-full border border-dotted border-[#145C3D]/20"
-        />
-      </div>
+      <div className="absolute top-0 inset-x-0 h-px bg-gray-100 z-10" />
 
       {/* ─────────────────────────────────────────────────────────────
           CENTERED CORE PHILOSOPHY HEADER CONTENT
@@ -138,10 +110,10 @@ export const CorePhilosophy: React.FC = () => {
             {capabilities.map((cap, i) => (
               <div
                 key={i}
-                className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-white/92 to-[#ECF9F2]/90 backdrop-blur-md border border-[#BCE3CE] text-xs sm:text-sm font-semibold text-[#063F30] shadow-subtle hover:border-[#079568] hover:shadow-sm hover:-translate-y-0.5 transition-all duration-200"
+                className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white border border-gray-200 text-xs sm:text-sm font-semibold text-[#063F30] shadow-xs hover:border-[#079568] hover:shadow-sm hover:-translate-y-0.5 transition-all duration-200"
               >
-                <div className="w-5 h-5 rounded-full bg-[#E6F6EE] border border-[#B7E8CE] flex items-center justify-center flex-shrink-0">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#219B65]" />
+                <div className="w-5 h-5 rounded-full bg-gray-50 border border-gray-200 flex items-center justify-center flex-shrink-0">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#079568]" />
                 </div>
                 <span>{cap}</span>
               </div>
@@ -150,7 +122,7 @@ export const CorePhilosophy: React.FC = () => {
         </div>
 
         {/* ─────────────────────────────────────────────────────────────
-            THREE-COLUMN CARD GRID WITH TRANSLUCENT FROSTED GLASS
+            THREE-COLUMN CLEAN WHITE CARD GRID
         ───────────────────────────────────────────────────────────── */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
           {cards.map((card, idx) => {
@@ -162,47 +134,41 @@ export const CorePhilosophy: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.12, ease: "easeOut" }}
-                className="relative group rounded-2xl p-7 sm:p-8 flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#F3FCF7]/95 via-[#E7F7EE]/92 to-[#D5EFE2]/90 hover:from-[#EAF9F1] hover:via-[#DCF3E7] hover:to-[#C8EBDA] backdrop-blur-md border border-[#BCE3CE] hover:border-[#219B65] hover:ring-2 hover:ring-[#35B979]/25 shadow-[0_8px_24px_rgba(33,155,101,0.10)] hover:shadow-[0_22px_50px_rgba(33,155,101,0.22)] hover:-translate-y-2 transition-all duration-300 cursor-pointer"
+                className="theme-card group p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden cursor-pointer"
               >
-                {/* Subtle Inner Ambient Glow Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-br from-[#B7E8CE]/35 via-transparent to-[#35B979]/15 pointer-events-none rounded-2xl opacity-70 group-hover:opacity-100 transition-opacity duration-300" />
-
-                {/* Top Ambient Highlight on Card Hover */}
-                <div className="absolute top-0 inset-x-6 h-1 bg-gradient-to-r from-transparent via-[#35B979] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-t-full" />
-
                 <div className="relative z-10">
                   {/* Top Row: Rounded Square Icon Box */}
                   <div className="flex items-center justify-between mb-6">
-                    <div className="w-12 h-12 rounded-xl bg-white/95 border border-[#C6E8D5] flex items-center justify-center text-[#1E8A57] shadow-xs group-hover:bg-[#219B65] group-hover:border-[#145C3D] group-hover:text-white group-hover:scale-110 group-hover:shadow-[0_8px_20px_rgba(33,155,101,0.35)] transition-all duration-300">
+                    <div className="w-12 h-12 rounded-xl bg-white border border-gray-200 flex items-center justify-center text-[#079568] shadow-xs group-hover:bg-[#079568] group-hover:border-[#079568] group-hover:text-white group-hover:scale-105 transition-all duration-300">
                       <Icon className="w-6 h-6 stroke-[1.85]" />
                     </div>
                   </div>
 
-                  {/* Pill Tag: Pale Mint (#E6F6EE) with Dark Green Text */}
+                  {/* Pill Tag */}
                   <div className="mb-4">
-                    <span className="inline-block px-3.5 py-1 rounded-full bg-white/80 border border-[#D8EDE2] group-hover:border-[#35B979] text-[11px] font-bold text-[#0E3A26] uppercase tracking-wider transition-colors duration-200">
+                    <span className="inline-block px-3.5 py-1 rounded-full bg-gray-50 border border-gray-200 group-hover:border-[#079568] text-[11px] font-bold text-[#063F30] uppercase tracking-wider transition-colors duration-200">
                       {card.tag}
                     </span>
                   </div>
 
                   {/* Bold Dark-Green Card Title */}
-                  <h3 className="text-xl font-heading font-extrabold text-[#0E3A26] tracking-tight mb-3 transition-colors">
+                  <h3 className="text-xl font-heading font-extrabold text-[#063F30] tracking-tight mb-3 transition-colors">
                     {card.title}
                   </h3>
 
                   {/* Clean Body Copy */}
-                  <p className="text-sm text-[#4E6356] leading-relaxed">
+                  <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
                     {card.description}
                   </p>
                 </div>
 
-                {/* Bottom Hairline Divider with Green Check Icon and Validated Architecture Label */}
-                <div className="border-t border-[#D8EDE2] group-hover:border-[#A8DFC0] pt-4 mt-6 flex items-center justify-between text-xs relative z-10 transition-colors">
-                  <div className="flex items-center gap-1.5 font-semibold text-[#0E3A26]">
-                    <CheckCircle2 className="w-4 h-4 text-[#219B65] group-hover:scale-110 group-hover:text-[#145C3D] transition-transform" />
+                {/* Bottom Hairline Divider */}
+                <div className="border-t border-gray-100 pt-4 mt-6 flex items-center justify-between text-xs relative z-10 transition-colors">
+                  <div className="flex items-center gap-1.5 font-semibold text-[#063F30]">
+                    <CheckCircle2 className="w-4 h-4 text-[#079568]" />
                     <span>Validated Architecture</span>
                   </div>
-                  <span className="text-[11px] font-mono text-[#53645A] font-medium">
+                  <span className="text-[11px] font-mono text-[var(--text-muted)] font-medium">
                     {card.metric}
                   </span>
                 </div>
