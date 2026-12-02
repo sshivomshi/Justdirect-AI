@@ -1,48 +1,9 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
-import {
-  ShieldCheck,
-  TrendingUp,
-  CheckCircle2,
-} from "lucide-react";
-
-const JustdirectBrandIcon: React.FC<{ className?: string }> = () => (
-  <svg
-    viewBox="0 0 40 40"
-    className="w-8 h-8 select-none"
-    aria-label="Justdirect AI Logo"
-    role="img"
-  >
-    <text
-      x="5"
-      y="23"
-      fill="#111827"
-      fontFamily="var(--font-sora), var(--font-manrope), sans-serif"
-      fontSize="13.5"
-      fontWeight="600"
-      letterSpacing="-0.5"
-    >
-      jd
-    </text>
-    <text
-      x="20.5"
-      y="23"
-      fill="#C30A0F"
-      fontFamily="var(--font-sora), var(--font-manrope), sans-serif"
-      fontSize="13.5"
-      fontWeight="800"
-      letterSpacing="-0.5"
-    >
-      AI
-    </text>
-    <circle cx="9" cy="29.5" r="1.2" fill="#C30A0F" />
-    <circle cx="14" cy="29.5" r="1.2" fill="#C30A0F" />
-    <circle cx="19" cy="29.5" r="1.2" fill="#C30A0F" />
-    <rect x="23.5" y="28.6" width="11" height="1.8" rx="0.9" fill="#C30A0F" />
-  </svg>
-);
+import { CheckCircle2 } from "lucide-react";
 
 export const CorePhilosophy: React.FC = () => {
 
@@ -60,8 +21,7 @@ export const CorePhilosophy: React.FC = () => {
       title: "Autonomous Intelligence",
       description:
         "We develop technology that transforms complex challenges into intelligent solutions through autonomous reasoning, multi-agent swarms, and predictive modeling that drive measurable operational outcomes.",
-      icon: JustdirectBrandIcon,
-      isBrandLogo: true,
+      image: "/images/philosophy-autonomous.jpg",
       metric: "Sub-10ms Inference",
     },
     {
@@ -70,8 +30,7 @@ export const CorePhilosophy: React.FC = () => {
       title: "Mission-Critical Engineering",
       description:
         "AI is only as powerful as the infrastructure supporting it. We combine modern engineering practices with strict typing, clean architectures, resilient APIs, and zero-downtime fault tolerance.",
-      icon: ShieldCheck,
-      isBrandLogo: false,
+      image: "/images/philosophy-engineering.jpg",
       metric: "99.99% SLA Uptime",
     },
     {
@@ -80,8 +39,7 @@ export const CorePhilosophy: React.FC = () => {
       title: "Scalable Transformation",
       description:
         "Modular, cloud-agnostic solutions designed to evolve seamlessly with enterprise requirements, ensuring horizontal scaling, multi-tenant governance, and lasting technological advantage.",
-      icon: TrendingUp,
-      isBrandLogo: false,
+      image: "/images/philosophy-scalable.jpg",
       metric: "Cloud-Agnostic Scale",
     },
   ];
@@ -164,7 +122,6 @@ export const CorePhilosophy: React.FC = () => {
         ───────────────────────────────────────────────────────────── */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
           {cards.map((card, idx) => {
-            const Icon = card.icon;
             return (
               <motion.div
                 key={card.number}
@@ -172,20 +129,17 @@ export const CorePhilosophy: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.12, ease: "easeOut" }}
-                className="theme-card group p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden cursor-pointer"
+                className="theme-card group p-5 sm:p-6 flex flex-col justify-between relative overflow-hidden cursor-pointer"
               >
                 <div className="relative z-10">
-                  {/* Top Row: Rounded Square Icon Box */}
-                  <div className="flex items-center justify-between mb-6">
-                    <div
-                      className={`w-12 h-12 rounded-xl bg-white border border-gray-200 flex items-center justify-center shadow-xs transition-all duration-300 ${
-                        card.isBrandLogo
-                          ? "group-hover:border-[#079568] group-hover:scale-105"
-                          : "text-[#079568] group-hover:bg-[#079568] group-hover:border-[#079568] group-hover:text-white group-hover:scale-105"
-                      }`}
-                    >
-                      <Icon className="w-6 h-6 stroke-[1.85]" />
-                    </div>
+                  {/* Top Card Image */}
+                  <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden border border-gray-100 bg-white mb-5">
+                    <Image
+                      src={card.image}
+                      alt={card.title}
+                      fill
+                      className="object-cover object-center group-hover:scale-[1.03] transition-transform duration-500"
+                    />
                   </div>
 
                   {/* Pill Tag */}
