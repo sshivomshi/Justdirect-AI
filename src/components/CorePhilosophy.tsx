@@ -368,19 +368,19 @@ export const CorePhilosophy: React.FC = () => {
                     {card.title}
                   </h3>
 
-                  {/* Clean Body Copy */}
-                  <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+                  {/* Clean Crisp Dark Body Copy */}
+                  <p className="text-sm text-[#1F2937] leading-relaxed">
                     {card.description}
                   </p>
                 </div>
 
                 {/* Bottom Hairline Divider */}
                 <div className="border-t border-gray-100 pt-4 mt-6 flex items-center justify-between text-xs relative z-10 transition-colors">
-                  <div className="flex items-center gap-1.5 font-semibold text-[#111827] group-hover:text-[#C30A0F] transition-colors duration-200">
+                  <div className="flex items-center gap-1.5 font-semibold text-[#111827]">
                     <CheckCircle2 className="w-4 h-4 text-[#C30A0F]" />
                     <span>Validated Architecture</span>
                   </div>
-                  <span className="text-[11px] font-mono text-[var(--text-muted)] font-medium">
+                  <span className="text-[11px] font-mono text-[#374151] font-semibold">
                     {card.metric}
                   </span>
                 </div>
