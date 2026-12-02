@@ -53,65 +53,68 @@ export const CorePhilosophy: React.FC = () => {
       <div className="absolute top-0 inset-x-0 h-px bg-gray-100 z-10" />
 
       {/* ─────────────────────────────────────────────────────────────
-          CENTERED CORE PHILOSOPHY HEADER CONTENT
+          SPLIT EDITORIAL CORE PHILOSOPHY HEADER
       ───────────────────────────────────────────────────────────── */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center max-w-4xl mx-auto mb-10 md:mb-12">
-          
-          {/* Mint Pill Badge (Centered) */}
-          <motion.div
-            initial={{ opacity: 0, y: -12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
-            className="theme-pill mb-5"
-          >
-            <span className="w-2 h-2 rounded-full bg-[var(--color-emerald)] animate-pulse" />
-            <span>OUR CORE PHILOSOPHY</span>
-          </motion.div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-12 md:mb-14">
+          {/* Left Column: Badge, Headline & Summary */}
+          <div className="lg:col-span-6 text-left">
+            <motion.div
+              initial={{ opacity: 0, y: -12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, ease: "easeOut" }}
+              className="theme-pill mb-5"
+            >
+              <span className="w-2 h-2 rounded-full bg-[var(--color-emerald)] animate-pulse" />
+              <span>OUR CORE PHILOSOPHY</span>
+            </motion.div>
 
-          {/* Bold Deep Headline (Centered) */}
-          <motion.h2
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
-            className="text-3xl sm:text-5xl lg:text-6xl font-heading font-extrabold text-[#111827] tracking-tight leading-[1.12] mb-6"
-          >
-            Technology That Moves{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#C30A0F] via-[#DC2626] to-[#9E060A]">
-              Businesses Forward.
-            </span>
-          </motion.h2>
+            <motion.h2
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
+              className="text-3xl sm:text-4xl lg:text-5xl font-heading font-extrabold tracking-tight leading-[1.12] mb-5"
+            >
+              <span className="text-[#111827] hover:text-[#C30A0F] transition-colors duration-200 cursor-default">
+                Technology That Moves
+              </span>{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#C30A0F] via-[#DC2626] to-[#9E060A]">
+                Businesses Forward.
+              </span>
+            </motion.h2>
 
-          {/* Slate-Gray Centered Body Text */}
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-            className="text-base sm:text-lg md:text-xl text-[var(--text-secondary)] leading-relaxed max-w-3xl mx-auto font-normal mb-8"
-          >
-            We engineer dependable, enterprise-grade AI built to perform at scale. From autonomous multi-agent workflows to resilient cloud infrastructure, we deliver production systems your business can rely on.
-          </motion.p>
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
+              className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed font-normal"
+            >
+              We engineer dependable, enterprise-grade AI built to perform at scale. From autonomous multi-agent workflows to resilient cloud infrastructure, we deliver production systems your business can rely on.
+            </motion.p>
+          </div>
 
-          {/* Centered Architecture Badges Cluster */}
+          {/* Right Column: Balanced 2x2 Capability Grid */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
-            className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 max-w-4xl mx-auto"
+            className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5"
           >
             {capabilities.map((cap, i) => (
               <div
                 key={i}
-                className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white border border-gray-200 text-xs sm:text-sm font-semibold text-[#111827] shadow-xs hover:border-[#0A0A0A] hover:shadow-sm hover:-translate-y-0.5 transition-all duration-200"
+                className="group flex items-center gap-3 px-4 py-3.5 rounded-xl bg-white border border-gray-200 text-xs sm:text-sm font-semibold text-[#111827] shadow-xs hover:border-[#0A0A0A] hover:shadow-sm hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
               >
-                <div className="w-5 h-5 rounded-full bg-red-50 border border-red-200 flex items-center justify-center flex-shrink-0">
+                <div className="w-6 h-6 rounded-full bg-red-50 border border-red-200 group-hover:border-[#0A0A0A] flex items-center justify-center flex-shrink-0 transition-colors duration-200">
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#C30A0F]" />
                 </div>
-                <span>{cap}</span>
+                <span className="text-[#111827] group-hover:text-[#C30A0F] transition-colors duration-200">
+                  {cap}
+                </span>
               </div>
             ))}
           </motion.div>
@@ -150,7 +153,7 @@ export const CorePhilosophy: React.FC = () => {
                   </div>
 
                   {/* Bold Card Title */}
-                  <h3 className="text-xl font-heading font-extrabold text-[#111827] tracking-tight mb-3 transition-colors">
+                  <h3 className="text-xl font-heading font-extrabold text-[#111827] group-hover:text-[#C30A0F] hover:text-[#C30A0F] tracking-tight mb-3 transition-colors duration-200">
                     {card.title}
                   </h3>
 
@@ -162,7 +165,7 @@ export const CorePhilosophy: React.FC = () => {
 
                 {/* Bottom Hairline Divider */}
                 <div className="border-t border-gray-100 pt-4 mt-6 flex items-center justify-between text-xs relative z-10 transition-colors">
-                  <div className="flex items-center gap-1.5 font-semibold text-[#111827]">
+                  <div className="flex items-center gap-1.5 font-semibold text-[#111827] group-hover:text-[#C30A0F] transition-colors duration-200">
                     <CheckCircle2 className="w-4 h-4 text-[#C30A0F]" />
                     <span>Validated Architecture</span>
                   </div>

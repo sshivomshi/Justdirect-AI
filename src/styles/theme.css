@@ -200,7 +200,13 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  box-shadow: 0 1px 4px rgba(6, 63, 48, 0.04);
+  box-shadow: 0 1px 4px rgba(10, 10, 10, 0.04);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.theme-pill:hover {
+  border-color: #0A0A0A;
+  color: #C30A0F;
 }
 
 /* Reusable Glass Form Inputs */
