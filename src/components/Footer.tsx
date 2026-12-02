@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import { motion } from "framer-motion";
 import {
   ArrowRight,
   Linkedin,
@@ -56,24 +57,119 @@ export const Footer: React.FC = () => {
   const [activePolicy, setActivePolicy] = useState<PolicyKey | null>(null);
   return (
     <footer className="bg-[#0B0B0D] text-white pt-20 pb-12 border-t border-white/10 relative overflow-hidden">
+      {/* Animated Obsidian & Crimson Moving Background */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+        {/* Subtle Architectural Grid Mesh */}
+        <div
+          className="absolute inset-0 opacity-[0.14]"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px)",
+            backgroundSize: "48px 48px",
+            maskImage:
+              "radial-gradient(ellipse 85% 75% at 50% 45%, black 30%, transparent 100%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 85% 75% at 50% 45%, black 30%, transparent 100%)",
+          }}
+        />
+
+        {/* Drifting Crimson Aurora Glow 1 */}
+        <motion.div
+          animate={{
+            x: ["-8%", "12%", "-8%"],
+            y: ["-6%", "10%", "-6%"],
+            scale: [1, 1.15, 1],
+          }}
+          transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute -top-24 left-[12%] w-[460px] h-[320px] rounded-full bg-[#C30A0F]/20 blur-[110px]"
+        />
+
+        {/* Drifting Crimson Aurora Glow 2 */}
+        <motion.div
+          animate={{
+            x: ["10%", "-12%", "10%"],
+            y: ["8%", "-8%", "8%"],
+            scale: [1.1, 0.95, 1.1],
+          }}
+          transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute bottom-[-60px] right-[10%] w-[520px] h-[340px] rounded-full bg-[#DC2626]/16 blur-[120px]"
+        />
+
+        {/* Animated Flowing Neural Light Streams */}
+        <svg
+          viewBox="0 0 1440 520"
+          preserveAspectRatio="none"
+          className="absolute inset-0 w-full h-full opacity-55"
+        >
+          {[
+            {
+              d: "M -60 95 Q 360 35 720 110 T 1500 80",
+              stroke: "rgba(220, 38, 38, 0.24)",
+              dot: "#EF4444",
+              dur: "9s",
+              begin: "0s",
+            },
+            {
+              d: "M 1500 245 Q 1080 315 720 235 T -60 285",
+              stroke: "rgba(255, 255, 255, 0.1)",
+              dot: "#FCA5A5",
+              dur: "11s",
+              begin: "2s",
+            },
+            {
+              d: "M -60 410 Q 420 350 860 430 T 1500 390",
+              stroke: "rgba(220, 38, 38, 0.2)",
+              dot: "#DC2626",
+              dur: "10s",
+              begin: "4s",
+            },
+          ].map((wave, wIdx) => (
+            <g key={wIdx}>
+              <path d={wave.d} fill="none" stroke={wave.stroke} strokeWidth="1.2" />
+              <circle r="10" fill={wave.dot} opacity="0.16">
+                <animateMotion
+                  dur={wave.dur}
+                  begin={wave.begin}
+                  repeatCount="indefinite"
+                  path={wave.d}
+                />
+              </circle>
+              <circle r="3" fill={wave.dot} opacity="0.85">
+                <animateMotion
+                  dur={wave.dur}
+                  begin={wave.begin}
+                  repeatCount="indefinite"
+                  path={wave.d}
+                />
+              </circle>
+            </g>
+          ))}
+        </svg>
+      </div>
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Top Pre-Footer Banner */}
-        <div className="bg-[#141418] rounded-2xl p-8 sm:p-10 mb-16 border border-white/15 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
-          <div className="space-y-2 text-center md:text-left">
+        {/* Top Pre-Footer Banner with Subtle Sweeping Light */}
+        <div className="bg-gradient-to-br from-[#16161B]/95 via-[#121216]/95 to-[#22090C]/95 backdrop-blur-md rounded-2xl p-8 sm:p-10 mb-16 border border-white/15 hover:border-[#C30A0F]/50 transition-colors flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl relative overflow-hidden">
+          <motion.div
+            animate={{ x: ["-100%", "220%"] }}
+            transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
+            className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/[0.04] to-transparent skew-x-12 pointer-events-none"
+          />
+          <div className="space-y-2 text-center md:text-left relative z-10">
             <span className="text-xs font-mono font-bold uppercase tracking-wider text-red-400">
               Accelerate Your Enterprise Transformation
             </span>
             <h3 className="text-2xl sm:text-3xl font-heading font-extrabold text-white">
               Ready to engineer your next AI advantage?
             </h3>
-            <p className="text-sm text-lightGreen/80 max-w-xl">
+            <p className="text-sm text-gray-300 max-w-xl">
               Schedule a 30-minute discovery session with our Principal AI Architects
               to evaluate technical feasibility and ROI roadmap.
             </p>
           </div>
           <a
             href="#contact"
-            className="theme-btn-red px-6 py-3.5 text-sm shrink-0 group"
+            className="theme-btn-red px-6 py-3.5 text-sm shrink-0 group relative z-10"
           >
             <span>Let&apos;s Build Together</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -110,7 +206,7 @@ export const Footer: React.FC = () => {
                 href="https://linkedin.com"
                 target="_blank"
                 rel="noreferrer"
-                className="w-9 h-9 rounded-lg bg-white/10 hover:bg-brightEmerald hover:text-forest flex items-center justify-center text-gray-300 transition-colors"
+                className="w-9 h-9 rounded-lg bg-white/10 hover:bg-[#C30A0F] hover:text-white flex items-center justify-center text-gray-300 transition-colors"
                 aria-label="LinkedIn"
               >
                 <Linkedin className="w-4 h-4" />
@@ -119,7 +215,7 @@ export const Footer: React.FC = () => {
                 href="https://github.com/sshivomshi/Justdirect-AI"
                 target="_blank"
                 rel="noreferrer"
-                className="w-9 h-9 rounded-lg bg-white/10 hover:bg-brightEmerald hover:text-forest flex items-center justify-center text-gray-300 transition-colors"
+                className="w-9 h-9 rounded-lg bg-white/10 hover:bg-[#C30A0F] hover:text-white flex items-center justify-center text-gray-300 transition-colors"
                 aria-label="GitHub"
               >
                 <Github className="w-4 h-4" />
@@ -128,7 +224,7 @@ export const Footer: React.FC = () => {
                 href="https://instagram.com"
                 target="_blank"
                 rel="noreferrer"
-                className="w-9 h-9 rounded-lg bg-white/10 hover:bg-brightEmerald hover:text-forest flex items-center justify-center text-gray-300 transition-colors"
+                className="w-9 h-9 rounded-lg bg-white/10 hover:bg-[#C30A0F] hover:text-white flex items-center justify-center text-gray-300 transition-colors"
                 aria-label="Instagram"
               >
                 <Instagram className="w-4 h-4" />
