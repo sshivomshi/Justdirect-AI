@@ -39,15 +39,6 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
         return (
           <div className={shellClass}>
             {dotGridOverlay}
-            <div className="flex items-center justify-between text-[10px] font-mono text-emerald-300 relative z-10">
-              <span className="flex items-center gap-1.5 font-bold tracking-tight">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                TRANSFORMATION_ROADMAP
-              </span>
-              <span className="text-[9px] bg-[#0B3527] text-emerald-200 px-2 py-0.5 rounded border border-emerald-400/30">
-                STRATEGY MAP
-              </span>
-            </div>
 
             {/* Mindmap SVG + Nodes */}
             <div className="relative flex-1 my-1.5 flex items-center justify-center z-10">
@@ -112,15 +103,6 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
         return (
           <div className={shellClass}>
             {dotGridOverlay}
-            <div className="flex items-center justify-between text-[10px] font-mono text-emerald-300 relative z-10">
-              <span className="flex items-center gap-1.5 font-bold tracking-tight">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
-                MULTI_AGENT_SWARM.io
-              </span>
-              <span className="text-[9px] bg-[#0B3527] text-emerald-200 px-2 py-0.5 rounded border border-emerald-400/30">
-                STATEFUL GRAPH
-              </span>
-            </div>
 
             <div className="relative flex-1 my-1.5 flex items-center justify-center z-10">
               <svg
@@ -175,15 +157,6 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
         return (
           <div className={shellClass}>
             {dotGridOverlay}
-            <div className="flex items-center justify-between text-[10px] font-mono text-emerald-300 relative z-10">
-              <span className="flex items-center gap-1.5 font-bold tracking-tight">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                SAAS_CLOUD_ARCH
-              </span>
-              <span className="text-[9px] bg-[#0B3527] text-emerald-200 px-2 py-0.5 rounded border border-emerald-400/30">
-                NEXT.JS 14
-              </span>
-            </div>
 
             <div className="relative flex-1 my-1.5 flex items-center justify-center z-10">
               <svg
@@ -235,15 +208,6 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
         return (
           <div className={shellClass}>
             {dotGridOverlay}
-            <div className="flex items-center justify-between text-[10px] font-mono text-emerald-300 relative z-10">
-              <span className="flex items-center gap-1.5 font-bold tracking-tight">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                DATA_LAKEHOUSE_PIPELINE
-              </span>
-              <span className="text-[9px] bg-[#0B3527] text-emerald-200 px-2 py-0.5 rounded border border-emerald-400/30">
-                KUBERNETES
-              </span>
-            </div>
 
             <div className="relative flex-1 my-1.5 flex items-center justify-center z-10">
               <svg
@@ -294,15 +258,6 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
         return (
           <div className={shellClass}>
             {dotGridOverlay}
-            <div className="flex items-center justify-between text-[10px] font-mono text-emerald-300 relative z-10">
-              <span className="flex items-center gap-1.5 font-bold tracking-tight">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                AGENTOPS_TELEMETRY
-              </span>
-              <span className="text-[9px] bg-[#0B3527] text-emerald-200 px-2 py-0.5 rounded border border-emerald-400/30">
-                LIVE EVALS
-              </span>
-            </div>
 
             <div className="relative flex-1 my-1.5 flex items-center justify-center z-10">
               <svg
@@ -354,15 +309,6 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
         return (
           <div className={shellClass}>
             {dotGridOverlay}
-            <div className="flex items-center justify-between text-[10px] font-mono text-emerald-300 relative z-10">
-              <span className="flex items-center gap-1.5 font-bold tracking-tight">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                GROWTH_ENGINE_AI
-              </span>
-              <span className="text-[9px] bg-[#0B3527] text-emerald-200 px-2 py-0.5 rounded border border-emerald-400/30">
-                ROAS OPTIMIZER
-              </span>
-            </div>
 
             <div className="relative flex-1 my-1.5 flex items-center justify-center z-10">
               <svg
