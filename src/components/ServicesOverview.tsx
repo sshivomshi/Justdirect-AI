@@ -58,106 +58,132 @@ const MindmapBranch: React.FC<MindmapBranchProps> = ({
   </g>
 );
 
+interface CenteredHubProps {
+  title: string;
+  subtitle: string;
+  eyebrow?: string;
+  roundedClass?: string;
+  dur?: number;
+}
+
+/** Keeps the hub strictly centered via static wrapper while pulsing cleanly inside. */
+const CenteredHub: React.FC<CenteredHubProps> = ({
+  title,
+  subtitle,
+  eyebrow,
+  roundedClass = "rounded-xl",
+  dur = 3,
+}) => (
+  <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 pointer-events-none">
+    <motion.div
+      animate={{ scale: [1, 1.045, 1] }}
+      transition={{ duration: dur, repeat: Infinity, ease: "easeInOut" }}
+      className={`px-3 py-1.5 ${roundedClass} bg-gradient-to-b from-[#3B0B10] to-[#1D080A] border border-red-500/60 shadow-[0_0_16px_rgba(195,10,15,0.4)] group-hover:shadow-[0_0_24px_rgba(239,68,68,0.7)] text-center transition-shadow`}
+    >
+      {eyebrow && (
+        <div className="text-[6.5px] font-mono text-red-300 leading-none mb-0.5">
+          {eyebrow}
+        </div>
+      )}
+      <div className="text-[9px] font-bold text-white leading-tight whitespace-nowrap">
+        {title}
+      </div>
+      <div className="text-[7px] font-mono text-red-300 leading-tight whitespace-nowrap">
+        {subtitle}
+      </div>
+    </motion.div>
+  </div>
+);
+
 export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
   onSelectCategoryModal,
   onSelectSubservice,
 }) => {
   const [hoveredCard, setHoveredCard] = useState<string | null>(null);
 
-  // Dark obsidian & crimson architectural mindmap visuals for each of the 6 divisions
+  // Domain-specific architectural pattern + animated topology for each of the 6 divisions
   const renderVisual = (type: ServiceCategory["illustrationType"]) => {
     const shellClass =
       "w-full h-44 rounded-xl p-3.5 flex flex-col justify-between relative overflow-hidden border border-red-500/25 group-hover:border-red-500/50 bg-gradient-to-br from-[#121215] via-[#0B0B0D] to-[#1D080A] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-colors duration-300";
 
-    const dotGridOverlay = (
-      <div
-        className="absolute inset-0 opacity-20 pointer-events-none"
-        style={{
-          backgroundImage:
-            "radial-gradient(rgba(239, 68, 68, 0.35) 1px, transparent 0)",
-          backgroundSize: "14px 14px",
-        }}
-      />
-    );
-
     switch (type) {
       case "strategy":
-        // AI Strategy Blueprint Mindmap
+        // Pattern: Blueprint engineering grid + strategic compass target rings
         return (
           <div className={shellClass}>
-            {dotGridOverlay}
+            {/* Blueprint Coordinate Grid */}
+            <div
+              className="absolute inset-0 opacity-25 pointer-events-none"
+              style={{
+                backgroundImage:
+                  "linear-gradient(rgba(239,68,68,0.22) 1px, transparent 1px), linear-gradient(90deg, rgba(239,68,68,0.22) 1px, transparent 1px)",
+                backgroundSize: "18px 18px",
+              }}
+            />
 
-            {/* Mindmap SVG + Nodes */}
-            <div className="relative flex-1 my-1.5 flex items-center justify-center z-10">
+            <div className="relative flex-1 my-1 flex items-center justify-center z-10">
               <svg
                 viewBox="0 0 320 96"
                 className="w-full h-full overflow-visible"
                 aria-hidden="true"
               >
+                {/* Strategy Radar Rings */}
+                <circle cx="160" cy="48" r="24" fill="none" stroke="rgba(239, 68, 68, 0.25)" strokeDasharray="3 3" />
+                <circle cx="160" cy="48" r="42" fill="none" stroke="rgba(255, 255, 255, 0.12)" strokeDasharray="2 4" />
+
+                {/* Roadmap Branches */}
                 <MindmapBranch
-                  d="M160 48 C115 48, 95 22, 54 22"
+                  d="M160 48 C115 48, 95 20, 54 20"
                   stroke="rgba(239, 68, 68, 0.55)"
                   dotColor="#EF4444"
                   dur="2.4s"
                   begin="0s"
-                  endpoint={{ cx: 54, cy: 22, fill: "#EF4444" }}
+                  endpoint={{ cx: 54, cy: 20, fill: "#EF4444" }}
                 />
                 <MindmapBranch
-                  d="M160 48 C115 48, 95 74, 54 74"
+                  d="M160 48 C115 48, 95 76, 54 76"
                   stroke="rgba(255, 255, 255, 0.35)"
                   dotColor="#F3F4F6"
                   dur="3s"
                   begin="0.6s"
-                  endpoint={{ cx: 54, cy: 74, fill: "#E5E7EB" }}
+                  endpoint={{ cx: 54, cy: 76, fill: "#E5E7EB" }}
                 />
                 <MindmapBranch
-                  d="M160 48 C205 48, 225 22, 266 22"
+                  d="M160 48 C205 48, 225 20, 266 20"
                   stroke="rgba(239, 68, 68, 0.55)"
                   dotColor="#EF4444"
                   dur="2.7s"
                   begin="1.1s"
-                  endpoint={{ cx: 266, cy: 22, fill: "#EF4444" }}
+                  endpoint={{ cx: 266, cy: 20, fill: "#EF4444" }}
                 />
                 <MindmapBranch
-                  d="M160 48 C205 48, 225 74, 266 74"
+                  d="M160 48 C205 48, 225 76, 266 76"
                   stroke="rgba(239, 68, 68, 0.65)"
                   dotColor="#FCA5A5"
                   dur="2.5s"
                   begin="0.3s"
                   dashed
-                  endpoint={{ cx: 266, cy: 74, fill: "#EF4444" }}
+                  endpoint={{ cx: 266, cy: 76, fill: "#EF4444" }}
                 />
               </svg>
 
-              {/* Center Hub */}
-              <motion.div
-                animate={{ scale: [1, 1.04, 1] }}
-                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 px-3 py-1.5 rounded-lg bg-[#240B0D] border border-red-500/55 shadow-[0_0_16px_rgba(195,10,15,0.35)] group-hover:shadow-[0_0_22px_rgba(239,68,68,0.65)] text-center transition-shadow"
-              >
-                <div className="text-[9px] font-bold text-white leading-tight">AI Core</div>
-                <div className="text-[7px] font-mono text-red-300">ROI 4.2x</div>
-              </motion.div>
+              <CenteredHub title="AI Core" subtitle="ROI 4.2x" roundedClass="rounded-lg" dur={3} />
 
-              {/* Top-Left Node */}
               <div className="absolute left-1 top-1 px-2 py-1 rounded-md bg-[#16171B]/95 border border-white/20 group-hover:border-red-400/50 group-hover:-translate-y-0.5 transition-all duration-300 text-left">
                 <div className="text-[8px] font-bold text-white">01. Audit</div>
                 <div className="text-[7px] font-mono text-red-300">100% Mapped</div>
               </div>
 
-              {/* Bottom-Left Node */}
               <div className="absolute left-1 bottom-1 px-2 py-1 rounded-md bg-[#16171B]/95 border border-white/20 group-hover:border-white/40 group-hover:translate-y-0.5 transition-all duration-300 text-left">
                 <div className="text-[8px] font-bold text-white">02. Feasibility</div>
                 <div className="text-[7px] font-mono text-gray-300">Risk Cleared</div>
               </div>
 
-              {/* Top-Right Node */}
               <div className="absolute right-1 top-1 px-2 py-1 rounded-md bg-[#16171B]/95 border border-white/20 group-hover:border-red-400/50 group-hover:-translate-y-0.5 transition-all duration-300 text-right">
                 <div className="text-[8px] font-bold text-white">03. Blueprint</div>
                 <div className="text-[7px] font-mono text-red-300">Arch Spec</div>
               </div>
 
-              {/* Bottom-Right Node */}
               <div className="absolute right-1 bottom-1 px-2 py-1 rounded-md bg-[#16171B]/95 border border-red-500/45 group-hover:border-red-400 group-hover:translate-y-0.5 transition-all duration-300 text-right">
                 <div className="text-[8px] font-bold text-white">04. Rollout</div>
                 <div className="text-[7px] font-mono text-red-300">Exec Gate</div>
@@ -172,32 +198,37 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
         );
 
       case "robotics":
-        // Multi-Agent Swarm Mindmap Graph
+        // Pattern: Neural circuit traces + diagonal dot matrix + agent swarm ring
         return (
           <div className={shellClass}>
-            {dotGridOverlay}
+            {/* Micro Neural Dot Matrix */}
+            <div
+              className="absolute inset-0 opacity-25 pointer-events-none"
+              style={{
+                backgroundImage:
+                  "radial-gradient(rgba(239, 68, 68, 0.45) 1px, transparent 0)",
+                backgroundSize: "12px 12px",
+              }}
+            />
 
-            <div className="relative flex-1 my-1.5 flex items-center justify-center z-10">
+            <div className="relative flex-1 my-1 flex items-center justify-center z-10">
               <svg
                 viewBox="0 0 320 96"
                 className="w-full h-full overflow-visible"
                 aria-hidden="true"
               >
+                {/* Neural Circuit Perimeter Traces */}
+                <path d="M18 14 L88 14 L106 30" fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="1" />
+                <path d="M302 82 L232 82 L214 66" fill="none" stroke="rgba(239,68,68,0.22)" strokeWidth="1" />
+                <polygon points="160,18 186,33 186,63 160,78 134,63 134,33" fill="none" stroke="rgba(239,68,68,0.28)" strokeWidth="1" />
+
                 <MindmapBranch d="M160 48 C115 48, 98 20, 62 20" stroke="rgba(239, 68, 68, 0.55)" dotColor="#EF4444" dur="2.3s" begin="0.2s" />
                 <MindmapBranch d="M160 48 C115 48, 98 76, 62 76" stroke="rgba(255, 255, 255, 0.35)" dotColor="#F3F4F6" dur="2.9s" begin="0.8s" />
                 <MindmapBranch d="M160 48 C205 48, 222 20, 258 20" stroke="rgba(239, 68, 68, 0.55)" dotColor="#EF4444" dur="2.5s" begin="0s" />
                 <MindmapBranch d="M160 48 C205 48, 222 76, 258 76" stroke="rgba(239, 68, 68, 0.65)" dotColor="#FCA5A5" dur="2.7s" begin="1.2s" />
               </svg>
 
-              {/* Center Hub: LangGraph Router */}
-              <motion.div
-                animate={{ scale: [1, 1.04, 1] }}
-                transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 px-3 py-2 rounded-xl bg-gradient-to-b from-[#3B0B10] to-[#1D080A] border border-red-500/60 shadow-[0_0_18px_rgba(195,10,15,0.4)] group-hover:shadow-[0_0_24px_rgba(239,68,68,0.68)] text-center transition-shadow"
-              >
-                <div className="text-[9px] font-bold text-white leading-tight">LangGraph</div>
-                <div className="text-[7px] font-mono text-red-300">Orchestrator</div>
-              </motion.div>
+              <CenteredHub title="LangGraph" subtitle="Orchestrator" roundedClass="rounded-xl" dur={2.8} />
 
               <div className="absolute left-1 top-1 px-2.5 py-1 rounded-md bg-[#16171B]/95 border border-white/20 group-hover:border-red-400/50 group-hover:-translate-y-0.5 transition-all duration-300">
                 <div className="text-[8px] font-bold text-white">Parser Agent</div>
@@ -228,31 +259,37 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
         );
 
       case "product":
-        // SaaS Cloud Architecture Mindmap
+        // Pattern: UI wireframe modular brackets + cross-grid architecture layers
         return (
           <div className={shellClass}>
-            {dotGridOverlay}
+            {/* Subtle Architectural Wireframe Window Pattern */}
+            <div
+              className="absolute inset-0 opacity-20 pointer-events-none"
+              style={{
+                backgroundImage:
+                  "radial-gradient(rgba(255,255,255,0.28) 1px, transparent 0), linear-gradient(to right, rgba(239,68,68,0.14) 1px, transparent 1px)",
+                backgroundSize: "24px 24px",
+              }}
+            />
 
-            <div className="relative flex-1 my-1.5 flex items-center justify-center z-10">
+            <div className="relative flex-1 my-1 flex items-center justify-center z-10">
               <svg
                 viewBox="0 0 320 96"
                 className="w-full h-full overflow-visible"
                 aria-hidden="true"
               >
+                {/* Layered App Frame Guides */}
+                <rect x="44" y="10" width="232" height="76" rx="10" fill="none" stroke="rgba(255,255,255,0.1)" strokeDasharray="4 3" />
+                <line x1="62" y1="22" x2="258" y2="22" stroke="rgba(255,255,255,0.08)" strokeWidth="1" />
+                <line x1="62" y1="74" x2="258" y2="74" stroke="rgba(255,255,255,0.08)" strokeWidth="1" />
+
                 <MindmapBranch d="M160 48 C115 48, 95 22, 58 22" stroke="rgba(239, 68, 68, 0.55)" dotColor="#EF4444" dur="2.6s" begin="0s" />
                 <MindmapBranch d="M160 48 C115 48, 95 74, 58 74" stroke="rgba(255, 255, 255, 0.35)" dotColor="#F3F4F6" dur="2.8s" begin="0.7s" />
                 <MindmapBranch d="M160 48 C205 48, 225 22, 262 22" stroke="rgba(239, 68, 68, 0.55)" dotColor="#EF4444" dur="2.4s" begin="1.1s" />
                 <MindmapBranch d="M160 48 C205 48, 225 74, 262 74" stroke="rgba(255, 255, 255, 0.35)" dotColor="#F3F4F6" dur="3.1s" begin="0.4s" />
               </svg>
 
-              <motion.div
-                animate={{ scale: [1, 1.04, 1] }}
-                transition={{ duration: 3.1, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 px-3 py-1.5 rounded-xl bg-[#240B0D] border border-red-500/55 shadow-[0_0_16px_rgba(195,10,15,0.35)] group-hover:shadow-[0_0_22px_rgba(239,68,68,0.65)] text-center transition-shadow"
-              >
-                <div className="text-[9px] font-bold text-white">App Mesh</div>
-                <div className="text-[7px] font-mono text-red-300">99.99% SLA</div>
-              </motion.div>
+              <CenteredHub title="App Mesh" subtitle="99.99% SLA" roundedClass="rounded-xl" dur={3.1} />
 
               <div className="absolute left-1 top-1 px-2.5 py-1 rounded-md bg-[#16171B]/95 border border-white/20 group-hover:border-red-400/50 group-hover:-translate-y-0.5 transition-all duration-300">
                 <div className="text-[8px] font-bold text-white">Web &amp; Mobile</div>
@@ -283,18 +320,30 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
         );
 
       case "cloud":
-        // Data Lakehouse Pipeline Mindmap
+        // Pattern: Diagonal high-throughput pipeline lanes + left-to-right data flow
         return (
           <div className={shellClass}>
-            {dotGridOverlay}
+            {/* Diagonal Pipeline Lanes */}
+            <div
+              className="absolute inset-0 opacity-20 pointer-events-none"
+              style={{
+                backgroundImage:
+                  "repeating-linear-gradient(125deg, rgba(239,68,68,0.22) 0px, rgba(239,68,68,0.22) 1px, transparent 1px, transparent 14px)",
+              }}
+            />
 
-            <div className="relative flex-1 my-1.5 flex items-center justify-center z-10">
+            <div className="relative flex-1 my-1 flex items-center justify-center z-10">
               <svg
                 viewBox="0 0 320 96"
                 className="w-full h-full overflow-visible"
                 aria-hidden="true"
               >
-                <MindmapBranch d="M56 48 L118 48" stroke="rgba(239, 68, 68, 0.6)" dotColor="#EF4444" dur="1.9s" begin="0s" />
+                {/* Parallel Stream Guide Rails */}
+                <line x1="16" y1="32" x2="304" y2="32" stroke="rgba(255,255,255,0.06)" strokeWidth="1" />
+                <line x1="16" y1="48" x2="304" y2="48" stroke="rgba(239,68,68,0.12)" strokeWidth="1" />
+                <line x1="16" y1="64" x2="304" y2="64" stroke="rgba(255,255,255,0.06)" strokeWidth="1" />
+
+                <MindmapBranch d="M56 48 L122 48" stroke="rgba(239, 68, 68, 0.65)" dotColor="#EF4444" dur="1.8s" begin="0s" />
                 <MindmapBranch d="M198 48 C222 48, 228 22, 258 22" stroke="rgba(239, 68, 68, 0.55)" dotColor="#EF4444" dur="2.4s" begin="0.5s" />
                 <MindmapBranch d="M198 48 C222 48, 228 74, 258 74" stroke="rgba(255, 255, 255, 0.35)" dotColor="#F3F4F6" dur="2.7s" begin="0.9s" />
               </svg>
@@ -305,15 +354,13 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
                 <div className="text-[8.5px] font-bold text-white">Kafka / Airflow</div>
               </div>
 
-              {/* Center Warehouse */}
-              <motion.div
-                animate={{ scale: [1, 1.04, 1] }}
-                transition={{ duration: 2.9, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 px-3 py-2 rounded-xl bg-gradient-to-b from-[#3B0B10] to-[#1D080A] border border-red-500/60 shadow-[0_0_16px_rgba(195,10,15,0.35)] group-hover:shadow-[0_0_22px_rgba(239,68,68,0.65)] text-center transition-shadow"
-              >
-                <div className="text-[7px] font-mono text-red-300">WAREHOUSE</div>
-                <div className="text-[9px] font-bold text-white">PostgreSQL</div>
-              </motion.div>
+              <CenteredHub
+                eyebrow="WAREHOUSE"
+                title="PostgreSQL"
+                subtitle="Lakehouse"
+                roundedClass="rounded-xl"
+                dur={2.9}
+              />
 
               {/* Right Top Vector */}
               <div className="absolute right-1 top-1 px-2.5 py-1 rounded-md bg-[#16171B]/95 border border-white/20 group-hover:border-red-400/50 group-hover:-translate-y-0.5 transition-all duration-300 text-right">
@@ -336,31 +383,39 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
         );
 
       case "ops":
-        // AgentOps Observability & Optimization Mindmap
+        // Pattern: Telemetry heartbeat waveform + continuous closed eval loop
         return (
           <div className={shellClass}>
-            {dotGridOverlay}
+            {/* Subtle Horizontal Telemetry Scanlines */}
+            <div
+              className="absolute inset-0 opacity-20 pointer-events-none"
+              style={{
+                backgroundImage:
+                  "repeating-linear-gradient(0deg, rgba(255,255,255,0.12) 0px, rgba(255,255,255,0.12) 1px, transparent 1px, transparent 10px)",
+              }}
+            />
 
-            <div className="relative flex-1 my-1.5 flex items-center justify-center z-10">
+            <div className="relative flex-1 my-1 flex items-center justify-center z-10">
               <svg
                 viewBox="0 0 320 96"
                 className="w-full h-full overflow-visible"
                 aria-hidden="true"
               >
+                {/* Heartbeat / ECG Telemetry Waveform Backdrop */}
+                <path
+                  d="M0 54 L70 54 L84 34 L96 72 L110 22 L124 64 L138 54 L182 54 L196 36 L208 68 L222 26 L236 60 L248 54 L320 54"
+                  fill="none"
+                  stroke="rgba(239, 68, 68, 0.22)"
+                  strokeWidth="1.2"
+                />
+
                 <MindmapBranch d="M160 48 C115 48, 95 22, 62 22" stroke="rgba(255, 255, 255, 0.35)" dotColor="#F3F4F6" dur="2.9s" begin="0.3s" />
                 <MindmapBranch d="M160 48 C115 48, 95 74, 62 74" stroke="rgba(239, 68, 68, 0.6)" dotColor="#EF4444" dur="2.4s" begin="0s" />
                 <MindmapBranch d="M160 48 C205 48, 225 22, 258 22" stroke="rgba(239, 68, 68, 0.55)" dotColor="#EF4444" dur="2.6s" begin="0.9s" />
                 <MindmapBranch d="M160 48 C205 48, 225 74, 258 74" stroke="rgba(255, 255, 255, 0.35)" dotColor="#F3F4F6" dur="3.1s" begin="1.3s" />
               </svg>
 
-              <motion.div
-                animate={{ scale: [1, 1.04, 1] }}
-                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 px-3 py-1.5 rounded-xl bg-[#240B0D] border border-red-500/55 shadow-[0_0_16px_rgba(195,10,15,0.35)] group-hover:shadow-[0_0_22px_rgba(239,68,68,0.65)] text-center transition-shadow"
-              >
-                <div className="text-[9px] font-bold text-white">Eval Engine</div>
-                <div className="text-[7px] font-mono text-red-300">99.98% Pass</div>
-              </motion.div>
+              <CenteredHub title="Eval Engine" subtitle="99.98% Pass" roundedClass="rounded-xl" dur={3} />
 
               <div className="absolute left-1 top-1 px-2.5 py-1 rounded-md bg-[#16171B]/95 border border-white/20 group-hover:border-white/40 group-hover:-translate-y-0.5 transition-all duration-300">
                 <div className="text-[8px] font-bold text-white">Hallucination</div>
@@ -391,31 +446,51 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
         );
 
       case "marketing":
-        // AI Marketing Growth Engine Mindmap
+        // Pattern: Ascending growth trend curve + revenue bar silhouettes
         return (
           <div className={shellClass}>
-            {dotGridOverlay}
+            {/* Subtle Vertical Growth Column Texture */}
+            <div
+              className="absolute inset-0 opacity-20 pointer-events-none"
+              style={{
+                backgroundImage:
+                  "repeating-linear-gradient(90deg, rgba(239,68,68,0.16) 0px, rgba(239,68,68,0.16) 1px, transparent 1px, transparent 16px)",
+              }}
+            />
 
-            <div className="relative flex-1 my-1.5 flex items-center justify-center z-10">
+            <div className="relative flex-1 my-1 flex items-center justify-center z-10">
               <svg
                 viewBox="0 0 320 96"
                 className="w-full h-full overflow-visible"
                 aria-hidden="true"
               >
+                {/* Ascending Growth Momentum Curve */}
+                <path
+                  d="M12 86 Q 96 78, 160 56 T 308 14"
+                  fill="none"
+                  stroke="rgba(239, 68, 68, 0.25)"
+                  strokeWidth="1.5"
+                  strokeDasharray="3 3"
+                />
+                {[28, 36, 48, 60, 74].map((h, i) => (
+                  <rect
+                    key={i}
+                    x={198 + i * 20}
+                    y={92 - h}
+                    width="8"
+                    height={h}
+                    rx="2"
+                    fill="rgba(239, 68, 68, 0.12)"
+                  />
+                ))}
+
                 <MindmapBranch d="M160 48 C115 48, 95 22, 62 22" stroke="rgba(239, 68, 68, 0.55)" dotColor="#EF4444" dur="2.5s" begin="0s" />
                 <MindmapBranch d="M160 48 C115 48, 95 74, 62 74" stroke="rgba(255, 255, 255, 0.35)" dotColor="#F3F4F6" dur="2.8s" begin="0.7s" />
                 <MindmapBranch d="M160 48 C205 48, 225 22, 258 22" stroke="rgba(255, 255, 255, 0.35)" dotColor="#F3F4F6" dur="3s" begin="0.4s" />
                 <MindmapBranch d="M160 48 C205 48, 225 74, 258 74" stroke="rgba(239, 68, 68, 0.6)" dotColor="#EF4444" dur="2.3s" begin="1.1s" />
               </svg>
 
-              <motion.div
-                animate={{ scale: [1, 1.04, 1] }}
-                transition={{ duration: 2.9, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 px-3 py-1.5 rounded-xl bg-[#240B0D] border border-red-500/55 shadow-[0_0_16px_rgba(195,10,15,0.35)] group-hover:shadow-[0_0_22px_rgba(239,68,68,0.65)] text-center transition-shadow"
-              >
-                <div className="text-[9px] font-bold text-white">ROAS Core</div>
-                <div className="text-[7px] font-mono text-red-300">+38.4% Lift</div>
-              </motion.div>
+              <CenteredHub title="ROAS Core" subtitle="+38.4% Lift" roundedClass="rounded-xl" dur={2.9} />
 
               <div className="absolute left-1 top-1 px-2.5 py-1 rounded-md bg-[#16171B]/95 border border-white/20 group-hover:border-red-400/50 group-hover:-translate-y-0.5 transition-all duration-300">
                 <div className="text-[8px] font-bold text-white">Creatives</div>
