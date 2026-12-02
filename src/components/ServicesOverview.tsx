@@ -17,224 +17,394 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
 }) => {
   const [hoveredCard, setHoveredCard] = useState<string | null>(null);
 
-  // Custom technical visuals for each of the 6 divisions
+  // Dark-themed interactive architectural mindmap visuals for each of the 6 divisions
   const renderVisual = (type: ServiceCategory["illustrationType"]) => {
+    const shellClass =
+      "w-full h-44 rounded-xl p-3.5 flex flex-col justify-between relative overflow-hidden border border-[#10B981]/25 bg-gradient-to-br from-[#06241B] via-[#041711] to-[#082B20] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]";
+
+    const dotGridOverlay = (
+      <div
+        className="absolute inset-0 opacity-20 pointer-events-none"
+        style={{
+          backgroundImage:
+            "radial-gradient(rgba(52, 211, 153, 0.35) 1px, transparent 0)",
+          backgroundSize: "14px 14px",
+        }}
+      />
+    );
+
     switch (type) {
       case "strategy":
-        // AI Strategy Blueprint & Architecture Visual
+        // AI Strategy Blueprint Mindmap
         return (
-          <div className="w-full h-36 bg-gradient-to-br from-paleMint to-lightGreen rounded-xl p-3 flex flex-col justify-between border border-mint/50 relative overflow-hidden">
-            <div className="flex items-center justify-between text-[11px] font-mono text-darkEmerald">
-              <span className="flex items-center gap-1 font-bold">
-                <span className="w-1.5 h-1.5 rounded-full bg-brightEmerald" />
-                TRANSFORMATION_ROADMAP.v2
+          <div className={shellClass}>
+            {dotGridOverlay}
+            <div className="flex items-center justify-between text-[10px] font-mono text-emerald-300 relative z-10">
+              <span className="flex items-center gap-1.5 font-bold tracking-tight">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                TRANSFORMATION_ROADMAP
               </span>
-              <span className="text-[10px] bg-white px-2 py-0.5 rounded border border-mint">
-                STRATEGY PHASE
+              <span className="text-[9px] bg-[#0B3527] text-emerald-200 px-2 py-0.5 rounded border border-emerald-400/30">
+                STRATEGY MAP
               </span>
             </div>
-            <div className="grid grid-cols-4 gap-1.5 my-auto">
-              <div className="p-1.5 bg-white rounded border border-mint/60 text-center">
-                <div className="text-[9px] font-bold text-forest">Audit</div>
-                <div className="w-full bg-paleMint h-1 rounded mt-1 overflow-hidden">
-                  <div className="bg-primaryGreen h-full w-full" />
-                </div>
+
+            {/* Mindmap SVG + Nodes */}
+            <div className="relative flex-1 my-1.5 flex items-center justify-center z-10">
+              <svg
+                viewBox="0 0 320 96"
+                className="w-full h-full overflow-visible"
+                aria-hidden="true"
+              >
+                {/* Curved Mindmap Branches from Core */}
+                <path d="M160 48 C115 48, 95 22, 54 22" fill="none" stroke="rgba(52, 211, 153, 0.45)" strokeWidth="1.4" />
+                <path d="M160 48 C115 48, 95 74, 54 74" fill="none" stroke="rgba(52, 211, 153, 0.45)" strokeWidth="1.4" />
+                <path d="M160 48 C205 48, 225 22, 266 22" fill="none" stroke="rgba(52, 211, 153, 0.45)" strokeWidth="1.4" />
+                <path d="M160 48 C205 48, 225 74, 266 74" fill="none" stroke="rgba(239, 68, 68, 0.55)" strokeWidth="1.4" strokeDasharray="3 2" />
+
+                {/* Endpoint Connection Dots */}
+                <circle cx="54" cy="22" r="2.5" fill="#34D399" />
+                <circle cx="54" cy="74" r="2.5" fill="#34D399" />
+                <circle cx="266" cy="22" r="2.5" fill="#34D399" />
+                <circle cx="266" cy="74" r="2.5" fill="#EF4444" />
+              </svg>
+
+              {/* Center Hub */}
+              <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 px-3 py-1.5 rounded-lg bg-[#0C3B2C] border border-emerald-400/50 shadow-[0_0_16px_rgba(16,185,129,0.28)] text-center">
+                <div className="text-[9px] font-bold text-white leading-tight">AI Core</div>
+                <div className="text-[7px] font-mono text-emerald-300">ROI 4.2x</div>
               </div>
-              <div className="p-1.5 bg-white rounded border border-mint/60 text-center">
-                <div className="text-[9px] font-bold text-forest">Feasibility</div>
-                <div className="w-full bg-paleMint h-1 rounded mt-1 overflow-hidden">
-                  <div className="bg-primaryGreen h-full w-4/5" />
-                </div>
+
+              {/* Top-Left Node */}
+              <div className="absolute left-1 top-1 px-2 py-1 rounded-md bg-[#09291E]/95 border border-emerald-500/30 text-left">
+                <div className="text-[8px] font-bold text-white">01. Audit</div>
+                <div className="text-[7px] font-mono text-emerald-300">100% Mapped</div>
               </div>
-              <div className="p-1.5 bg-white rounded border border-mint/60 text-center">
-                <div className="text-[9px] font-bold text-forest">Blueprint</div>
-                <div className="w-full bg-paleMint h-1 rounded mt-1 overflow-hidden">
-                  <div className="bg-primaryGreen h-full w-3/5" />
-                </div>
+
+              {/* Bottom-Left Node */}
+              <div className="absolute left-1 bottom-1 px-2 py-1 rounded-md bg-[#09291E]/95 border border-emerald-500/30 text-left">
+                <div className="text-[8px] font-bold text-white">02. Feasibility</div>
+                <div className="text-[7px] font-mono text-emerald-300">Risk Cleared</div>
               </div>
-              <div className="p-1.5 bg-white rounded border border-mint/60 text-center">
-                <div className="text-[9px] font-bold text-forest">Rollout</div>
-                <div className="w-full bg-paleMint h-1 rounded mt-1 overflow-hidden">
-                  <div className="bg-brightEmerald h-full w-2/5" />
-                </div>
+
+              {/* Top-Right Node */}
+              <div className="absolute right-1 top-1 px-2 py-1 rounded-md bg-[#09291E]/95 border border-emerald-500/30 text-right">
+                <div className="text-[8px] font-bold text-white">03. Blueprint</div>
+                <div className="text-[7px] font-mono text-emerald-300">Arch Spec</div>
+              </div>
+
+              {/* Bottom-Right Node */}
+              <div className="absolute right-1 bottom-1 px-2 py-1 rounded-md bg-[#09291E]/95 border border-red-400/40 text-right">
+                <div className="text-[8px] font-bold text-white">04. Rollout</div>
+                <div className="text-[7px] font-mono text-red-300">Exec Gate</div>
               </div>
             </div>
-            <div className="flex items-center justify-between text-[10px] text-bodyText">
+
+            <div className="flex items-center justify-between text-[9.5px] text-emerald-100/75 relative z-10">
               <span>Enterprise ROI Target: 4.2x</span>
-              <span className="font-semibold text-primaryGreen">Governance: Active</span>
+              <span className="font-semibold text-emerald-300">Governance: Active</span>
             </div>
           </div>
         );
 
       case "robotics":
-        // Intelligent Robotic Brain & Neural Network
+        // Multi-Agent Swarm Mindmap Graph
         return (
-          <div className="w-full h-36 bg-gradient-to-br from-paleMint to-lightGreen rounded-xl p-3 flex flex-col justify-between border border-mint/50 relative overflow-hidden">
-            <div className="flex items-center justify-between text-[11px] font-mono text-darkEmerald">
-              <span className="flex items-center gap-1 font-bold">
-                <span className="w-1.5 h-1.5 rounded-full bg-brightEmerald animate-ping" />
+          <div className={shellClass}>
+            {dotGridOverlay}
+            <div className="flex items-center justify-between text-[10px] font-mono text-emerald-300 relative z-10">
+              <span className="flex items-center gap-1.5 font-bold tracking-tight">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
                 MULTI_AGENT_SWARM.io
               </span>
-              <span className="text-[10px] bg-white px-2 py-0.5 rounded border border-mint">
+              <span className="text-[9px] bg-[#0B3527] text-emerald-200 px-2 py-0.5 rounded border border-emerald-400/30">
                 STATEFUL GRAPH
               </span>
             </div>
-            <div className="flex items-center justify-around my-auto">
-              <div className="w-10 h-10 rounded-lg bg-white border border-mint flex flex-col items-center justify-center shadow-xs">
-                <span className="text-[8px] font-bold text-darkEmerald">Agent 1</span>
-                <span className="text-[7px] text-bodyText">Parser</span>
+
+            <div className="relative flex-1 my-1.5 flex items-center justify-center z-10">
+              <svg
+                viewBox="0 0 320 96"
+                className="w-full h-full overflow-visible"
+                aria-hidden="true"
+              >
+                <path d="M160 48 C115 48, 98 20, 62 20" fill="none" stroke="rgba(52, 211, 153, 0.5)" strokeWidth="1.5" />
+                <path d="M160 48 C115 48, 98 76, 62 76" fill="none" stroke="rgba(52, 211, 153, 0.5)" strokeWidth="1.5" />
+                <path d="M160 48 C205 48, 222 20, 258 20" fill="none" stroke="rgba(52, 211, 153, 0.5)" strokeWidth="1.5" />
+                <path d="M160 48 C205 48, 222 76, 258 76" fill="none" stroke="rgba(239, 68, 68, 0.55)" strokeWidth="1.5" />
+                <circle cx="110" cy="34" r="2" fill="#6EE7B7" />
+                <circle cx="210" cy="34" r="2" fill="#6EE7B7" />
+              </svg>
+
+              {/* Center Hub: LangGraph Router */}
+              <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 px-3 py-2 rounded-xl bg-gradient-to-b from-[#0F4C38] to-[#082B20] border border-emerald-400/60 shadow-[0_0_18px_rgba(16,185,129,0.35)] text-center">
+                <div className="text-[9px] font-bold text-white leading-tight">LangGraph</div>
+                <div className="text-[7px] font-mono text-emerald-300">Orchestrator</div>
               </div>
-              <div className="h-0.5 w-6 bg-brightEmerald" />
-              <div className="w-12 h-12 rounded-xl bg-darkEmerald text-white flex flex-col items-center justify-center shadow-md">
-                <span className="text-[8px] font-bold text-mint">LangGraph</span>
-                <span className="text-[7px] text-lightGreen">Router</span>
+
+              <div className="absolute left-1 top-1 px-2.5 py-1 rounded-md bg-[#09291E]/95 border border-emerald-500/35">
+                <div className="text-[8px] font-bold text-white">Parser Agent</div>
+                <div className="text-[7px] font-mono text-emerald-300">Ingest</div>
               </div>
-              <div className="h-0.5 w-6 bg-brightEmerald" />
-              <div className="w-10 h-10 rounded-lg bg-white border border-mint flex flex-col items-center justify-center shadow-xs">
-                <span className="text-[8px] font-bold text-darkEmerald">Agent 2</span>
-                <span className="text-[7px] text-bodyText">Executor</span>
+
+              <div className="absolute left-1 bottom-1 px-2.5 py-1 rounded-md bg-[#09291E]/95 border border-emerald-500/35">
+                <div className="text-[8px] font-bold text-white">Qdrant RAG</div>
+                <div className="text-[7px] font-mono text-emerald-300">Hybrid Memory</div>
+              </div>
+
+              <div className="absolute right-1 top-1 px-2.5 py-1 rounded-md bg-[#09291E]/95 border border-emerald-500/35 text-right">
+                <div className="text-[8px] font-bold text-white">Tool Executor</div>
+                <div className="text-[7px] font-mono text-emerald-300">Autonomous</div>
+              </div>
+
+              <div className="absolute right-1 bottom-1 px-2.5 py-1 rounded-md bg-[#09291E]/95 border border-red-400/40 text-right">
+                <div className="text-[8px] font-bold text-white">Guardrails</div>
+                <div className="text-[7px] font-mono text-red-300">Verified</div>
               </div>
             </div>
-            <div className="flex items-center justify-between text-[10px] text-bodyText">
+
+            <div className="flex items-center justify-between text-[9.5px] text-emerald-100/75 relative z-10">
               <span>Vector Search: Qdrant Hybrid</span>
-              <span className="font-semibold text-primaryGreen">Latency: 14ms</span>
+              <span className="font-semibold text-emerald-300">Latency: 14ms</span>
             </div>
           </div>
         );
 
       case "product":
-        // Modern SaaS Interface & Software Architecture
+        // SaaS Cloud Architecture Mindmap
         return (
-          <div className="w-full h-36 bg-gradient-to-br from-paleMint to-lightGreen rounded-xl p-3 flex flex-col justify-between border border-mint/50 relative overflow-hidden">
-            <div className="flex items-center justify-between text-[11px] font-mono text-darkEmerald">
-              <span className="flex items-center gap-1 font-bold">
-                <span className="w-1.5 h-1.5 rounded-full bg-primaryGreen" />
-                SAAS_CLOUD_ARCHITECTURE
+          <div className={shellClass}>
+            {dotGridOverlay}
+            <div className="flex items-center justify-between text-[10px] font-mono text-emerald-300 relative z-10">
+              <span className="flex items-center gap-1.5 font-bold tracking-tight">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                SAAS_CLOUD_ARCH
               </span>
-              <span className="text-[10px] bg-white px-2 py-0.5 rounded border border-mint">
+              <span className="text-[9px] bg-[#0B3527] text-emerald-200 px-2 py-0.5 rounded border border-emerald-400/30">
                 NEXT.JS 14
               </span>
             </div>
-            <div className="bg-white/90 rounded-lg p-2 border border-mint/60 my-auto shadow-xs">
-              <div className="flex items-center justify-between border-b border-gray-100 pb-1 mb-1 text-[9px] font-bold text-forest">
-                <span>Enterprise Dashboard</span>
-                <span className="text-brightEmerald font-mono">99.99% Uptime</span>
+
+            <div className="relative flex-1 my-1.5 flex items-center justify-center z-10">
+              <svg
+                viewBox="0 0 320 96"
+                className="w-full h-full overflow-visible"
+                aria-hidden="true"
+              >
+                <path d="M160 48 C115 48, 95 22, 58 22" fill="none" stroke="rgba(52, 211, 153, 0.48)" strokeWidth="1.4" />
+                <path d="M160 48 C115 48, 95 74, 58 74" fill="none" stroke="rgba(52, 211, 153, 0.48)" strokeWidth="1.4" />
+                <path d="M160 48 C205 48, 225 22, 262 22" fill="none" stroke="rgba(52, 211, 153, 0.48)" strokeWidth="1.4" />
+                <path d="M160 48 C205 48, 225 74, 262 74" fill="none" stroke="rgba(52, 211, 153, 0.48)" strokeWidth="1.4" />
+              </svg>
+
+              <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 px-3 py-1.5 rounded-xl bg-[#0C3B2C] border border-emerald-400/50 shadow-[0_0_16px_rgba(16,185,129,0.3)] text-center">
+                <div className="text-[9px] font-bold text-white">App Mesh</div>
+                <div className="text-[7px] font-mono text-emerald-300">99.99% SLA</div>
               </div>
-              <div className="grid grid-cols-3 gap-1">
-                <div className="bg-lightGreen p-1 rounded text-center">
-                  <div className="text-[7px] text-bodyText">Throughput</div>
-                  <div className="text-[9px] font-bold text-forest">42k req/s</div>
-                </div>
-                <div className="bg-lightGreen p-1 rounded text-center">
-                  <div className="text-[7px] text-bodyText">P99 SLA</div>
-                  <div className="text-[9px] font-bold text-forest">48 ms</div>
-                </div>
-                <div className="bg-lightGreen p-1 rounded text-center">
-                  <div className="text-[7px] text-bodyText">Tenants</div>
-                  <div className="text-[9px] font-bold text-forest">100% Isolated</div>
-                </div>
+
+              <div className="absolute left-1 top-1 px-2.5 py-1 rounded-md bg-[#09291E]/95 border border-emerald-500/35">
+                <div className="text-[8px] font-bold text-white">Web &amp; Mobile</div>
+                <div className="text-[7px] font-mono text-emerald-300">React / RN</div>
+              </div>
+
+              <div className="absolute left-1 bottom-1 px-2.5 py-1 rounded-md bg-[#09291E]/95 border border-emerald-500/35">
+                <div className="text-[8px] font-bold text-white">API Gateway</div>
+                <div className="text-[7px] font-mono text-emerald-300">42k req/s</div>
+              </div>
+
+              <div className="absolute right-1 top-1 px-2.5 py-1 rounded-md bg-[#09291E]/95 border border-emerald-500/35 text-right">
+                <div className="text-[8px] font-bold text-white">Edge Cache</div>
+                <div className="text-[7px] font-mono text-emerald-300">48ms P99</div>
+              </div>
+
+              <div className="absolute right-1 bottom-1 px-2.5 py-1 rounded-md bg-[#09291E]/95 border border-emerald-500/35 text-right">
+                <div className="text-[8px] font-bold text-white">Multi-Tenant</div>
+                <div className="text-[7px] font-mono text-emerald-300">Isolated</div>
               </div>
             </div>
-            <div className="flex items-center justify-between text-[10px] text-bodyText">
+
+            <div className="flex items-center justify-between text-[9.5px] text-emerald-100/75 relative z-10">
               <span>TypeScript • React Native • Tailwind</span>
-              <span className="font-semibold text-primaryGreen">Zero Downtime</span>
+              <span className="font-semibold text-emerald-300">Zero Downtime</span>
             </div>
           </div>
         );
 
       case "cloud":
-        // Cloud Infrastructure & Connected Data Pipelines
+        // Data Lakehouse Pipeline Mindmap
         return (
-          <div className="w-full h-36 bg-gradient-to-br from-paleMint to-lightGreen rounded-xl p-3 flex flex-col justify-between border border-mint/50 relative overflow-hidden">
-            <div className="flex items-center justify-between text-[11px] font-mono text-darkEmerald">
-              <span className="flex items-center gap-1 font-bold">
-                <span className="w-1.5 h-1.5 rounded-full bg-brightEmerald" />
+          <div className={shellClass}>
+            {dotGridOverlay}
+            <div className="flex items-center justify-between text-[10px] font-mono text-emerald-300 relative z-10">
+              <span className="flex items-center gap-1.5 font-bold tracking-tight">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                 DATA_LAKEHOUSE_PIPELINE
               </span>
-              <span className="text-[10px] bg-white px-2 py-0.5 rounded border border-mint">
+              <span className="text-[9px] bg-[#0B3527] text-emerald-200 px-2 py-0.5 rounded border border-emerald-400/30">
                 KUBERNETES
               </span>
             </div>
-            <div className="grid grid-cols-3 gap-2 my-auto">
-              <div className="bg-white p-1.5 rounded border border-mint/60 text-center">
-                <div className="text-[8px] text-bodyText font-mono">Stream</div>
-                <div className="text-[9px] font-bold text-forest">Kafka / Airflow</div>
+
+            <div className="relative flex-1 my-1.5 flex items-center justify-center z-10">
+              <svg
+                viewBox="0 0 320 96"
+                className="w-full h-full overflow-visible"
+                aria-hidden="true"
+              >
+                <path d="M56 48 L118 48" fill="none" stroke="rgba(52, 211, 153, 0.55)" strokeWidth="1.5" />
+                <path d="M198 48 C222 48, 228 22, 258 22" fill="none" stroke="rgba(52, 211, 153, 0.5)" strokeWidth="1.5" />
+                <path d="M198 48 C222 48, 228 74, 258 74" fill="none" stroke="rgba(52, 211, 153, 0.5)" strokeWidth="1.5" />
+                <circle cx="95" cy="48" r="2.2" fill="#34D399" />
+              </svg>
+
+              {/* Stream Source */}
+              <div className="absolute left-1 top-1/2 -translate-y-1/2 px-2.5 py-2 rounded-lg bg-[#09291E]/95 border border-emerald-500/35">
+                <div className="text-[7px] font-mono text-emerald-300">STREAM</div>
+                <div className="text-[8.5px] font-bold text-white">Kafka / Airflow</div>
               </div>
-              <div className="bg-darkEmerald text-white p-1.5 rounded text-center shadow-xs">
-                <div className="text-[8px] text-mint font-mono">Warehouse</div>
+
+              {/* Center Warehouse */}
+              <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 px-3 py-2 rounded-xl bg-gradient-to-b from-[#0F4C38] to-[#082B20] border border-emerald-400/60 shadow-[0_0_16px_rgba(16,185,129,0.3)] text-center">
+                <div className="text-[7px] font-mono text-emerald-300">WAREHOUSE</div>
                 <div className="text-[9px] font-bold text-white">PostgreSQL</div>
               </div>
-              <div className="bg-white p-1.5 rounded border border-mint/60 text-center">
-                <div className="text-[8px] text-bodyText font-mono">Vector DB</div>
-                <div className="text-[9px] font-bold text-forest">Qdrant</div>
+
+              {/* Right Top Vector */}
+              <div className="absolute right-1 top-1 px-2.5 py-1 rounded-md bg-[#09291E]/95 border border-emerald-500/35 text-right">
+                <div className="text-[8px] font-bold text-white">Vector DB</div>
+                <div className="text-[7px] font-mono text-emerald-300">Qdrant Index</div>
+              </div>
+
+              {/* Right Bottom Cloud Infra */}
+              <div className="absolute right-1 bottom-1 px-2.5 py-1 rounded-md bg-[#09291E]/95 border border-emerald-500/35 text-right">
+                <div className="text-[8px] font-bold text-white">K8s Cluster</div>
+                <div className="text-[7px] font-mono text-emerald-300">Auto-Scale</div>
               </div>
             </div>
-            <div className="flex items-center justify-between text-[10px] text-bodyText">
+
+            <div className="flex items-center justify-between text-[9.5px] text-emerald-100/75 relative z-10">
               <span>CI/CD: GitHub Actions</span>
-              <span className="font-semibold text-primaryGreen">Terraform IaC</span>
+              <span className="font-semibold text-emerald-300">Terraform IaC</span>
             </div>
           </div>
         );
 
       case "ops":
-        // AI Monitoring & System Optimization Interface
+        // AgentOps Observability & Optimization Mindmap
         return (
-          <div className="w-full h-36 bg-gradient-to-br from-paleMint to-lightGreen rounded-xl p-3 flex flex-col justify-between border border-mint/50 relative overflow-hidden">
-            <div className="flex items-center justify-between text-[11px] font-mono text-darkEmerald">
-              <span className="flex items-center gap-1 font-bold">
-                <span className="w-1.5 h-1.5 rounded-full bg-brightEmerald animate-pulse" />
+          <div className={shellClass}>
+            {dotGridOverlay}
+            <div className="flex items-center justify-between text-[10px] font-mono text-emerald-300 relative z-10">
+              <span className="flex items-center gap-1.5 font-bold tracking-tight">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                 AGENTOPS_TELEMETRY
               </span>
-              <span className="text-[10px] bg-white px-2 py-0.5 rounded border border-mint">
-                LIVE METRICS
+              <span className="text-[9px] bg-[#0B3527] text-emerald-200 px-2 py-0.5 rounded border border-emerald-400/30">
+                LIVE EVALS
               </span>
             </div>
-            <div className="bg-white p-2 rounded-lg border border-mint/60 my-auto space-y-1">
-              <div className="flex justify-between text-[9px] text-bodyText font-mono">
-                <span>Model Hallucination Rate:</span>
-                <span className="font-bold text-primaryGreen">0.02% (Target &lt; 0.1%)</span>
+
+            <div className="relative flex-1 my-1.5 flex items-center justify-center z-10">
+              <svg
+                viewBox="0 0 320 96"
+                className="w-full h-full overflow-visible"
+                aria-hidden="true"
+              >
+                <path d="M160 48 C115 48, 95 22, 62 22" fill="none" stroke="rgba(52, 211, 153, 0.48)" strokeWidth="1.4" />
+                <path d="M160 48 C115 48, 95 74, 62 74" fill="none" stroke="rgba(239, 68, 68, 0.5)" strokeWidth="1.4" />
+                <path d="M160 48 C205 48, 225 22, 258 22" fill="none" stroke="rgba(52, 211, 153, 0.48)" strokeWidth="1.4" />
+                <path d="M160 48 C205 48, 225 74, 258 74" fill="none" stroke="rgba(52, 211, 153, 0.48)" strokeWidth="1.4" />
+              </svg>
+
+              <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 px-3 py-1.5 rounded-xl bg-[#0C3B2C] border border-emerald-400/55 shadow-[0_0_16px_rgba(16,185,129,0.28)] text-center">
+                <div className="text-[9px] font-bold text-white">Eval Engine</div>
+                <div className="text-[7px] font-mono text-emerald-300">99.98% Pass</div>
               </div>
-              <div className="w-full bg-lightGreen h-1.5 rounded-full overflow-hidden">
-                <div className="bg-brightEmerald h-full w-[98%]" />
+
+              <div className="absolute left-1 top-1 px-2.5 py-1 rounded-md bg-[#09291E]/95 border border-emerald-500/35">
+                <div className="text-[8px] font-bold text-white">Hallucination</div>
+                <div className="text-[7px] font-mono text-emerald-300">0.02% Rate</div>
               </div>
-              <div className="flex justify-between text-[9px] text-bodyText font-mono pt-0.5">
-                <span>Token Spend Optimization:</span>
-                <span className="font-bold text-darkEmerald">-42% vs Baseline</span>
+
+              <div className="absolute left-1 bottom-1 px-2.5 py-1 rounded-md bg-[#09291E]/95 border border-red-400/40">
+                <div className="text-[8px] font-bold text-white">Drift Alert</div>
+                <div className="text-[7px] font-mono text-red-300">Auto-Guard</div>
+              </div>
+
+              <div className="absolute right-1 top-1 px-2.5 py-1 rounded-md bg-[#09291E]/95 border border-emerald-500/35 text-right">
+                <div className="text-[8px] font-bold text-white">Token Spend</div>
+                <div className="text-[7px] font-mono text-emerald-300">-42% Cost</div>
+              </div>
+
+              <div className="absolute right-1 bottom-1 px-2.5 py-1 rounded-md bg-[#09291E]/95 border border-emerald-500/35 text-right">
+                <div className="text-[8px] font-bold text-white">Prompt Cache</div>
+                <div className="text-[7px] font-mono text-emerald-300">Active Hit</div>
               </div>
             </div>
-            <div className="flex items-center justify-between text-[10px] text-bodyText">
+
+            <div className="flex items-center justify-between text-[9.5px] text-emerald-100/75 relative z-10">
               <span>24/7 Incident Response</span>
-              <span className="font-semibold text-primaryGreen">Continuous Eval</span>
+              <span className="font-semibold text-emerald-300">Continuous Eval</span>
             </div>
           </div>
         );
 
       case "marketing":
-        // AI-Powered Marketing Analytics & Creative Studio
+        // AI Marketing Growth Engine Mindmap
         return (
-          <div className="w-full h-36 bg-gradient-to-br from-paleMint to-lightGreen rounded-xl p-3 flex flex-col justify-between border border-mint/50 relative overflow-hidden">
-            <div className="flex items-center justify-between text-[11px] font-mono text-darkEmerald">
-              <span className="flex items-center gap-1 font-bold">
-                <span className="w-1.5 h-1.5 rounded-full bg-brightEmerald" />
+          <div className={shellClass}>
+            {dotGridOverlay}
+            <div className="flex items-center justify-between text-[10px] font-mono text-emerald-300 relative z-10">
+              <span className="flex items-center gap-1.5 font-bold tracking-tight">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                 GROWTH_ENGINE_AI
               </span>
-              <span className="text-[10px] bg-white px-2 py-0.5 rounded border border-mint">
+              <span className="text-[9px] bg-[#0B3527] text-emerald-200 px-2 py-0.5 rounded border border-emerald-400/30">
                 ROAS OPTIMIZER
               </span>
             </div>
-            <div className="grid grid-cols-2 gap-2 my-auto">
-              <div className="bg-white p-1.5 rounded border border-mint/60">
-                <div className="text-[8px] text-bodyText">Creative Variations</div>
-                <div className="text-[11px] font-bold text-forest">140+ Assets/Wk</div>
+
+            <div className="relative flex-1 my-1.5 flex items-center justify-center z-10">
+              <svg
+                viewBox="0 0 320 96"
+                className="w-full h-full overflow-visible"
+                aria-hidden="true"
+              >
+                <path d="M160 48 C115 48, 95 22, 62 22" fill="none" stroke="rgba(52, 211, 153, 0.48)" strokeWidth="1.4" />
+                <path d="M160 48 C115 48, 95 74, 62 74" fill="none" stroke="rgba(52, 211, 153, 0.48)" strokeWidth="1.4" />
+                <path d="M160 48 C205 48, 225 22, 258 22" fill="none" stroke="rgba(52, 211, 153, 0.48)" strokeWidth="1.4" />
+                <path d="M160 48 C205 48, 225 74, 258 74" fill="none" stroke="rgba(239, 68, 68, 0.55)" strokeWidth="1.4" />
+              </svg>
+
+              <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 px-3 py-1.5 rounded-xl bg-[#0C3B2C] border border-emerald-400/55 shadow-[0_0_16px_rgba(16,185,129,0.28)] text-center">
+                <div className="text-[9px] font-bold text-white">ROAS Core</div>
+                <div className="text-[7px] font-mono text-emerald-300">+38.4% Lift</div>
               </div>
-              <div className="bg-white p-1.5 rounded border border-mint/60">
-                <div className="text-[8px] text-bodyText">Lead Conversion</div>
-                <div className="text-[11px] font-bold text-primaryGreen">+38.4% Lift</div>
+
+              <div className="absolute left-1 top-1 px-2.5 py-1 rounded-md bg-[#09291E]/95 border border-emerald-500/35">
+                <div className="text-[8px] font-bold text-white">Creatives</div>
+                <div className="text-[7px] font-mono text-emerald-300">140+ / Wk</div>
+              </div>
+
+              <div className="absolute left-1 bottom-1 px-2.5 py-1 rounded-md bg-[#09291E]/95 border border-emerald-500/35">
+                <div className="text-[8px] font-bold text-white">Attribution</div>
+                <div className="text-[7px] font-mono text-emerald-300">Multi-Touch</div>
+              </div>
+
+              <div className="absolute right-1 top-1 px-2.5 py-1 rounded-md bg-[#09291E]/95 border border-emerald-500/35 text-right">
+                <div className="text-[8px] font-bold text-white">Paid Media</div>
+                <div className="text-[7px] font-mono text-emerald-300">Meta &amp; PMax</div>
+              </div>
+
+              <div className="absolute right-1 bottom-1 px-2.5 py-1 rounded-md bg-[#09291E]/95 border border-red-400/40 text-right">
+                <div className="text-[8px] font-bold text-white">Nurture AI</div>
+                <div className="text-[7px] font-mono text-red-300">Auto-Convert</div>
               </div>
             </div>
-            <div className="flex items-center justify-between text-[10px] text-bodyText">
-              <span>Meta Ads • Google PMax • Email Nurture</span>
-              <span className="font-semibold text-primaryGreen">Algorithmic</span>
+
+            <div className="flex items-center justify-between text-[9.5px] text-emerald-100/75 relative z-10">
+              <span>Meta Ads • Google PMax • Email</span>
+              <span className="font-semibold text-emerald-300">Algorithmic</span>
             </div>
           </div>
         );
