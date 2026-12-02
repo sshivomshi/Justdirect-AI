@@ -5,7 +5,6 @@ import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { CorePhilosophy } from "@/components/CorePhilosophy";
 import { ServicesOverview } from "@/components/ServicesOverview";
-import { TechEcosystem } from "@/components/TechEcosystem";
 import { DevelopmentProcess } from "@/components/DevelopmentProcess";
 import { EngagementModels } from "@/components/EngagementModels";
 import { AboutSection } from "@/components/AboutSection";
@@ -62,10 +61,7 @@ export default function HomePage() {
           onSelectSubservice={handleSelectSubservice}
         />
 
-        {/* 3. Technology Ecosystem */}
-        <TechEcosystem />
-
-        {/* 4. Our Development Process (6-Phase Timeline) */}
+        {/* 3. Our Development Process (6-Phase Timeline) */}
         <DevelopmentProcess />
 
         {/* 5. Engagement Models */}

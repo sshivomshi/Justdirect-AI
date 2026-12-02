@@ -177,13 +177,13 @@ export const Footer: React.FC = () => {
                 </a>
               </li>
               <li>
-                <a href="#technologies" className="hover:text-brightEmerald transition-colors">
-                  Tech Ecosystem
+                <a href="#process" className="hover:text-brightEmerald transition-colors">
+                  Delivery Process
                 </a>
               </li>
               <li>
-                <a href="#process" className="hover:text-brightEmerald transition-colors">
-                  Delivery Process
+                <a href="#engagement" className="hover:text-brightEmerald transition-colors">
+                  Engagement Models
                 </a>
               </li>
               <li>

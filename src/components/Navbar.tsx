@@ -2,9 +2,11 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
-import { ChevronDown, ArrowRight, Menu, X, Sparkles } from "lucide-react";
+import { ChevronDown, ArrowRight, Menu, X, Sparkles, Cpu } from "lucide-react";
 import { MegaMenu } from "./MegaMenu";
+import { TechMegaMenu } from "./TechMegaMenu";
 import { SERVICE_CATEGORIES, ServiceCategory, SubService } from "@/data/servicesData";
+import { TECH_CATEGORIES } from "@/data/techStackData";
 
 interface NavbarProps {
   onSelectSubservice?: (service: SubService, category: ServiceCategory) => void;
@@ -13,9 +15,12 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({ onSelectSubservice }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isServicesOpen, setIsServicesOpen] = useState(false);
+  const [isTechOpen, setIsTechOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileServicesAccordion, setMobileServicesAccordion] = useState(false);
   const [activeMobileCategory, setActiveMobileCategory] = useState<string | null>(null);
+  const [mobileTechAccordion, setMobileTechAccordion] = useState(false);
+  const [activeMobileTechCategory, setActiveMobileTechCategory] = useState<string | null>(null);
   const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -32,10 +37,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onSelectSubservice }) => {
 
   const navLinks = [
     { label: "Home", href: "#" },
-    { label: "Services", href: "#services-overview", isMegaMenu: true },
+    { label: "Services", href: "#services-overview", megaType: "services" as const },
     { label: "Philosophy", href: "#philosophy" },
     { label: "Solutions", href: "#services-overview" },
-    { label: "Technologies", href: "#technologies" },
+    { label: "Technologies", href: "#technologies", megaType: "technologies" as const },
     { label: "About Us", href: "#about" },
     { label: "Contact", href: "#contact" },
   ];
@@ -74,25 +79,65 @@ export const Navbar: React.FC<NavbarProps> = ({ onSelectSubservice }) => {
           {/* CENTER: Exact Navigation Links - Clean, Centered, Symmetrical */}
           <nav className="hidden xl:flex items-center gap-0.5 2xl:gap-1.5">
             {navLinks.map((link) => {
-              if (link.isMegaMenu) {
+              if (link.megaType === "services") {
                 return (
                   <div
                     key={link.label}
                     className="relative shrink-0"
-                    onMouseEnter={() => setIsServicesOpen(true)}
+                    onMouseEnter={() => {
+                      setIsServicesOpen(true);
+                      setIsTechOpen(false);
+                    }}
                   >
                     <button
-                      onClick={() => setIsServicesOpen((prev) => !prev)}
+                      type="button"
+                      onClick={() => {
+                        setIsServicesOpen((prev) => !prev);
+                        setIsTechOpen(false);
+                      }}
                       className={`px-2.5 2xl:px-3.5 py-2 rounded-lg text-[13px] 2xl:text-[13.5px] font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 ${
                         isServicesOpen
-                          ? "text-primaryGreen bg-paleMint/70"
-                          : "text-forest hover:text-primaryGreen hover:bg-lightGreen/70"
+                          ? "text-[#C30A0F] bg-red-50"
+                          : "text-[#111827] hover:text-[#C30A0F] hover:bg-red-50/60"
                       }`}
                     >
                       <span>{link.label}</span>
                       <ChevronDown
                         className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                          isServicesOpen ? "rotate-180 text-primaryGreen" : "text-bodyText"
+                          isServicesOpen ? "rotate-180 text-[#C30A0F]" : "text-bodyText"
+                        }`}
+                      />
+                    </button>
+                  </div>
+                );
+              }
+
+              if (link.megaType === "technologies") {
+                return (
+                  <div
+                    key={link.label}
+                    className="relative shrink-0"
+                    onMouseEnter={() => {
+                      setIsTechOpen(true);
+                      setIsServicesOpen(false);
+                    }}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsTechOpen((prev) => !prev);
+                        setIsServicesOpen(false);
+                      }}
+                      className={`px-2.5 2xl:px-3.5 py-2 rounded-lg text-[13px] 2xl:text-[13.5px] font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 ${
+                        isTechOpen
+                          ? "text-[#C30A0F] bg-red-50"
+                          : "text-[#111827] hover:text-[#C30A0F] hover:bg-red-50/60"
+                      }`}
+                    >
+                      <span>{link.label}</span>
+                      <ChevronDown
+                        className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                          isTechOpen ? "rotate-180 text-[#C30A0F]" : "text-bodyText"
                         }`}
                       />
                     </button>
@@ -104,7 +149,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onSelectSubservice }) => {
                 <a
                   key={link.label}
                   href={link.href}
-                  className="px-2.5 2xl:px-3.5 py-2 rounded-lg text-[13px] 2xl:text-[13.5px] font-semibold whitespace-nowrap text-forest hover:text-primaryGreen hover:bg-lightGreen/70 transition-colors"
+                  onMouseEnter={() => {
+                    setIsServicesOpen(false);
+                    setIsTechOpen(false);
+                  }}
+                  className="px-2.5 2xl:px-3.5 py-2 rounded-lg text-[13px] 2xl:text-[13.5px] font-semibold whitespace-nowrap text-[#111827] hover:text-[#C30A0F] hover:bg-red-50/60 transition-colors"
                 >
                   {link.label}
                 </a>
@@ -115,23 +164,46 @@ export const Navbar: React.FC<NavbarProps> = ({ onSelectSubservice }) => {
           {/* Medium Screens (lg) Compact Navigation */}
           <nav className="hidden lg:flex xl:hidden items-center gap-1">
             <button
-              onClick={() => setIsServicesOpen((prev) => !prev)}
-              onMouseEnter={() => setIsServicesOpen(true)}
-              className="px-3 py-2 rounded-lg text-xs sm:text-[13px] font-semibold whitespace-nowrap text-forest hover:text-primaryGreen hover:bg-lightGreen/70 flex items-center gap-1"
+              type="button"
+              onClick={() => {
+                setIsServicesOpen((prev) => !prev);
+                setIsTechOpen(false);
+              }}
+              onMouseEnter={() => {
+                setIsServicesOpen(true);
+                setIsTechOpen(false);
+              }}
+              className={`px-3 py-2 rounded-lg text-xs sm:text-[13px] font-semibold whitespace-nowrap flex items-center gap-1 ${
+                isServicesOpen ? "text-[#C30A0F] bg-red-50" : "text-[#111827] hover:text-[#C30A0F] hover:bg-red-50/60"
+              }`}
             >
               <span>Services</span>
-              <ChevronDown className="w-3.5 h-3.5" />
+              <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isServicesOpen ? "rotate-180 text-[#C30A0F]" : ""}`} />
             </button>
-            <a href="#philosophy" className="px-3 py-2 rounded-lg text-xs sm:text-[13px] font-semibold whitespace-nowrap text-forest hover:text-primaryGreen">
+            <a href="#philosophy" className="px-3 py-2 rounded-lg text-xs sm:text-[13px] font-semibold whitespace-nowrap text-[#111827] hover:text-[#C30A0F]">
               Philosophy
             </a>
-            <a href="#services-overview" className="px-3 py-2 rounded-lg text-xs sm:text-[13px] font-semibold whitespace-nowrap text-forest hover:text-primaryGreen">
+            <a href="#services-overview" className="px-3 py-2 rounded-lg text-xs sm:text-[13px] font-semibold whitespace-nowrap text-[#111827] hover:text-[#C30A0F]">
               Solutions
             </a>
-            <a href="#technologies" className="px-3 py-2 rounded-lg text-xs sm:text-[13px] font-semibold whitespace-nowrap text-forest hover:text-primaryGreen">
-              Tech
-            </a>
-            <a href="#about" className="px-3 py-2 rounded-lg text-xs sm:text-[13px] font-semibold whitespace-nowrap text-forest hover:text-primaryGreen">
+            <button
+              type="button"
+              onClick={() => {
+                setIsTechOpen((prev) => !prev);
+                setIsServicesOpen(false);
+              }}
+              onMouseEnter={() => {
+                setIsTechOpen(true);
+                setIsServicesOpen(false);
+              }}
+              className={`px-3 py-2 rounded-lg text-xs sm:text-[13px] font-semibold whitespace-nowrap flex items-center gap-1 ${
+                isTechOpen ? "text-[#C30A0F] bg-red-50" : "text-[#111827] hover:text-[#C30A0F] hover:bg-red-50/60"
+              }`}
+            >
+              <span>Technologies</span>
+              <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isTechOpen ? "rotate-180 text-[#C30A0F]" : ""}`} />
+            </button>
+            <a href="#about" className="px-3 py-2 rounded-lg text-xs sm:text-[13px] font-semibold whitespace-nowrap text-[#111827] hover:text-[#C30A0F]">
               About
             </a>
           </nav>
@@ -158,12 +230,19 @@ export const Navbar: React.FC<NavbarProps> = ({ onSelectSubservice }) => {
         </div>
       </div>
 
-      {/* DESKTOP SERVICES MEGA MENU DROPDOWN */}
+      {/* DESKTOP SERVICES & TECHNOLOGIES MEGA MENU DROPDOWNS */}
       <div onMouseLeave={() => setIsServicesOpen(false)}>
         <MegaMenu
           isOpen={isServicesOpen}
           onClose={() => setIsServicesOpen(false)}
           onSelectSubservice={onSelectSubservice}
+        />
+      </div>
+
+      <div onMouseLeave={() => setIsTechOpen(false)}>
+        <TechMegaMenu
+          isOpen={isTechOpen}
+          onClose={() => setIsTechOpen(false)}
         />
       </div>
 
@@ -244,6 +323,66 @@ export const Navbar: React.FC<NavbarProps> = ({ onSelectSubservice }) => {
               )}
             </div>
 
+            {/* Mobile Technologies Accordion */}
+            <div className="border border-gray-200 rounded-xl overflow-hidden bg-gray-50/60">
+              <button
+                type="button"
+                onClick={() => setMobileTechAccordion((prev) => !prev)}
+                className="w-full px-3 py-2.5 flex items-center justify-between text-sm font-bold text-[#111827] bg-red-50/70"
+              >
+                <span className="flex items-center gap-2">
+                  <Cpu className="w-4 h-4 text-[#C30A0F]" />
+                  Technologies ({TECH_CATEGORIES.length} Stacks)
+                </span>
+                <ChevronDown
+                  className={`w-4 h-4 transition-transform ${
+                    mobileTechAccordion ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+
+              {mobileTechAccordion && (
+                <div className="p-3 space-y-2 bg-white">
+                  {TECH_CATEGORIES.map((cat) => (
+                    <div key={cat.id} className="border-b border-gray-100 pb-2 last:border-b-0 last:pb-0">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setActiveMobileTechCategory(
+                            activeMobileTechCategory === cat.id ? null : cat.id
+                          )
+                        }
+                        className="w-full flex items-center justify-between text-xs font-bold text-[#111827] py-1"
+                      >
+                        <span className="flex items-center gap-1.5">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#C30A0F]" />
+                          {cat.name}
+                        </span>
+                        <ChevronDown
+                          className={`w-3.5 h-3.5 transition-transform ${
+                            activeMobileTechCategory === cat.id ? "rotate-180" : ""
+                          }`}
+                        />
+                      </button>
+
+                      {activeMobileTechCategory === cat.id && (
+                        <div className="pl-3 pt-1 flex flex-wrap gap-1.5">
+                          {cat.items.map((item) => (
+                            <span
+                              key={item.name}
+                              className="px-2 py-0.5 rounded bg-red-50 border border-red-200 text-[11px] font-semibold text-[#111827]"
+                            >
+                              {item.name}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
             <a
               href="#philosophy"
               onClick={() => setMobileMenuOpen(false)}
@@ -257,13 +396,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onSelectSubservice }) => {
               className="px-3 py-2 rounded-lg text-sm font-bold text-forest hover:bg-paleMint"
             >
               Solutions
-            </a>
-            <a
-              href="#technologies"
-              onClick={() => setMobileMenuOpen(false)}
-              className="px-3 py-2 rounded-lg text-sm font-bold text-forest hover:bg-paleMint"
-            >
-              Technologies
             </a>
             <a
               href="#about"

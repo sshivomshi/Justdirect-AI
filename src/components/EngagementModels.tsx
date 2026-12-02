@@ -8,7 +8,7 @@ import { DynamicIcon } from "./DynamicIcon";
 
 export const EngagementModels: React.FC = () => {
   return (
-    <section className="py-14 md:py-16 bg-transparent relative">
+    <section id="engagement" className="py-14 md:py-16 bg-transparent relative scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4 mb-10 md:mb-12">
