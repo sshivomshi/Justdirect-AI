@@ -113,10 +113,10 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
           <div className={shellClass}>
             {/* Blueprint Coordinate Grid */}
             <div
-              className="absolute inset-0 opacity-25 pointer-events-none"
+              className="absolute inset-0 opacity-75 pointer-events-none"
               style={{
                 backgroundImage:
-                  "linear-gradient(rgba(239,68,68,0.22) 1px, transparent 1px), linear-gradient(90deg, rgba(239,68,68,0.22) 1px, transparent 1px)",
+                  "linear-gradient(rgba(239,68,68,0.16) 1px, transparent 1px), linear-gradient(90deg, rgba(239,68,68,0.16) 1px, transparent 1px)",
                 backgroundSize: "18px 18px",
               }}
             />
@@ -127,14 +127,16 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
                 className="w-full h-full overflow-visible"
                 aria-hidden="true"
               >
-                {/* Strategy Radar Rings */}
-                <circle cx="160" cy="48" r="24" fill="none" stroke="rgba(239, 68, 68, 0.25)" strokeDasharray="3 3" />
-                <circle cx="160" cy="48" r="42" fill="none" stroke="rgba(255, 255, 255, 0.12)" strokeDasharray="2 4" />
+                {/* Strategy Radar Rings & Compass Crosshairs */}
+                <circle cx="160" cy="48" r="24" fill="none" stroke="rgba(239, 68, 68, 0.42)" strokeDasharray="3 3" strokeWidth="1.1" />
+                <circle cx="160" cy="48" r="42" fill="none" stroke="rgba(255, 255, 255, 0.22)" strokeDasharray="2 4" strokeWidth="1" />
+                <line x1="160" y1="2" x2="160" y2="94" stroke="rgba(239,68,68,0.2)" strokeDasharray="2 3" />
+                <line x1="112" y1="48" x2="208" y2="48" stroke="rgba(255,255,255,0.16)" strokeDasharray="2 3" />
 
                 {/* Roadmap Branches */}
                 <MindmapBranch
                   d="M160 48 C115 48, 95 20, 54 20"
-                  stroke="rgba(239, 68, 68, 0.55)"
+                  stroke="rgba(239, 68, 68, 0.65)"
                   dotColor="#EF4444"
                   dur="2.4s"
                   begin="0s"
@@ -142,7 +144,7 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
                 />
                 <MindmapBranch
                   d="M160 48 C115 48, 95 76, 54 76"
-                  stroke="rgba(255, 255, 255, 0.35)"
+                  stroke="rgba(255, 255, 255, 0.4)"
                   dotColor="#F3F4F6"
                   dur="3s"
                   begin="0.6s"
@@ -150,7 +152,7 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
                 />
                 <MindmapBranch
                   d="M160 48 C205 48, 225 20, 266 20"
-                  stroke="rgba(239, 68, 68, 0.55)"
+                  stroke="rgba(239, 68, 68, 0.65)"
                   dotColor="#EF4444"
                   dur="2.7s"
                   begin="1.1s"
@@ -158,7 +160,7 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
                 />
                 <MindmapBranch
                   d="M160 48 C205 48, 225 76, 266 76"
-                  stroke="rgba(239, 68, 68, 0.65)"
+                  stroke="rgba(239, 68, 68, 0.72)"
                   dotColor="#FCA5A5"
                   dur="2.5s"
                   begin="0.3s"
@@ -203,10 +205,10 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
           <div className={shellClass}>
             {/* Micro Neural Dot Matrix */}
             <div
-              className="absolute inset-0 opacity-25 pointer-events-none"
+              className="absolute inset-0 opacity-45 pointer-events-none"
               style={{
                 backgroundImage:
-                  "radial-gradient(rgba(239, 68, 68, 0.45) 1px, transparent 0)",
+                  "radial-gradient(rgba(239, 68, 68, 0.38) 1px, transparent 0)",
                 backgroundSize: "12px 12px",
               }}
             />
@@ -217,15 +219,18 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
                 className="w-full h-full overflow-visible"
                 aria-hidden="true"
               >
-                {/* Neural Circuit Perimeter Traces */}
-                <path d="M18 14 L88 14 L106 30" fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="1" />
-                <path d="M302 82 L232 82 L214 66" fill="none" stroke="rgba(239,68,68,0.22)" strokeWidth="1" />
-                <polygon points="160,18 186,33 186,63 160,78 134,63 134,33" fill="none" stroke="rgba(239,68,68,0.28)" strokeWidth="1" />
+                {/* Neural Circuit PCB Traces & Hexagonal Swarm Core */}
+                <path d="M18 14 L92 14 L112 32" fill="none" stroke="rgba(255,255,255,0.22)" strokeWidth="1.2" />
+                <path d="M302 82 L228 82 L208 64" fill="none" stroke="rgba(239,68,68,0.4)" strokeWidth="1.2" />
+                <path d="M18 82 L88 82 L106 66" fill="none" stroke="rgba(239,68,68,0.28)" strokeWidth="1" />
+                <path d="M302 14 L232 14 L214 30" fill="none" stroke="rgba(255,255,255,0.18)" strokeWidth="1" />
+                <polygon points="160,14 190,31 190,65 160,82 130,65 130,31" fill="none" stroke="rgba(239,68,68,0.45)" strokeWidth="1.2" />
+                <polygon points="160,22 183,35 183,61 160,74 137,61 137,35" fill="none" stroke="rgba(255,255,255,0.18)" strokeWidth="1" />
 
-                <MindmapBranch d="M160 48 C115 48, 98 20, 62 20" stroke="rgba(239, 68, 68, 0.55)" dotColor="#EF4444" dur="2.3s" begin="0.2s" />
-                <MindmapBranch d="M160 48 C115 48, 98 76, 62 76" stroke="rgba(255, 255, 255, 0.35)" dotColor="#F3F4F6" dur="2.9s" begin="0.8s" />
-                <MindmapBranch d="M160 48 C205 48, 222 20, 258 20" stroke="rgba(239, 68, 68, 0.55)" dotColor="#EF4444" dur="2.5s" begin="0s" />
-                <MindmapBranch d="M160 48 C205 48, 222 76, 258 76" stroke="rgba(239, 68, 68, 0.65)" dotColor="#FCA5A5" dur="2.7s" begin="1.2s" />
+                <MindmapBranch d="M160 48 C115 48, 98 20, 62 20" stroke="rgba(239, 68, 68, 0.65)" dotColor="#EF4444" dur="2.3s" begin="0.2s" />
+                <MindmapBranch d="M160 48 C115 48, 98 76, 62 76" stroke="rgba(255, 255, 255, 0.4)" dotColor="#F3F4F6" dur="2.9s" begin="0.8s" />
+                <MindmapBranch d="M160 48 C205 48, 222 20, 258 20" stroke="rgba(239, 68, 68, 0.65)" dotColor="#EF4444" dur="2.5s" begin="0s" />
+                <MindmapBranch d="M160 48 C205 48, 222 76, 258 76" stroke="rgba(239, 68, 68, 0.72)" dotColor="#FCA5A5" dur="2.7s" begin="1.2s" />
               </svg>
 
               <CenteredHub title="LangGraph" subtitle="Orchestrator" roundedClass="rounded-xl" dur={2.8} />
@@ -264,10 +269,10 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
           <div className={shellClass}>
             {/* Subtle Architectural Wireframe Window Pattern */}
             <div
-              className="absolute inset-0 opacity-20 pointer-events-none"
+              className="absolute inset-0 opacity-45 pointer-events-none"
               style={{
                 backgroundImage:
-                  "radial-gradient(rgba(255,255,255,0.28) 1px, transparent 0), linear-gradient(to right, rgba(239,68,68,0.14) 1px, transparent 1px)",
+                  "radial-gradient(rgba(255,255,255,0.22) 1px, transparent 0), linear-gradient(to right, rgba(239,68,68,0.16) 1px, transparent 1px)",
                 backgroundSize: "24px 24px",
               }}
             />
@@ -278,15 +283,18 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
                 className="w-full h-full overflow-visible"
                 aria-hidden="true"
               >
-                {/* Layered App Frame Guides */}
-                <rect x="44" y="10" width="232" height="76" rx="10" fill="none" stroke="rgba(255,255,255,0.1)" strokeDasharray="4 3" />
-                <line x1="62" y1="22" x2="258" y2="22" stroke="rgba(255,255,255,0.08)" strokeWidth="1" />
-                <line x1="62" y1="74" x2="258" y2="74" stroke="rgba(255,255,255,0.08)" strokeWidth="1" />
+                {/* Layered App Frame & Window Chrome Guides */}
+                <rect x="44" y="8" width="232" height="80" rx="10" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.24)" strokeDasharray="4 3" strokeWidth="1.1" />
+                <line x1="44" y1="20" x2="276" y2="20" stroke="rgba(239,68,68,0.26)" strokeWidth="1" />
+                <circle cx="53" cy="14" r="1.6" fill="#EF4444" opacity="0.7" />
+                <circle cx="59" cy="14" r="1.6" fill="#FFFFFF" opacity="0.45" />
+                <circle cx="65" cy="14" r="1.6" fill="#FFFFFF" opacity="0.3" />
+                <line x1="62" y1="74" x2="258" y2="74" stroke="rgba(255,255,255,0.16)" strokeWidth="1" />
 
-                <MindmapBranch d="M160 48 C115 48, 95 22, 58 22" stroke="rgba(239, 68, 68, 0.55)" dotColor="#EF4444" dur="2.6s" begin="0s" />
-                <MindmapBranch d="M160 48 C115 48, 95 74, 58 74" stroke="rgba(255, 255, 255, 0.35)" dotColor="#F3F4F6" dur="2.8s" begin="0.7s" />
-                <MindmapBranch d="M160 48 C205 48, 225 22, 262 22" stroke="rgba(239, 68, 68, 0.55)" dotColor="#EF4444" dur="2.4s" begin="1.1s" />
-                <MindmapBranch d="M160 48 C205 48, 225 74, 262 74" stroke="rgba(255, 255, 255, 0.35)" dotColor="#F3F4F6" dur="3.1s" begin="0.4s" />
+                <MindmapBranch d="M160 48 C115 48, 95 22, 58 22" stroke="rgba(239, 68, 68, 0.65)" dotColor="#EF4444" dur="2.6s" begin="0s" />
+                <MindmapBranch d="M160 48 C115 48, 95 74, 58 74" stroke="rgba(255, 255, 255, 0.4)" dotColor="#F3F4F6" dur="2.8s" begin="0.7s" />
+                <MindmapBranch d="M160 48 C205 48, 225 22, 262 22" stroke="rgba(239, 68, 68, 0.65)" dotColor="#EF4444" dur="2.4s" begin="1.1s" />
+                <MindmapBranch d="M160 48 C205 48, 225 74, 262 74" stroke="rgba(255, 255, 255, 0.4)" dotColor="#F3F4F6" dur="3.1s" begin="0.4s" />
               </svg>
 
               <CenteredHub title="App Mesh" subtitle="99.99% SLA" roundedClass="rounded-xl" dur={3.1} />
@@ -325,7 +333,7 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
           <div className={shellClass}>
             {/* Diagonal Pipeline Lanes */}
             <div
-              className="absolute inset-0 opacity-20 pointer-events-none"
+              className="absolute inset-0 opacity-50 pointer-events-none"
               style={{
                 backgroundImage:
                   "repeating-linear-gradient(125deg, rgba(239,68,68,0.22) 0px, rgba(239,68,68,0.22) 1px, transparent 1px, transparent 14px)",
@@ -338,14 +346,15 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
                 className="w-full h-full overflow-visible"
                 aria-hidden="true"
               >
-                {/* Parallel Stream Guide Rails */}
-                <line x1="16" y1="32" x2="304" y2="32" stroke="rgba(255,255,255,0.06)" strokeWidth="1" />
-                <line x1="16" y1="48" x2="304" y2="48" stroke="rgba(239,68,68,0.12)" strokeWidth="1" />
-                <line x1="16" y1="64" x2="304" y2="64" stroke="rgba(255,255,255,0.06)" strokeWidth="1" />
+                {/* Parallel Stream Guide Rails & Directional Chevrons */}
+                <line x1="16" y1="30" x2="304" y2="30" stroke="rgba(255,255,255,0.14)" strokeWidth="1" strokeDasharray="4 4" />
+                <line x1="16" y1="48" x2="304" y2="48" stroke="rgba(239,68,68,0.28)" strokeWidth="1.2" />
+                <line x1="16" y1="66" x2="304" y2="66" stroke="rgba(255,255,255,0.14)" strokeWidth="1" strokeDasharray="4 4" />
+                <path d="M96 43 L102 48 L96 53 M224 34 L230 39 L224 44" fill="none" stroke="rgba(239,68,68,0.45)" strokeWidth="1.3" />
 
-                <MindmapBranch d="M56 48 L122 48" stroke="rgba(239, 68, 68, 0.65)" dotColor="#EF4444" dur="1.8s" begin="0s" />
-                <MindmapBranch d="M198 48 C222 48, 228 22, 258 22" stroke="rgba(239, 68, 68, 0.55)" dotColor="#EF4444" dur="2.4s" begin="0.5s" />
-                <MindmapBranch d="M198 48 C222 48, 228 74, 258 74" stroke="rgba(255, 255, 255, 0.35)" dotColor="#F3F4F6" dur="2.7s" begin="0.9s" />
+                <MindmapBranch d="M56 48 L122 48" stroke="rgba(239, 68, 68, 0.72)" dotColor="#EF4444" dur="1.8s" begin="0s" />
+                <MindmapBranch d="M198 48 C222 48, 228 22, 258 22" stroke="rgba(239, 68, 68, 0.65)" dotColor="#EF4444" dur="2.4s" begin="0.5s" />
+                <MindmapBranch d="M198 48 C222 48, 228 74, 258 74" stroke="rgba(255, 255, 255, 0.4)" dotColor="#F3F4F6" dur="2.7s" begin="0.9s" />
               </svg>
 
               {/* Stream Source */}
@@ -388,7 +397,7 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
           <div className={shellClass}>
             {/* Subtle Horizontal Telemetry Scanlines */}
             <div
-              className="absolute inset-0 opacity-20 pointer-events-none"
+              className="absolute inset-0 opacity-35 pointer-events-none"
               style={{
                 backgroundImage:
                   "repeating-linear-gradient(0deg, rgba(255,255,255,0.12) 0px, rgba(255,255,255,0.12) 1px, transparent 1px, transparent 10px)",
@@ -403,16 +412,16 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
               >
                 {/* Heartbeat / ECG Telemetry Waveform Backdrop */}
                 <path
-                  d="M0 54 L70 54 L84 34 L96 72 L110 22 L124 64 L138 54 L182 54 L196 36 L208 68 L222 26 L236 60 L248 54 L320 54"
+                  d="M0 54 L66 54 L80 30 L94 76 L108 18 L122 66 L136 54 L184 54 L198 32 L212 72 L226 20 L240 64 L254 54 L320 54"
                   fill="none"
-                  stroke="rgba(239, 68, 68, 0.22)"
-                  strokeWidth="1.2"
+                  stroke="rgba(239, 68, 68, 0.45)"
+                  strokeWidth="1.5"
                 />
 
-                <MindmapBranch d="M160 48 C115 48, 95 22, 62 22" stroke="rgba(255, 255, 255, 0.35)" dotColor="#F3F4F6" dur="2.9s" begin="0.3s" />
-                <MindmapBranch d="M160 48 C115 48, 95 74, 62 74" stroke="rgba(239, 68, 68, 0.6)" dotColor="#EF4444" dur="2.4s" begin="0s" />
-                <MindmapBranch d="M160 48 C205 48, 225 22, 258 22" stroke="rgba(239, 68, 68, 0.55)" dotColor="#EF4444" dur="2.6s" begin="0.9s" />
-                <MindmapBranch d="M160 48 C205 48, 225 74, 258 74" stroke="rgba(255, 255, 255, 0.35)" dotColor="#F3F4F6" dur="3.1s" begin="1.3s" />
+                <MindmapBranch d="M160 48 C115 48, 95 22, 62 22" stroke="rgba(255, 255, 255, 0.4)" dotColor="#F3F4F6" dur="2.9s" begin="0.3s" />
+                <MindmapBranch d="M160 48 C115 48, 95 74, 62 74" stroke="rgba(239, 68, 68, 0.68)" dotColor="#EF4444" dur="2.4s" begin="0s" />
+                <MindmapBranch d="M160 48 C205 48, 225 22, 258 22" stroke="rgba(239, 68, 68, 0.65)" dotColor="#EF4444" dur="2.6s" begin="0.9s" />
+                <MindmapBranch d="M160 48 C205 48, 225 74, 258 74" stroke="rgba(255, 255, 255, 0.4)" dotColor="#F3F4F6" dur="3.1s" begin="1.3s" />
               </svg>
 
               <CenteredHub title="Eval Engine" subtitle="99.98% Pass" roundedClass="rounded-xl" dur={3} />
@@ -451,7 +460,7 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
           <div className={shellClass}>
             {/* Subtle Vertical Growth Column Texture */}
             <div
-              className="absolute inset-0 opacity-20 pointer-events-none"
+              className="absolute inset-0 opacity-45 pointer-events-none"
               style={{
                 backgroundImage:
                   "repeating-linear-gradient(90deg, rgba(239,68,68,0.16) 0px, rgba(239,68,68,0.16) 1px, transparent 1px, transparent 16px)",
@@ -464,30 +473,39 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
                 className="w-full h-full overflow-visible"
                 aria-hidden="true"
               >
-                {/* Ascending Growth Momentum Curve */}
+                {/* Ascending Growth Momentum Curve + Revenue Bar Columns */}
                 <path
-                  d="M12 86 Q 96 78, 160 56 T 308 14"
+                  d="M12 86 Q 96 76, 160 54 T 308 12"
                   fill="none"
-                  stroke="rgba(239, 68, 68, 0.25)"
-                  strokeWidth="1.5"
+                  stroke="rgba(239, 68, 68, 0.5)"
+                  strokeWidth="1.6"
                   strokeDasharray="3 3"
                 />
-                {[28, 36, 48, 60, 74].map((h, i) => (
-                  <rect
-                    key={i}
-                    x={198 + i * 20}
-                    y={92 - h}
-                    width="8"
-                    height={h}
-                    rx="2"
-                    fill="rgba(239, 68, 68, 0.12)"
-                  />
+                {[24, 34, 46, 60, 76].map((h, i) => (
+                  <g key={i}>
+                    <rect
+                      x={194 + i * 20}
+                      y={92 - h}
+                      width="9"
+                      height={h}
+                      rx="2"
+                      fill="rgba(239, 68, 68, 0.22)"
+                    />
+                    <rect
+                      x={194 + i * 20}
+                      y={92 - h}
+                      width="9"
+                      height="2"
+                      rx="1"
+                      fill="rgba(239, 68, 68, 0.65)"
+                    />
+                  </g>
                 ))}
 
-                <MindmapBranch d="M160 48 C115 48, 95 22, 62 22" stroke="rgba(239, 68, 68, 0.55)" dotColor="#EF4444" dur="2.5s" begin="0s" />
-                <MindmapBranch d="M160 48 C115 48, 95 74, 62 74" stroke="rgba(255, 255, 255, 0.35)" dotColor="#F3F4F6" dur="2.8s" begin="0.7s" />
-                <MindmapBranch d="M160 48 C205 48, 225 22, 258 22" stroke="rgba(255, 255, 255, 0.35)" dotColor="#F3F4F6" dur="3s" begin="0.4s" />
-                <MindmapBranch d="M160 48 C205 48, 225 74, 258 74" stroke="rgba(239, 68, 68, 0.6)" dotColor="#EF4444" dur="2.3s" begin="1.1s" />
+                <MindmapBranch d="M160 48 C115 48, 95 22, 62 22" stroke="rgba(239, 68, 68, 0.65)" dotColor="#EF4444" dur="2.5s" begin="0s" />
+                <MindmapBranch d="M160 48 C115 48, 95 74, 62 74" stroke="rgba(255, 255, 255, 0.4)" dotColor="#F3F4F6" dur="2.8s" begin="0.7s" />
+                <MindmapBranch d="M160 48 C205 48, 225 22, 258 22" stroke="rgba(255, 255, 255, 0.4)" dotColor="#F3F4F6" dur="3s" begin="0.4s" />
+                <MindmapBranch d="M160 48 C205 48, 225 74, 258 74" stroke="rgba(239, 68, 68, 0.68)" dotColor="#EF4444" dur="2.3s" begin="1.1s" />
               </svg>
 
               <CenteredHub title="ROAS Core" subtitle="+38.4% Lift" roundedClass="rounded-xl" dur={2.9} />
