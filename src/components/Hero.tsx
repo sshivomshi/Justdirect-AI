@@ -34,7 +34,7 @@ export const Hero: React.FC = () => {
             {/* Primary: START A PROJECT → */}
             <a
               href="#contact"
-              className="theme-btn-primary w-full sm:w-auto px-8 py-4 group active:scale-95"
+              className="inline-flex items-center justify-center gap-2 rounded-xl font-bold text-sm text-white bg-red-600 hover:bg-red-700 shadow-sm hover:shadow-[0_10px_25px_-5px_rgba(220,38,38,0.35)] hover:-translate-y-0.5 transition-all duration-200 w-full sm:w-auto px-8 py-4 group active:scale-95"
             >
               <span>START A PROJECT</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

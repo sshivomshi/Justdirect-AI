@@ -284,7 +284,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onSelectSubservice }) => {
               <a
                 href="#contact"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full py-3 rounded-xl text-xs font-bold text-white bg-darkEmerald flex items-center justify-center gap-2 shadow-card"
+                className="w-full py-3 rounded-xl text-xs font-bold text-white bg-red-600 hover:bg-red-700 transition-colors flex items-center justify-center gap-2 shadow-card"
               >
                 <span>START A PROJECT</span>
                 <ArrowRight className="w-3.5 h-3.5" />
