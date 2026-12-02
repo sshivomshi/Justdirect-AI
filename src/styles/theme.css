@@ -22,6 +22,8 @@
   --color-emerald-active: #046345;
   --color-mint-hover: #E3FBEF;
   --color-sage-border: #BCE8D2;
+  --color-brand-red: #C30A0F;
+  --color-brand-red-dark: #9E060A;
 
   /* Borders & Dividers */
   --border-color: rgba(7, 149, 104, 0.15);
@@ -124,6 +126,33 @@ h1, h2, h3, h4, h5, h6 {
 
 .theme-btn-primary:active {
   transform: scale(0.98);
+}
+
+/* Brand Crimson CTA Button (Matched to the exact #C30A0F "AI" logo color & satin depth) */
+.theme-btn-red {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: linear-gradient(180deg, #CF0E14 0%, #C30A0F 55%, #A6070B 100%);
+  color: #FFFFFF;
+  border-radius: var(--button-radius);
+  font-weight: 700;
+  border: 1px solid rgba(158, 6, 10, 0.85);
+  box-shadow: 0 4px 14px rgba(195, 10, 15, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.theme-btn-red:hover {
+  background: linear-gradient(180deg, #B8090E 0%, #A3070B 60%, #8A0508 100%);
+  box-shadow: 0 10px 24px -4px rgba(195, 10, 15, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transform: translateY(-1px);
+}
+
+.theme-btn-red:active {
+  transform: scale(0.97);
 }
 
 /* Secondary Button (Clean White with Green Border) */

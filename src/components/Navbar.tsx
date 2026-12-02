@@ -140,7 +140,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onSelectSubservice }) => {
           <div className="flex items-center gap-3 shrink-0">
             <a
               href="#contact"
-              className="px-4 py-2.5 sm:px-5 sm:py-2.5 rounded-xl text-xs sm:text-[13px] font-bold whitespace-nowrap text-white bg-red-600 hover:bg-red-700 shadow-sm hover:shadow-[0_10px_25px_-5px_rgba(220,38,38,0.35)] hover:scale-[1.02] transition-all duration-200 flex items-center gap-2 group active:scale-95"
+              className="theme-btn-red px-4 py-2.5 sm:px-5 sm:py-2.5 text-xs sm:text-[13px] whitespace-nowrap group"
             >
               <span>LET&apos;S BUILD TOGETHER</span>
               <ArrowRight className="w-3.5 h-3.5 shrink-0 group-hover:translate-x-1 transition-transform" />
@@ -284,7 +284,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onSelectSubservice }) => {
               <a
                 href="#contact"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full py-3 rounded-xl text-xs font-bold text-white bg-red-600 hover:bg-red-700 transition-colors flex items-center justify-center gap-2 shadow-card"
+                className="theme-btn-red w-full py-3 text-xs"
               >
                 <span>START A PROJECT</span>
                 <ArrowRight className="w-3.5 h-3.5" />

@@ -29,7 +29,7 @@ const JustdirectBrandIcon: React.FC<{ className?: string }> = () => (
     <text
       x="20.5"
       y="23"
-      fill="#B91C1C"
+      fill="#C30A0F"
       fontFamily="var(--font-sora), var(--font-manrope), sans-serif"
       fontSize="13.5"
       fontWeight="800"
@@ -37,10 +37,10 @@ const JustdirectBrandIcon: React.FC<{ className?: string }> = () => (
     >
       AI
     </text>
-    <circle cx="9" cy="29.5" r="1.2" fill="#B91C1C" />
-    <circle cx="14" cy="29.5" r="1.2" fill="#B91C1C" />
-    <circle cx="19" cy="29.5" r="1.2" fill="#B91C1C" />
-    <rect x="23.5" y="28.6" width="11" height="1.8" rx="0.9" fill="#B91C1C" />
+    <circle cx="9" cy="29.5" r="1.2" fill="#C30A0F" />
+    <circle cx="14" cy="29.5" r="1.2" fill="#C30A0F" />
+    <circle cx="19" cy="29.5" r="1.2" fill="#C30A0F" />
+    <rect x="23.5" y="28.6" width="11" height="1.8" rx="0.9" fill="#C30A0F" />
   </svg>
 );
 
