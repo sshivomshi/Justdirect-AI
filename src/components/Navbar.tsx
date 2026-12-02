@@ -49,8 +49,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onSelectSubservice }) => {
           : "bg-white border-b border-gray-100 py-4 sm:py-5"
       }`}
     >
-      {/* Top Emerald Gradient Accent Line */}
-      <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-brightEmerald/60 to-transparent pointer-events-none" />
+      {/* Top Crimson Accent Line */}
+      <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#C30A0F]/60 to-transparent pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">

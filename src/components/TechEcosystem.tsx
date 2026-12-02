@@ -38,8 +38,8 @@ export const TechEcosystem: React.FC = () => {
             onClick={() => setSelectedCategoryId("all")}
             className={`px-4 py-2 rounded-full text-xs font-bold transition-all ${
               selectedCategoryId === "all"
-                ? "bg-darkEmerald text-white shadow-sm"
-                : "bg-white/75 backdrop-blur-md text-bodyText hover:bg-white hover:text-forest border border-[#D8EDE2]"
+                ? "bg-[#C30A0F] text-white shadow-sm"
+                : "bg-white text-bodyText hover:text-black border border-gray-200 hover:border-[#0A0A0A]"
             }`}
           >
             All Ecosystems
@@ -50,8 +50,8 @@ export const TechEcosystem: React.FC = () => {
               onClick={() => setSelectedCategoryId(cat.id)}
               className={`px-4 py-2 rounded-full text-xs font-bold transition-all ${
                 selectedCategoryId === cat.id
-                  ? "bg-darkEmerald text-white shadow-sm"
-                  : "bg-white/75 backdrop-blur-md text-bodyText hover:bg-white hover:text-forest border border-[#D8EDE2]"
+                  ? "bg-[#C30A0F] text-white shadow-sm"
+                  : "bg-white text-bodyText hover:text-black border border-gray-200 hover:border-[#0A0A0A]"
               }`}
             >
               {cat.name}

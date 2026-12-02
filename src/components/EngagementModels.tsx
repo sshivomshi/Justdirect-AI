@@ -38,13 +38,13 @@ export const EngagementModels: React.FC = () => {
                 transition={{ duration: 0.5, delay: idx * 0.15 }}
                 className={`relative rounded-[20px] p-8 flex flex-col justify-between transition-all duration-300 ${
                   isPopular
-                    ? "bg-white border-2 border-[#079568] shadow-card-hover ring-1 ring-[#079568]/20"
+                    ? "bg-white border-2 border-[#C30A0F] hover:border-[#0A0A0A] shadow-card hover:shadow-card-hover hover:-translate-y-1"
                     : "theme-card"
                 }`}
               >
                 {/* Popular Badge */}
                 {isPopular && (
-                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-darkEmerald text-white text-[11px] font-bold tracking-wider uppercase shadow-sm">
+                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-[#C30A0F] text-white text-[11px] font-bold tracking-wider uppercase shadow-sm">
                     {model.recommendedBadge}
                   </div>
                 )}
@@ -55,17 +55,17 @@ export const EngagementModels: React.FC = () => {
                     <div
                       className={`w-12 h-12 rounded-xl flex items-center justify-center ${
                         isPopular
-                          ? "bg-darkEmerald text-white"
-                          : "bg-paleMint text-darkEmerald border border-mint"
+                          ? "bg-[#C30A0F] text-white shadow-sm"
+                          : "bg-gradient-to-br from-[#141416] to-[#2B090C] text-[#F87171] border border-[#C30A0F]/40"
                       }`}
                     >
                       <DynamicIcon name={model.iconName} className="w-6 h-6" />
                     </div>
                     <div>
-                      <h3 className="text-2xl font-heading font-extrabold text-forest">
+                      <h3 className="text-2xl font-heading font-extrabold text-[#111827]">
                         {model.title}
                       </h3>
-                      <p className="text-xs font-semibold text-darkEmerald mt-1">
+                      <p className="text-xs font-semibold text-[#C30A0F] mt-1">
                         {model.subtitle}
                       </p>
                     </div>
@@ -77,20 +77,20 @@ export const EngagementModels: React.FC = () => {
                   </p>
 
                   {/* Best For Tag */}
-                  <div className="p-3 bg-white rounded-xl border border-softGrey-border text-xs text-bodyText">
-                    <span className="font-bold text-forest">Best suited for: </span>
+                  <div className="p-3 bg-gray-50 rounded-xl border border-gray-200 text-xs text-bodyText">
+                    <span className="font-bold text-[#111827]">Best suited for: </span>
                     <span>{model.bestFor}</span>
                   </div>
 
                   {/* Features List */}
                   <div className="space-y-2.5 pt-2">
-                    <div className="text-xs font-bold uppercase tracking-wider text-forest">
+                    <div className="text-xs font-bold uppercase tracking-wider text-[#111827]">
                       What&apos;s Included
                     </div>
                     <ul className="space-y-2 text-xs text-bodyText">
                       {model.features.map((feat) => (
                         <li key={feat} className="flex items-start gap-2">
-                          <Check className="w-4 h-4 text-primaryGreen shrink-0 mt-0.5" />
+                          <Check className="w-4 h-4 text-[#C30A0F] shrink-0 mt-0.5" />
                           <span>{feat}</span>
                         </li>
                       ))}
@@ -99,13 +99,13 @@ export const EngagementModels: React.FC = () => {
                 </div>
 
                 {/* CTA Button */}
-                <div className="mt-8 pt-6 border-t border-softGrey-border">
+                <div className="mt-8 pt-6 border-t border-gray-100">
                   <a
                     href="#contact"
                     className={`w-full py-3.5 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-all ${
                       isPopular
-                        ? "bg-darkEmerald hover:bg-darkEmerald-hover text-white shadow-sm"
-                        : "bg-paleMint hover:bg-primaryGreen text-forest hover:text-white border border-mint"
+                        ? "theme-btn-red"
+                        : "bg-gray-50 hover:bg-[#111827] text-[#111827] hover:text-white border border-gray-200 hover:border-[#0A0A0A]"
                     }`}
                   >
                     <span>Discuss Your Project</span>

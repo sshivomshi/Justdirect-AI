@@ -70,16 +70,16 @@ export const CorePhilosophy: React.FC = () => {
             <span>OUR CORE PHILOSOPHY</span>
           </motion.div>
 
-          {/* Bold Deep-Green Headline (Centered) */}
+          {/* Bold Deep Headline (Centered) */}
           <motion.h2
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
-            className="text-3xl sm:text-5xl lg:text-6xl font-heading font-extrabold text-[var(--color-deep-green)] tracking-tight leading-[1.12] mb-6"
+            className="text-3xl sm:text-5xl lg:text-6xl font-heading font-extrabold text-[#111827] tracking-tight leading-[1.12] mb-6"
           >
             Technology That Moves{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#079568] via-[#0B875B] to-[#065F46]">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#C30A0F] via-[#DC2626] to-[#9E060A]">
               Businesses Forward.
             </span>
           </motion.h2>
@@ -106,10 +106,10 @@ export const CorePhilosophy: React.FC = () => {
             {capabilities.map((cap, i) => (
               <div
                 key={i}
-                className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white border border-gray-200 text-xs sm:text-sm font-semibold text-[#063F30] shadow-xs hover:border-[#079568] hover:shadow-sm hover:-translate-y-0.5 transition-all duration-200"
+                className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white border border-gray-200 text-xs sm:text-sm font-semibold text-[#111827] shadow-xs hover:border-[#0A0A0A] hover:shadow-sm hover:-translate-y-0.5 transition-all duration-200"
               >
-                <div className="w-5 h-5 rounded-full bg-gray-50 border border-gray-200 flex items-center justify-center flex-shrink-0">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#079568]" />
+                <div className="w-5 h-5 rounded-full bg-red-50 border border-red-200 flex items-center justify-center flex-shrink-0">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#C30A0F]" />
                 </div>
                 <span>{cap}</span>
               </div>
@@ -144,13 +144,13 @@ export const CorePhilosophy: React.FC = () => {
 
                   {/* Pill Tag */}
                   <div className="mb-4">
-                    <span className="inline-block px-3.5 py-1 rounded-full bg-gray-50 border border-gray-200 group-hover:border-[#079568] text-[11px] font-bold text-[#063F30] uppercase tracking-wider transition-colors duration-200">
+                    <span className="inline-block px-3.5 py-1 rounded-full bg-red-50 border border-red-200/80 group-hover:border-[#0A0A0A] text-[11px] font-bold text-[#C30A0F] uppercase tracking-wider transition-colors duration-200">
                       {card.tag}
                     </span>
                   </div>
 
-                  {/* Bold Dark-Green Card Title */}
-                  <h3 className="text-xl font-heading font-extrabold text-[#063F30] tracking-tight mb-3 transition-colors">
+                  {/* Bold Card Title */}
+                  <h3 className="text-xl font-heading font-extrabold text-[#111827] tracking-tight mb-3 transition-colors">
                     {card.title}
                   </h3>
 
@@ -162,8 +162,8 @@ export const CorePhilosophy: React.FC = () => {
 
                 {/* Bottom Hairline Divider */}
                 <div className="border-t border-gray-100 pt-4 mt-6 flex items-center justify-between text-xs relative z-10 transition-colors">
-                  <div className="flex items-center gap-1.5 font-semibold text-[#063F30]">
-                    <CheckCircle2 className="w-4 h-4 text-[#079568]" />
+                  <div className="flex items-center gap-1.5 font-semibold text-[#111827]">
+                    <CheckCircle2 className="w-4 h-4 text-[#C30A0F]" />
                     <span>Validated Architecture</span>
                   </div>
                   <span className="text-[11px] font-mono text-[var(--text-muted)] font-medium">

@@ -28,8 +28,8 @@ module.exports = {
         },
         forest: {
           DEFAULT: "var(--color-deep-green)",
-          dark: "#042c21",
-          light: "#0b523e",
+          dark: "#09090B",
+          light: "#27272A",
         },
         darkEmerald: {
           DEFAULT: "var(--color-deep-green)",
@@ -38,11 +38,11 @@ module.exports = {
         primaryGreen: {
           DEFAULT: "var(--color-emerald)",
           hover: "var(--color-emerald-hover)",
-          light: "#0aa877",
+          light: "#E11D48",
         },
         brightEmerald: {
           DEFAULT: "var(--color-emerald)",
-          glow: "rgba(7, 149, 104, 0.25)",
+          glow: "rgba(195, 10, 15, 0.25)",
         },
         paleMint: {
           DEFAULT: "var(--color-mint)",

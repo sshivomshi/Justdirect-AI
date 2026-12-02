@@ -55,12 +55,12 @@ const POLICIES: Record<
 export const Footer: React.FC = () => {
   const [activePolicy, setActivePolicy] = useState<PolicyKey | null>(null);
   return (
-    <footer className="bg-forest text-white pt-20 pb-12 border-t border-forest-light relative overflow-hidden">
+    <footer className="bg-[#0B0B0D] text-white pt-20 pb-12 border-t border-white/10 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Top Pre-Footer Banner */}
-        <div className="bg-darkEmerald/80 rounded-2xl p-8 sm:p-10 mb-16 border border-mint/20 backdrop-blur-sm flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+        <div className="bg-[#141418] rounded-2xl p-8 sm:p-10 mb-16 border border-white/15 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
           <div className="space-y-2 text-center md:text-left">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-mint">
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-red-400">
               Accelerate Your Enterprise Transformation
             </span>
             <h3 className="text-2xl sm:text-3xl font-heading font-extrabold text-white">

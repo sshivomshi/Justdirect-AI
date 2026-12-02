@@ -126,16 +126,16 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
             </div>
 
             {/* Direct Contact Points */}
-            <div className="space-y-4 pt-4 border-t border-[#D8EDE2]">
-              <div className="flex items-start gap-3.5 p-4 rounded-xl bg-white/75 backdrop-blur-md border border-[#D8EDE2]">
-                <div className="w-10 h-10 rounded-lg bg-paleMint text-primaryGreen flex items-center justify-center shrink-0">
+            <div className="space-y-4 pt-4 border-t border-gray-200">
+              <div className="flex items-start gap-3.5 p-4 rounded-xl bg-white border border-gray-200 hover:border-[#0A0A0A] transition-colors">
+                <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#141416] to-[#2B090C] text-[#F87171] border border-[#C30A0F]/40 flex items-center justify-center shrink-0">
                   <Mail className="w-5 h-5" />
                 </div>
                 <div>
                   <div className="text-xs font-bold uppercase tracking-wider text-bodyText-muted">
                     Engineering Inquiries
                   </div>
-                  <div className="text-sm font-bold text-forest">
+                  <div className="text-sm font-bold text-[#111827]">
                     contact@justdirect.ai
                   </div>
                   <div className="text-xs text-bodyText mt-0.5">
@@ -144,15 +144,15 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 </div>
               </div>
 
-              <div className="flex items-start gap-3.5 p-4 rounded-xl bg-white/75 backdrop-blur-md border border-[#D8EDE2]">
-                <div className="w-10 h-10 rounded-lg bg-paleMint text-primaryGreen flex items-center justify-center shrink-0">
+              <div className="flex items-start gap-3.5 p-4 rounded-xl bg-white border border-gray-200 hover:border-[#0A0A0A] transition-colors">
+                <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#141416] to-[#2B090C] text-[#F87171] border border-[#C30A0F]/40 flex items-center justify-center shrink-0">
                   <Clock className="w-5 h-5" />
                 </div>
                 <div>
                   <div className="text-xs font-bold uppercase tracking-wider text-bodyText-muted">
                     Technical Discovery Call
                   </div>
-                  <div className="text-sm font-bold text-forest">
+                  <div className="text-sm font-bold text-[#111827]">
                     30-Minute Architecture Review
                   </div>
                   <div className="text-xs text-bodyText mt-0.5">
@@ -161,15 +161,15 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 </div>
               </div>
 
-              <div className="flex items-start gap-3.5 p-4 rounded-xl bg-white/75 backdrop-blur-md border border-[#D8EDE2]">
-                <div className="w-10 h-10 rounded-lg bg-paleMint text-primaryGreen flex items-center justify-center shrink-0">
+              <div className="flex items-start gap-3.5 p-4 rounded-xl bg-white border border-gray-200 hover:border-[#0A0A0A] transition-colors">
+                <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#141416] to-[#2B090C] text-[#F87171] border border-[#C30A0F]/40 flex items-center justify-center shrink-0">
                   <ShieldCheck className="w-5 h-5" />
                 </div>
                 <div>
                   <div className="text-xs font-bold uppercase tracking-wider text-bodyText-muted">
                     Data Confidentiality
                   </div>
-                  <div className="text-sm font-bold text-forest">
+                  <div className="text-sm font-bold text-[#111827]">
                     Mutual NDA Available
                   </div>
                   <div className="text-xs text-bodyText mt-0.5">
@@ -181,7 +181,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
           </div>
 
           {/* Right Column: High-Conversion Form */}
-          <div className="lg:col-span-7 rounded-3xl border border-gray-200 bg-white p-6 sm:p-10 shadow-card">
+          <div className="lg:col-span-7 rounded-3xl border border-gray-200 hover:border-[#0A0A0A] transition-colors bg-white p-6 sm:p-10 shadow-card">
             {isSubmitted ? (
               <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
@@ -396,7 +396,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-4 rounded-xl bg-darkEmerald hover:bg-darkEmerald-hover text-white text-sm font-bold shadow-card transition-all duration-200 flex items-center justify-center gap-2 group active:scale-[0.99] disabled:opacity-75"
+                  className="theme-btn-red w-full py-4 text-sm group disabled:opacity-75"
                 >
                   {isSubmitting ? (
                     <span className="flex items-center gap-2">

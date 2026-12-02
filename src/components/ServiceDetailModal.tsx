@@ -57,13 +57,13 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
           {/* Header Bar */}
           <div className="bg-white px-6 py-5 border-b border-gray-200 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-emerald-300 px-2.5 py-1 bg-gradient-to-br from-[#062E22] to-[#0B4D39] rounded-md border border-emerald-500/30">
+              <span className="text-xs font-bold uppercase tracking-wider text-red-300 px-2.5 py-1 bg-gradient-to-br from-[#141416] to-[#2B090C] rounded-md border border-[#C30A0F]/40">
                 Division {category.number} • {category.title}
               </span>
             </div>
             <button
               onClick={onClose}
-              className="p-1.5 rounded-full text-bodyText hover:text-forest hover:bg-gray-100 transition-colors"
+              className="p-1.5 rounded-full text-bodyText hover:text-black hover:bg-gray-100 transition-colors"
               aria-label="Close modal"
             >
               <X className="w-5 h-5" />
@@ -73,7 +73,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
           {/* Modal Body */}
           <div className="p-6 sm:p-8 space-y-6">
             <div className="flex items-start gap-4">
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#062E22] via-[#073D2D] to-[#0B4D39] flex items-center justify-center text-[#6EE7B7] shrink-0 border border-[#10B981]/35 shadow-[0_8px_18px_-4px_rgba(6,63,48,0.35),inset_0_1px_0_rgba(255,255,255,0.18)]">
+              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#141416] via-[#1C1012] to-[#2B090C] flex items-center justify-center text-[#F87171] shrink-0 border border-[#C30A0F]/40 shadow-[0_8px_18px_-4px_rgba(10,10,10,0.35),inset_0_1px_0_rgba(255,255,255,0.14)]">
                 <DynamicIcon name={service.iconName} className="w-7 h-7" />
               </div>
               <div>

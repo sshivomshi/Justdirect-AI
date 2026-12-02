@@ -4,31 +4,31 @@
    ========================================================================== */
 
 :root {
-  /* Core Brand Colors (Exact Specifications) */
-  --color-mint: #EFFFF7;
-  --color-sage: #D0F0E0;
-  --color-emerald: #079568;
-  --color-deep-green: #063F30;
+  /* Core Brand Colors (Justdirect AI: White + Crimson Red + Obsidian Black) */
+  --color-mint: #FEF2F2;
+  --color-sage: #FECACA;
+  --color-emerald: #C30A0F;
+  --color-deep-green: #111827;
 
   /* Surfaces & Canvas (Clean White Theme) */
   --background-main: #FFFFFF;
   --background-gradient: #FFFFFF;
-  --text-primary: #063F30;
+  --text-primary: #111827;
   --text-secondary: #4B5563;
   --text-muted: #6B7280;
 
   /* Accent & Interactive States */
-  --color-emerald-hover: #057a55;
-  --color-emerald-active: #046345;
-  --color-mint-hover: #E3FBEF;
-  --color-sage-border: #BCE8D2;
+  --color-emerald-hover: #A3070B;
+  --color-emerald-active: #8A0508;
+  --color-mint-hover: #FEE2E2;
+  --color-sage-border: rgba(195, 10, 15, 0.22);
   --color-brand-red: #C30A0F;
   --color-brand-red-dark: #9E060A;
 
   /* Borders & Dividers */
-  --border-color: rgba(7, 149, 104, 0.15);
-  --border-subtle: rgba(7, 149, 104, 0.08);
-  --border-card: rgba(7, 149, 104, 0.16);
+  --border-color: rgba(17, 24, 39, 0.12);
+  --border-subtle: rgba(17, 24, 39, 0.06);
+  --border-card: rgba(17, 24, 39, 0.14);
 
   /* Geometry & Radii */
   --card-radius: 20px;
@@ -37,16 +37,16 @@
   --input-radius: 12px;
 
   /* Elevations & Shadows */
-  --shadow-subtle: 0 4px 16px -2px rgba(6, 63, 48, 0.05);
-  --shadow-card: 0 12px 32px -10px rgba(6, 63, 48, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.92);
-  --shadow-card-hover: 0 22px 48px -12px rgba(7, 149, 104, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.98);
-  --shadow-emerald-glow: 0 0 24px rgba(7, 149, 104, 0.25);
+  --shadow-subtle: 0 4px 16px -2px rgba(17, 24, 39, 0.05);
+  --shadow-card: 0 10px 30px -10px rgba(17, 24, 39, 0.08);
+  --shadow-card-hover: 0 20px 42px -10px rgba(10, 10, 10, 0.14), 0 0 0 1px #0A0A0A;
+  --shadow-emerald-glow: 0 0 24px rgba(195, 10, 15, 0.25);
 
-  /* Translucent Frosted White Cards */
+  /* Crisp White Cards with Black Hover Edges */
   --glass-bg: #FFFFFF;
   --glass-bg-hover: #FFFFFF;
-  --glass-border: rgba(6, 63, 48, 0.12);
-  --glass-border-hover: rgba(7, 149, 104, 0.45);
+  --glass-border: rgba(17, 24, 39, 0.14);
+  --glass-border-hover: #0A0A0A;
   --glass-blur: blur(0px);
 }
 
@@ -94,7 +94,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .theme-card:hover {
   background: var(--glass-bg-hover);
-  border-color: var(--color-emerald);
+  border-color: #0A0A0A;
   box-shadow: var(--shadow-card-hover);
   transform: translateY(-4px);
 }
@@ -176,8 +176,8 @@ h1, h2, h3, h4, h5, h6 {
 
 .theme-btn-secondary:hover {
   background: #FFFFFF;
-  border-color: var(--color-emerald);
-  color: var(--color-emerald);
+  border-color: #0A0A0A;
+  color: var(--color-brand-red);
   box-shadow: var(--shadow-card);
   transform: translateY(-1px);
 }
@@ -219,8 +219,8 @@ h1, h2, h3, h4, h5, h6 {
 
 .theme-input:focus {
   outline: none;
-  border-color: var(--color-emerald);
-  box-shadow: 0 0 0 3px rgba(7, 149, 104, 0.15);
+  border-color: #0A0A0A;
+  box-shadow: 0 0 0 3px rgba(195, 10, 15, 0.12);
   background: #FFFFFF;
 }
 

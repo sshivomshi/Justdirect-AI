@@ -77,18 +77,18 @@ export const AboutSection: React.FC = () => {
             </p>
 
             {/* Quote Pill */}
-            <div className="p-4 rounded-xl bg-white/75 backdrop-blur-md border border-[#D8EDE2] border-l-4 border-l-primaryGreen shadow-xs">
-              <div className="text-xs font-mono font-bold text-darkEmerald uppercase tracking-wider">
+            <div className="p-4 rounded-xl bg-white border border-gray-200 hover:border-[#0A0A0A] border-l-4 border-l-[#C30A0F] shadow-xs transition-colors">
+              <div className="text-xs font-mono font-bold text-[#C30A0F] uppercase tracking-wider">
                 Our Guiding Mandate
               </div>
-              <div className="text-sm font-semibold text-forest mt-1 italic">
+              <div className="text-sm font-semibold text-[#111827] mt-1 italic">
                 &ldquo;Direct Intelligence Automation — engineering robust software
                 that unlocks boundless human possibility.&rdquo;
               </div>
             </div>
           </div>
 
-          {/* Right Column: 6 Engineering Pillars in Soft Mint Grid */}
+          {/* Right Column: 6 Engineering Pillars */}
           <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
             {pillars.map((pillar, idx) => {
               const Icon = pillar.icon;
@@ -101,7 +101,7 @@ export const AboutSection: React.FC = () => {
                   transition={{ duration: 0.4, delay: idx * 0.08 }}
                   className="theme-card p-5"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-paleMint flex items-center justify-center text-primaryGreen mb-3 border border-mint/60">
+                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#141416] to-[#2B090C] flex items-center justify-center text-[#F87171] mb-3 border border-[#C30A0F]/40">
                     <Icon className="w-5 h-5" />
                   </div>
                   <h3 className="text-sm font-heading font-bold text-forest mb-1.5">

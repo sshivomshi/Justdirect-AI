@@ -31,9 +31,9 @@ export const DevelopmentProcess: React.FC = () => {
         {/* Horizontal Timeline Bar */}
         <div className="relative mb-12 hidden md:block">
           {/* Connecting line */}
-          <div className="absolute top-1/2 left-4 right-4 h-1 bg-mint/50 -translate-y-1/2 z-0" />
+          <div className="absolute top-1/2 left-4 right-4 h-1 bg-gray-200 -translate-y-1/2 z-0" />
           <div
-            className="absolute top-1/2 left-4 h-1 bg-primaryGreen -translate-y-1/2 z-0 transition-all duration-500"
+            className="absolute top-1/2 left-4 h-1 bg-[#C30A0F] -translate-y-1/2 z-0 transition-all duration-500"
             style={{
               width: `${(activeStepIdx / (DEVELOPMENT_PROCESS.length - 1)) * 95}%`,
             }}
@@ -52,17 +52,17 @@ export const DevelopmentProcess: React.FC = () => {
                   <div
                     className={`w-12 h-12 rounded-full flex items-center justify-center font-mono font-bold text-sm transition-all duration-300 ${
                       isActive
-                        ? "bg-darkEmerald text-white ring-4 ring-mint shadow-md scale-110"
+                        ? "bg-[#C30A0F] text-white ring-4 ring-red-100 shadow-md scale-110"
                         : isPast
-                        ? "bg-primaryGreen text-white"
-                        : "bg-white text-bodyText border-2 border-mint hover:border-primaryGreen"
+                        ? "bg-[#111827] text-white"
+                        : "bg-white text-bodyText border-2 border-gray-200 group-hover:border-[#0A0A0A]"
                     }`}
                   >
                     {step.step}
                   </div>
                   <span
                     className={`mt-3 text-xs font-bold transition-colors ${
-                      isActive ? "text-forest" : "text-bodyText-muted group-hover:text-forest"
+                      isActive ? "text-[#111827]" : "text-bodyText-muted group-hover:text-[#111827]"
                     }`}
                   >
                     {step.name}
@@ -79,23 +79,23 @@ export const DevelopmentProcess: React.FC = () => {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3 }}
-          className="rounded-2xl border border-gray-200 bg-white p-8 sm:p-10 shadow-card max-w-4xl mx-auto"
+          className="rounded-[20px] border border-gray-200 hover:border-[#0A0A0A] bg-white p-8 sm:p-10 shadow-card transition-all duration-300 max-w-4xl mx-auto"
         >
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-mint/60 pb-6 mb-6">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-gray-100 pb-6 mb-6">
             <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-2xl bg-white text-darkEmerald border border-mint shadow-sm flex items-center justify-center">
-                <DynamicIcon name={activeStep.iconName} className="w-7 h-7 text-primaryGreen" />
+              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#141416] to-[#2B090C] text-[#F87171] border border-[#C30A0F]/40 shadow-sm flex items-center justify-center">
+                <DynamicIcon name={activeStep.iconName} className="w-7 h-7" />
               </div>
               <div>
-                <span className="text-xs font-mono font-bold text-primaryGreen">
+                <span className="text-xs font-mono font-bold text-[#C30A0F]">
                   PHASE {activeStep.step} OF 06
                 </span>
-                <h3 className="text-2xl font-heading font-extrabold text-forest">
+                <h3 className="text-2xl font-heading font-extrabold text-[#111827]">
                   {activeStep.name}
                 </h3>
               </div>
             </div>
-            <div className="text-xs font-semibold text-darkEmerald bg-white px-3 py-1.5 rounded-lg border border-mint/80">
+            <div className="text-xs font-semibold text-[#111827] bg-gray-50 px-3 py-1.5 rounded-lg border border-gray-200">
               {activeStep.tagline}
             </div>
           </div>
@@ -105,17 +105,17 @@ export const DevelopmentProcess: React.FC = () => {
               {activeStep.description}
             </p>
 
-            <div className="bg-white/80 backdrop-blur-sm p-5 rounded-xl border border-[#D8EDE2] space-y-3">
-              <div className="text-xs font-bold uppercase tracking-wider text-forest">
+            <div className="bg-gray-50/70 p-5 rounded-xl border border-gray-200 space-y-3">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#111827]">
                 Key Phase Deliverables & Quality Gates
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {activeStep.deliverables.map((del) => (
                   <div
                     key={del}
-                    className="p-3 bg-lightGreen/40 rounded-lg border border-mint/40 text-xs font-semibold text-forest flex items-center gap-2"
+                    className="p-3 bg-white rounded-lg border border-gray-200 hover:border-[#0A0A0A] transition-colors text-xs font-semibold text-[#111827] flex items-center gap-2"
                   >
-                    <CheckCircle2 className="w-4 h-4 text-primaryGreen shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-[#C30A0F] shrink-0" />
                     <span>{del}</span>
                   </div>
                 ))}

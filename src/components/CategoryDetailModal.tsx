@@ -44,14 +44,14 @@ export const CategoryDetailModal: React.FC<CategoryDetailModalProps> = ({
           <div className="bg-white px-6 sm:px-8 py-5 border-b border-gray-200 flex items-start justify-between">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded-md bg-gradient-to-br from-[#062E22] to-[#0B4D39] text-emerald-300 border border-emerald-500/30">
+                <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded-md bg-gradient-to-br from-[#141416] to-[#2B090C] text-red-300 border border-[#C30A0F]/40">
                   Division {category.number}
                 </span>
-                <span className="text-xs font-bold uppercase tracking-wider text-primaryGreen">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#C30A0F]">
                   Enterprise Solutions
                 </span>
               </div>
-              <h3 className="text-2xl sm:text-3xl font-heading font-extrabold text-forest">
+              <h3 className="text-2xl sm:text-3xl font-heading font-extrabold text-[#111827]">
                 {category.title}
               </h3>
               <p className="text-sm text-bodyText max-w-2xl leading-relaxed">
@@ -60,7 +60,7 @@ export const CategoryDetailModal: React.FC<CategoryDetailModalProps> = ({
             </div>
             <button
               onClick={onClose}
-              className="p-2 rounded-full text-bodyText hover:text-forest hover:bg-gray-100 transition-colors"
+              className="p-2 rounded-full text-bodyText hover:text-black hover:bg-gray-100 transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -68,9 +68,9 @@ export const CategoryDetailModal: React.FC<CategoryDetailModalProps> = ({
 
           {/* Subservices Grid */}
           <div className="p-6 sm:p-8 overflow-y-auto space-y-4">
-            <div className="text-xs font-bold uppercase tracking-wider text-forest/70 flex items-center justify-between">
+            <div className="text-xs font-bold uppercase tracking-wider text-gray-500 flex items-center justify-between">
               <span>All {category.subservices.length} Specialized Subservices</span>
-              <span className="text-primaryGreen font-normal">
+              <span className="text-[#C30A0F] font-normal">
                 Click any offering for specifications
               </span>
             </div>
@@ -83,17 +83,17 @@ export const CategoryDetailModal: React.FC<CategoryDetailModalProps> = ({
                     onSelectSubservice(subservice, category);
                     onClose();
                   }}
-                  className="group p-4 rounded-xl bg-white border border-gray-200/80 hover:border-[#079568]/60 hover:shadow-[0_10px_28px_-8px_rgba(6,63,48,0.12)] transition-all duration-200 cursor-pointer flex items-start gap-3.5"
+                  className="group p-4 rounded-xl bg-white border border-gray-200 hover:border-[#0A0A0A] hover:shadow-[0_12px_28px_-8px_rgba(10,10,10,0.14)] transition-all duration-200 cursor-pointer flex items-start gap-3.5"
                 >
-                  <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#062E22] via-[#073D2D] to-[#0B4D39] text-[#6EE7B7] border border-[#10B981]/35 shadow-[0_6px_14px_-4px_rgba(6,63,48,0.32),inset_0_1px_0_rgba(255,255,255,0.18)] group-hover:from-[#079568] group-hover:to-[#063F30] group-hover:text-white group-hover:scale-105 flex items-center justify-center shrink-0 transition-all duration-300">
+                  <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#141416] via-[#1C1012] to-[#2B090C] text-[#F87171] border border-[#C30A0F]/40 shadow-[0_6px_14px_-4px_rgba(10,10,10,0.32),inset_0_1px_0_rgba(255,255,255,0.14)] group-hover:from-[#C30A0F] group-hover:to-[#9E060A] group-hover:text-white group-hover:scale-105 flex items-center justify-center shrink-0 transition-all duration-300">
                     <DynamicIcon name={subservice.iconName} className="w-5 h-5" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between">
-                      <h4 className="text-sm font-bold text-forest group-hover:text-primaryGreen transition-colors line-clamp-1">
+                      <h4 className="text-sm font-bold text-[#111827] group-hover:text-[#C30A0F] transition-colors line-clamp-1">
                         {subservice.title}
                       </h4>
-                      <ArrowRight className="w-3.5 h-3.5 text-gray-300 group-hover:text-primaryGreen group-hover:translate-x-1 transition-all" />
+                      <ArrowRight className="w-3.5 h-3.5 text-gray-300 group-hover:text-[#C30A0F] group-hover:translate-x-1 transition-all" />
                     </div>
                     <p className="text-xs text-bodyText leading-relaxed mt-1">
                       {subservice.description}

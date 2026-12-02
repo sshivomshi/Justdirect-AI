@@ -15,9 +15,9 @@ export const Hero: React.FC = () => {
           className="space-y-6 text-center flex flex-col items-center"
         >
           {/* Main Headline */}
-          <h1 className="text-4xl sm:text-5xl xl:text-[3.75rem] font-heading font-extrabold text-[var(--color-deep-green)] leading-[1.1] tracking-tight">
+          <h1 className="text-4xl sm:text-5xl xl:text-[3.75rem] font-heading font-extrabold text-[#111827] leading-[1.1] tracking-tight">
             Organic Growth. <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#079568] via-[#0B875B] to-[#065F46]">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#C30A0F] via-[#DC2626] to-[#9E060A]">
               Powered by Autonomous AI.
             </span>
           </h1>
@@ -52,11 +52,11 @@ export const Hero: React.FC = () => {
           {/* Subtle Enterprise Trust Badges */}
           <div className="pt-6 border-t border-gray-200 flex flex-wrap items-center justify-center gap-6 text-xs text-[var(--text-secondary)] font-semibold">
             <div className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-[var(--color-emerald)]" />
+              <ShieldCheck className="w-4 h-4 text-[#C30A0F]" />
               <span>Enterprise SLA Guarantee</span>
             </div>
             <div className="flex items-center gap-2">
-              <Activity className="w-4 h-4 text-[var(--color-emerald)]" />
+              <Activity className="w-4 h-4 text-[#C30A0F]" />
               <span>Autonomous Multi-Agent Systems</span>
             </div>
           </div>
