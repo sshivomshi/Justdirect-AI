@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "@/styles/theme.css";
+import { MugguPet } from "@/components/MugguPet";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://justdirect.ai"),
@@ -54,6 +55,7 @@ export default function RootLayout({
       <body className="min-h-screen bg-white text-[var(--text-primary)] antialiased relative selection:bg-mint selection:text-forest">
         {/* All routes and pages inherit the clean white theme */}
         {children}
+        <MugguPet />
       </body>
     </html>
   );
