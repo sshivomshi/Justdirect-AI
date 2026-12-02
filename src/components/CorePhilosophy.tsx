@@ -133,14 +133,101 @@ export const CorePhilosophy: React.FC = () => {
                 className="theme-card group p-5 sm:p-6 flex flex-col justify-between relative overflow-hidden cursor-pointer"
               >
                 <div className="relative z-10">
-                  {/* Top Card Image */}
-                  <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden border border-gray-100 bg-white mb-5">
-                    <Image
-                      src={card.image}
-                      alt={card.title}
-                      fill
-                      className="object-cover object-center group-hover:scale-[1.03] transition-transform duration-500"
-                    />
+                  {/* Top Card Image with Ambient Motion + Mindmap Signal Overlay */}
+                  <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden border border-gray-100 group-hover:border-[#0A0A0A]/25 bg-white mb-5 transition-colors duration-300">
+                    <motion.div
+                      animate={{
+                        scale: [1.02, 1.055, 1.02],
+                        y: [0, -3, 0],
+                      }}
+                      transition={{
+                        duration: 6 + idx * 0.8,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                      }}
+                      className="w-full h-full relative"
+                    >
+                      <Image
+                        src={card.image}
+                        alt={card.title}
+                        fill
+                        className="object-cover object-center group-hover:scale-[1.04] transition-transform duration-500"
+                      />
+                    </motion.div>
+
+                    {/* Live Mindmap Signal Overlay */}
+                    <svg
+                      viewBox="0 0 320 200"
+                      className="absolute inset-0 w-full h-full pointer-events-none"
+                      aria-hidden="true"
+                    >
+                      {[
+                        {
+                          d: "M160 100 C115 100, 95 45, 42 40",
+                          stroke: "rgba(195, 10, 15, 0.24)",
+                          dot: "#C30A0F",
+                          r: 3,
+                          dur: "2.6s",
+                          delay: 0,
+                          ex: 42,
+                          ey: 40,
+                        },
+                        {
+                          d: "M160 100 C115 100, 95 155, 42 160",
+                          stroke: "rgba(10, 10, 10, 0.16)",
+                          dot: "#111827",
+                          r: 2.5,
+                          dur: "3.1s",
+                          delay: 0.7,
+                          ex: 42,
+                          ey: 160,
+                        },
+                        {
+                          d: "M160 100 C205 100, 225 45, 278 40",
+                          stroke: "rgba(195, 10, 15, 0.24)",
+                          dot: "#C30A0F",
+                          r: 3,
+                          dur: "2.8s",
+                          delay: 0.3,
+                          ex: 278,
+                          ey: 40,
+                        },
+                        {
+                          d: "M160 100 C205 100, 225 155, 278 160",
+                          stroke: "rgba(195, 10, 15, 0.24)",
+                          dot: "#EF4444",
+                          r: 3,
+                          dur: "2.4s",
+                          delay: 1.1,
+                          ex: 278,
+                          ey: 160,
+                        },
+                      ].map((branch, bIdx) => (
+                        <g key={bIdx}>
+                          <path
+                            d={branch.d}
+                            fill="none"
+                            stroke={branch.stroke}
+                            strokeWidth="1.2"
+                          />
+                          <circle r={branch.r} fill={branch.dot} opacity="0.88">
+                            <animateMotion
+                              dur={branch.dur}
+                              begin={`${idx * 0.4 + branch.delay}s`}
+                              repeatCount="indefinite"
+                              path={branch.d}
+                            />
+                          </circle>
+                          <circle
+                            cx={branch.ex}
+                            cy={branch.ey}
+                            r={branch.r}
+                            fill={branch.dot}
+                            opacity="0.55"
+                          />
+                        </g>
+                      ))}
+                    </svg>
                   </div>
 
                   {/* Pill Tag */}

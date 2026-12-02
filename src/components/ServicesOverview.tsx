@@ -11,6 +11,53 @@ interface ServicesOverviewProps {
   onSelectSubservice: (sub: SubService, cat: ServiceCategory) => void;
 }
 
+interface MindmapBranchProps {
+  d: string;
+  stroke?: string;
+  dotColor?: string;
+  dur?: string;
+  begin?: string;
+  dashed?: boolean;
+  endpoint?: { cx: number; cy: number; fill?: string };
+}
+
+/** Reusable SVG mindmap edge with a continuously traveling data signal pulse. */
+const MindmapBranch: React.FC<MindmapBranchProps> = ({
+  d,
+  stroke = "rgba(239, 68, 68, 0.55)",
+  dotColor = "#EF4444",
+  dur = "2.8s",
+  begin = "0s",
+  dashed = false,
+  endpoint,
+}) => (
+  <g>
+    <path
+      d={d}
+      fill="none"
+      stroke={stroke}
+      strokeWidth="1.45"
+      strokeDasharray={dashed ? "3 2" : undefined}
+    />
+    {/* Traveling outer glow */}
+    <circle r="4" fill={dotColor} opacity="0.28">
+      <animateMotion dur={dur} begin={begin} repeatCount="indefinite" path={d} />
+    </circle>
+    {/* Traveling bright signal dot */}
+    <circle r="2" fill={dotColor}>
+      <animateMotion dur={dur} begin={begin} repeatCount="indefinite" path={d} />
+    </circle>
+    {endpoint && (
+      <circle
+        cx={endpoint.cx}
+        cy={endpoint.cy}
+        r="2.5"
+        fill={endpoint.fill ?? dotColor}
+      />
+    )}
+  </g>
+);
+
 export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
   onSelectCategoryModal,
   onSelectSubservice,
@@ -20,7 +67,7 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
   // Dark obsidian & crimson architectural mindmap visuals for each of the 6 divisions
   const renderVisual = (type: ServiceCategory["illustrationType"]) => {
     const shellClass =
-      "w-full h-44 rounded-xl p-3.5 flex flex-col justify-between relative overflow-hidden border border-red-500/25 bg-gradient-to-br from-[#121215] via-[#0B0B0D] to-[#1D080A] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]";
+      "w-full h-44 rounded-xl p-3.5 flex flex-col justify-between relative overflow-hidden border border-red-500/25 group-hover:border-red-500/50 bg-gradient-to-br from-[#121215] via-[#0B0B0D] to-[#1D080A] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-colors duration-300";
 
     const dotGridOverlay = (
       <div
@@ -47,45 +94,71 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
                 className="w-full h-full overflow-visible"
                 aria-hidden="true"
               >
-                {/* Curved Mindmap Branches from Core */}
-                <path d="M160 48 C115 48, 95 22, 54 22" fill="none" stroke="rgba(239, 68, 68, 0.55)" strokeWidth="1.4" />
-                <path d="M160 48 C115 48, 95 74, 54 74" fill="none" stroke="rgba(255, 255, 255, 0.35)" strokeWidth="1.4" />
-                <path d="M160 48 C205 48, 225 22, 266 22" fill="none" stroke="rgba(239, 68, 68, 0.55)" strokeWidth="1.4" />
-                <path d="M160 48 C205 48, 225 74, 266 74" fill="none" stroke="rgba(239, 68, 68, 0.65)" strokeWidth="1.4" strokeDasharray="3 2" />
-
-                {/* Endpoint Connection Dots */}
-                <circle cx="54" cy="22" r="2.5" fill="#EF4444" />
-                <circle cx="54" cy="74" r="2.5" fill="#E5E7EB" />
-                <circle cx="266" cy="22" r="2.5" fill="#EF4444" />
-                <circle cx="266" cy="74" r="2.5" fill="#EF4444" />
+                <MindmapBranch
+                  d="M160 48 C115 48, 95 22, 54 22"
+                  stroke="rgba(239, 68, 68, 0.55)"
+                  dotColor="#EF4444"
+                  dur="2.4s"
+                  begin="0s"
+                  endpoint={{ cx: 54, cy: 22, fill: "#EF4444" }}
+                />
+                <MindmapBranch
+                  d="M160 48 C115 48, 95 74, 54 74"
+                  stroke="rgba(255, 255, 255, 0.35)"
+                  dotColor="#F3F4F6"
+                  dur="3s"
+                  begin="0.6s"
+                  endpoint={{ cx: 54, cy: 74, fill: "#E5E7EB" }}
+                />
+                <MindmapBranch
+                  d="M160 48 C205 48, 225 22, 266 22"
+                  stroke="rgba(239, 68, 68, 0.55)"
+                  dotColor="#EF4444"
+                  dur="2.7s"
+                  begin="1.1s"
+                  endpoint={{ cx: 266, cy: 22, fill: "#EF4444" }}
+                />
+                <MindmapBranch
+                  d="M160 48 C205 48, 225 74, 266 74"
+                  stroke="rgba(239, 68, 68, 0.65)"
+                  dotColor="#FCA5A5"
+                  dur="2.5s"
+                  begin="0.3s"
+                  dashed
+                  endpoint={{ cx: 266, cy: 74, fill: "#EF4444" }}
+                />
               </svg>
 
               {/* Center Hub */}
-              <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 px-3 py-1.5 rounded-lg bg-[#240B0D] border border-red-500/55 shadow-[0_0_16px_rgba(195,10,15,0.35)] text-center">
+              <motion.div
+                animate={{ scale: [1, 1.04, 1] }}
+                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 px-3 py-1.5 rounded-lg bg-[#240B0D] border border-red-500/55 shadow-[0_0_16px_rgba(195,10,15,0.35)] group-hover:shadow-[0_0_22px_rgba(239,68,68,0.65)] text-center transition-shadow"
+              >
                 <div className="text-[9px] font-bold text-white leading-tight">AI Core</div>
                 <div className="text-[7px] font-mono text-red-300">ROI 4.2x</div>
-              </div>
+              </motion.div>
 
               {/* Top-Left Node */}
-              <div className="absolute left-1 top-1 px-2 py-1 rounded-md bg-[#16171B]/95 border border-white/20 text-left">
+              <div className="absolute left-1 top-1 px-2 py-1 rounded-md bg-[#16171B]/95 border border-white/20 group-hover:border-red-400/50 group-hover:-translate-y-0.5 transition-all duration-300 text-left">
                 <div className="text-[8px] font-bold text-white">01. Audit</div>
                 <div className="text-[7px] font-mono text-red-300">100% Mapped</div>
               </div>
 
               {/* Bottom-Left Node */}
-              <div className="absolute left-1 bottom-1 px-2 py-1 rounded-md bg-[#16171B]/95 border border-white/20 text-left">
+              <div className="absolute left-1 bottom-1 px-2 py-1 rounded-md bg-[#16171B]/95 border border-white/20 group-hover:border-white/40 group-hover:translate-y-0.5 transition-all duration-300 text-left">
                 <div className="text-[8px] font-bold text-white">02. Feasibility</div>
                 <div className="text-[7px] font-mono text-gray-300">Risk Cleared</div>
               </div>
 
               {/* Top-Right Node */}
-              <div className="absolute right-1 top-1 px-2 py-1 rounded-md bg-[#16171B]/95 border border-white/20 text-right">
+              <div className="absolute right-1 top-1 px-2 py-1 rounded-md bg-[#16171B]/95 border border-white/20 group-hover:border-red-400/50 group-hover:-translate-y-0.5 transition-all duration-300 text-right">
                 <div className="text-[8px] font-bold text-white">03. Blueprint</div>
                 <div className="text-[7px] font-mono text-red-300">Arch Spec</div>
               </div>
 
               {/* Bottom-Right Node */}
-              <div className="absolute right-1 bottom-1 px-2 py-1 rounded-md bg-[#16171B]/95 border border-red-500/45 text-right">
+              <div className="absolute right-1 bottom-1 px-2 py-1 rounded-md bg-[#16171B]/95 border border-red-500/45 group-hover:border-red-400 group-hover:translate-y-0.5 transition-all duration-300 text-right">
                 <div className="text-[8px] font-bold text-white">04. Rollout</div>
                 <div className="text-[7px] font-mono text-red-300">Exec Gate</div>
               </div>
@@ -110,36 +183,38 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
                 className="w-full h-full overflow-visible"
                 aria-hidden="true"
               >
-                <path d="M160 48 C115 48, 98 20, 62 20" fill="none" stroke="rgba(239, 68, 68, 0.55)" strokeWidth="1.5" />
-                <path d="M160 48 C115 48, 98 76, 62 76" fill="none" stroke="rgba(255, 255, 255, 0.35)" strokeWidth="1.5" />
-                <path d="M160 48 C205 48, 222 20, 258 20" fill="none" stroke="rgba(239, 68, 68, 0.55)" strokeWidth="1.5" />
-                <path d="M160 48 C205 48, 222 76, 258 76" fill="none" stroke="rgba(239, 68, 68, 0.65)" strokeWidth="1.5" />
-                <circle cx="110" cy="34" r="2" fill="#FCA5A5" />
-                <circle cx="210" cy="34" r="2" fill="#FCA5A5" />
+                <MindmapBranch d="M160 48 C115 48, 98 20, 62 20" stroke="rgba(239, 68, 68, 0.55)" dotColor="#EF4444" dur="2.3s" begin="0.2s" />
+                <MindmapBranch d="M160 48 C115 48, 98 76, 62 76" stroke="rgba(255, 255, 255, 0.35)" dotColor="#F3F4F6" dur="2.9s" begin="0.8s" />
+                <MindmapBranch d="M160 48 C205 48, 222 20, 258 20" stroke="rgba(239, 68, 68, 0.55)" dotColor="#EF4444" dur="2.5s" begin="0s" />
+                <MindmapBranch d="M160 48 C205 48, 222 76, 258 76" stroke="rgba(239, 68, 68, 0.65)" dotColor="#FCA5A5" dur="2.7s" begin="1.2s" />
               </svg>
 
               {/* Center Hub: LangGraph Router */}
-              <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 px-3 py-2 rounded-xl bg-gradient-to-b from-[#3B0B10] to-[#1D080A] border border-red-500/60 shadow-[0_0_18px_rgba(195,10,15,0.4)] text-center">
+              <motion.div
+                animate={{ scale: [1, 1.04, 1] }}
+                transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 px-3 py-2 rounded-xl bg-gradient-to-b from-[#3B0B10] to-[#1D080A] border border-red-500/60 shadow-[0_0_18px_rgba(195,10,15,0.4)] group-hover:shadow-[0_0_24px_rgba(239,68,68,0.68)] text-center transition-shadow"
+              >
                 <div className="text-[9px] font-bold text-white leading-tight">LangGraph</div>
                 <div className="text-[7px] font-mono text-red-300">Orchestrator</div>
-              </div>
+              </motion.div>
 
-              <div className="absolute left-1 top-1 px-2.5 py-1 rounded-md bg-[#16171B]/95 border border-white/20">
+              <div className="absolute left-1 top-1 px-2.5 py-1 rounded-md bg-[#16171B]/95 border border-white/20 group-hover:border-red-400/50 group-hover:-translate-y-0.5 transition-all duration-300">
                 <div className="text-[8px] font-bold text-white">Parser Agent</div>
                 <div className="text-[7px] font-mono text-red-300">Ingest</div>
               </div>
 
-              <div className="absolute left-1 bottom-1 px-2.5 py-1 rounded-md bg-[#16171B]/95 border border-white/20">
+              <div className="absolute left-1 bottom-1 px-2.5 py-1 rounded-md bg-[#16171B]/95 border border-white/20 group-hover:border-white/40 group-hover:translate-y-0.5 transition-all duration-300">
                 <div className="text-[8px] font-bold text-white">Qdrant RAG</div>
                 <div className="text-[7px] font-mono text-gray-300">Hybrid Memory</div>
               </div>
 
-              <div className="absolute right-1 top-1 px-2.5 py-1 rounded-md bg-[#16171B]/95 border border-white/20 text-right">
+              <div className="absolute right-1 top-1 px-2.5 py-1 rounded-md bg-[#16171B]/95 border border-white/20 group-hover:border-red-400/50 group-hover:-translate-y-0.5 transition-all duration-300 text-right">
                 <div className="text-[8px] font-bold text-white">Tool Executor</div>
                 <div className="text-[7px] font-mono text-red-300">Autonomous</div>
               </div>
 
-              <div className="absolute right-1 bottom-1 px-2.5 py-1 rounded-md bg-[#16171B]/95 border border-red-500/45 text-right">
+              <div className="absolute right-1 bottom-1 px-2.5 py-1 rounded-md bg-[#16171B]/95 border border-red-500/45 group-hover:border-red-400 group-hover:translate-y-0.5 transition-all duration-300 text-right">
                 <div className="text-[8px] font-bold text-white">Guardrails</div>
                 <div className="text-[7px] font-mono text-red-300">Verified</div>
               </div>
@@ -164,33 +239,37 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
                 className="w-full h-full overflow-visible"
                 aria-hidden="true"
               >
-                <path d="M160 48 C115 48, 95 22, 58 22" fill="none" stroke="rgba(239, 68, 68, 0.55)" strokeWidth="1.4" />
-                <path d="M160 48 C115 48, 95 74, 58 74" fill="none" stroke="rgba(255, 255, 255, 0.35)" strokeWidth="1.4" />
-                <path d="M160 48 C205 48, 225 22, 262 22" fill="none" stroke="rgba(239, 68, 68, 0.55)" strokeWidth="1.4" />
-                <path d="M160 48 C205 48, 225 74, 262 74" fill="none" stroke="rgba(255, 255, 255, 0.35)" strokeWidth="1.4" />
+                <MindmapBranch d="M160 48 C115 48, 95 22, 58 22" stroke="rgba(239, 68, 68, 0.55)" dotColor="#EF4444" dur="2.6s" begin="0s" />
+                <MindmapBranch d="M160 48 C115 48, 95 74, 58 74" stroke="rgba(255, 255, 255, 0.35)" dotColor="#F3F4F6" dur="2.8s" begin="0.7s" />
+                <MindmapBranch d="M160 48 C205 48, 225 22, 262 22" stroke="rgba(239, 68, 68, 0.55)" dotColor="#EF4444" dur="2.4s" begin="1.1s" />
+                <MindmapBranch d="M160 48 C205 48, 225 74, 262 74" stroke="rgba(255, 255, 255, 0.35)" dotColor="#F3F4F6" dur="3.1s" begin="0.4s" />
               </svg>
 
-              <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 px-3 py-1.5 rounded-xl bg-[#240B0D] border border-red-500/55 shadow-[0_0_16px_rgba(195,10,15,0.35)] text-center">
+              <motion.div
+                animate={{ scale: [1, 1.04, 1] }}
+                transition={{ duration: 3.1, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 px-3 py-1.5 rounded-xl bg-[#240B0D] border border-red-500/55 shadow-[0_0_16px_rgba(195,10,15,0.35)] group-hover:shadow-[0_0_22px_rgba(239,68,68,0.65)] text-center transition-shadow"
+              >
                 <div className="text-[9px] font-bold text-white">App Mesh</div>
                 <div className="text-[7px] font-mono text-red-300">99.99% SLA</div>
-              </div>
+              </motion.div>
 
-              <div className="absolute left-1 top-1 px-2.5 py-1 rounded-md bg-[#16171B]/95 border border-white/20">
+              <div className="absolute left-1 top-1 px-2.5 py-1 rounded-md bg-[#16171B]/95 border border-white/20 group-hover:border-red-400/50 group-hover:-translate-y-0.5 transition-all duration-300">
                 <div className="text-[8px] font-bold text-white">Web &amp; Mobile</div>
                 <div className="text-[7px] font-mono text-red-300">React / RN</div>
               </div>
 
-              <div className="absolute left-1 bottom-1 px-2.5 py-1 rounded-md bg-[#16171B]/95 border border-white/20">
+              <div className="absolute left-1 bottom-1 px-2.5 py-1 rounded-md bg-[#16171B]/95 border border-white/20 group-hover:border-white/40 group-hover:translate-y-0.5 transition-all duration-300">
                 <div className="text-[8px] font-bold text-white">API Gateway</div>
                 <div className="text-[7px] font-mono text-gray-300">42k req/s</div>
               </div>
 
-              <div className="absolute right-1 top-1 px-2.5 py-1 rounded-md bg-[#16171B]/95 border border-white/20 text-right">
+              <div className="absolute right-1 top-1 px-2.5 py-1 rounded-md bg-[#16171B]/95 border border-white/20 group-hover:border-red-400/50 group-hover:-translate-y-0.5 transition-all duration-300 text-right">
                 <div className="text-[8px] font-bold text-white">Edge Cache</div>
                 <div className="text-[7px] font-mono text-red-300">48ms P99</div>
               </div>
 
-              <div className="absolute right-1 bottom-1 px-2.5 py-1 rounded-md bg-[#16171B]/95 border border-white/20 text-right">
+              <div className="absolute right-1 bottom-1 px-2.5 py-1 rounded-md bg-[#16171B]/95 border border-white/20 group-hover:border-white/40 group-hover:translate-y-0.5 transition-all duration-300 text-right">
                 <div className="text-[8px] font-bold text-white">Multi-Tenant</div>
                 <div className="text-[7px] font-mono text-gray-300">Isolated</div>
               </div>
@@ -215,32 +294,35 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
                 className="w-full h-full overflow-visible"
                 aria-hidden="true"
               >
-                <path d="M56 48 L118 48" fill="none" stroke="rgba(239, 68, 68, 0.6)" strokeWidth="1.5" />
-                <path d="M198 48 C222 48, 228 22, 258 22" fill="none" stroke="rgba(239, 68, 68, 0.55)" strokeWidth="1.5" />
-                <path d="M198 48 C222 48, 228 74, 258 74" fill="none" stroke="rgba(255, 255, 255, 0.35)" strokeWidth="1.5" />
-                <circle cx="95" cy="48" r="2.2" fill="#EF4444" />
+                <MindmapBranch d="M56 48 L118 48" stroke="rgba(239, 68, 68, 0.6)" dotColor="#EF4444" dur="1.9s" begin="0s" />
+                <MindmapBranch d="M198 48 C222 48, 228 22, 258 22" stroke="rgba(239, 68, 68, 0.55)" dotColor="#EF4444" dur="2.4s" begin="0.5s" />
+                <MindmapBranch d="M198 48 C222 48, 228 74, 258 74" stroke="rgba(255, 255, 255, 0.35)" dotColor="#F3F4F6" dur="2.7s" begin="0.9s" />
               </svg>
 
               {/* Stream Source */}
-              <div className="absolute left-1 top-1/2 -translate-y-1/2 px-2.5 py-2 rounded-lg bg-[#16171B]/95 border border-white/20">
+              <div className="absolute left-1 top-1/2 -translate-y-1/2 px-2.5 py-2 rounded-lg bg-[#16171B]/95 border border-white/20 group-hover:border-red-400/50 transition-colors duration-300">
                 <div className="text-[7px] font-mono text-red-300">STREAM</div>
                 <div className="text-[8.5px] font-bold text-white">Kafka / Airflow</div>
               </div>
 
               {/* Center Warehouse */}
-              <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 px-3 py-2 rounded-xl bg-gradient-to-b from-[#3B0B10] to-[#1D080A] border border-red-500/60 shadow-[0_0_16px_rgba(195,10,15,0.35)] text-center">
+              <motion.div
+                animate={{ scale: [1, 1.04, 1] }}
+                transition={{ duration: 2.9, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 px-3 py-2 rounded-xl bg-gradient-to-b from-[#3B0B10] to-[#1D080A] border border-red-500/60 shadow-[0_0_16px_rgba(195,10,15,0.35)] group-hover:shadow-[0_0_22px_rgba(239,68,68,0.65)] text-center transition-shadow"
+              >
                 <div className="text-[7px] font-mono text-red-300">WAREHOUSE</div>
                 <div className="text-[9px] font-bold text-white">PostgreSQL</div>
-              </div>
+              </motion.div>
 
               {/* Right Top Vector */}
-              <div className="absolute right-1 top-1 px-2.5 py-1 rounded-md bg-[#16171B]/95 border border-white/20 text-right">
+              <div className="absolute right-1 top-1 px-2.5 py-1 rounded-md bg-[#16171B]/95 border border-white/20 group-hover:border-red-400/50 group-hover:-translate-y-0.5 transition-all duration-300 text-right">
                 <div className="text-[8px] font-bold text-white">Vector DB</div>
                 <div className="text-[7px] font-mono text-red-300">Qdrant Index</div>
               </div>
 
               {/* Right Bottom Cloud Infra */}
-              <div className="absolute right-1 bottom-1 px-2.5 py-1 rounded-md bg-[#16171B]/95 border border-white/20 text-right">
+              <div className="absolute right-1 bottom-1 px-2.5 py-1 rounded-md bg-[#16171B]/95 border border-white/20 group-hover:border-white/40 group-hover:translate-y-0.5 transition-all duration-300 text-right">
                 <div className="text-[8px] font-bold text-white">K8s Cluster</div>
                 <div className="text-[7px] font-mono text-gray-300">Auto-Scale</div>
               </div>
@@ -265,33 +347,37 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
                 className="w-full h-full overflow-visible"
                 aria-hidden="true"
               >
-                <path d="M160 48 C115 48, 95 22, 62 22" fill="none" stroke="rgba(255, 255, 255, 0.35)" strokeWidth="1.4" />
-                <path d="M160 48 C115 48, 95 74, 62 74" fill="none" stroke="rgba(239, 68, 68, 0.6)" strokeWidth="1.4" />
-                <path d="M160 48 C205 48, 225 22, 258 22" fill="none" stroke="rgba(239, 68, 68, 0.55)" strokeWidth="1.4" />
-                <path d="M160 48 C205 48, 225 74, 258 74" fill="none" stroke="rgba(255, 255, 255, 0.35)" strokeWidth="1.4" />
+                <MindmapBranch d="M160 48 C115 48, 95 22, 62 22" stroke="rgba(255, 255, 255, 0.35)" dotColor="#F3F4F6" dur="2.9s" begin="0.3s" />
+                <MindmapBranch d="M160 48 C115 48, 95 74, 62 74" stroke="rgba(239, 68, 68, 0.6)" dotColor="#EF4444" dur="2.4s" begin="0s" />
+                <MindmapBranch d="M160 48 C205 48, 225 22, 258 22" stroke="rgba(239, 68, 68, 0.55)" dotColor="#EF4444" dur="2.6s" begin="0.9s" />
+                <MindmapBranch d="M160 48 C205 48, 225 74, 258 74" stroke="rgba(255, 255, 255, 0.35)" dotColor="#F3F4F6" dur="3.1s" begin="1.3s" />
               </svg>
 
-              <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 px-3 py-1.5 rounded-xl bg-[#240B0D] border border-red-500/55 shadow-[0_0_16px_rgba(195,10,15,0.35)] text-center">
+              <motion.div
+                animate={{ scale: [1, 1.04, 1] }}
+                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 px-3 py-1.5 rounded-xl bg-[#240B0D] border border-red-500/55 shadow-[0_0_16px_rgba(195,10,15,0.35)] group-hover:shadow-[0_0_22px_rgba(239,68,68,0.65)] text-center transition-shadow"
+              >
                 <div className="text-[9px] font-bold text-white">Eval Engine</div>
                 <div className="text-[7px] font-mono text-red-300">99.98% Pass</div>
-              </div>
+              </motion.div>
 
-              <div className="absolute left-1 top-1 px-2.5 py-1 rounded-md bg-[#16171B]/95 border border-white/20">
+              <div className="absolute left-1 top-1 px-2.5 py-1 rounded-md bg-[#16171B]/95 border border-white/20 group-hover:border-white/40 group-hover:-translate-y-0.5 transition-all duration-300">
                 <div className="text-[8px] font-bold text-white">Hallucination</div>
                 <div className="text-[7px] font-mono text-gray-300">0.02% Rate</div>
               </div>
 
-              <div className="absolute left-1 bottom-1 px-2.5 py-1 rounded-md bg-[#16171B]/95 border border-red-500/45">
+              <div className="absolute left-1 bottom-1 px-2.5 py-1 rounded-md bg-[#16171B]/95 border border-red-500/45 group-hover:border-red-400 group-hover:translate-y-0.5 transition-all duration-300">
                 <div className="text-[8px] font-bold text-white">Drift Alert</div>
                 <div className="text-[7px] font-mono text-red-300">Auto-Guard</div>
               </div>
 
-              <div className="absolute right-1 top-1 px-2.5 py-1 rounded-md bg-[#16171B]/95 border border-white/20 text-right">
+              <div className="absolute right-1 top-1 px-2.5 py-1 rounded-md bg-[#16171B]/95 border border-white/20 group-hover:border-red-400/50 group-hover:-translate-y-0.5 transition-all duration-300 text-right">
                 <div className="text-[8px] font-bold text-white">Token Spend</div>
                 <div className="text-[7px] font-mono text-red-300">-42% Cost</div>
               </div>
 
-              <div className="absolute right-1 bottom-1 px-2.5 py-1 rounded-md bg-[#16171B]/95 border border-white/20 text-right">
+              <div className="absolute right-1 bottom-1 px-2.5 py-1 rounded-md bg-[#16171B]/95 border border-white/20 group-hover:border-white/40 group-hover:translate-y-0.5 transition-all duration-300 text-right">
                 <div className="text-[8px] font-bold text-white">Prompt Cache</div>
                 <div className="text-[7px] font-mono text-gray-300">Active Hit</div>
               </div>
@@ -316,33 +402,37 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
                 className="w-full h-full overflow-visible"
                 aria-hidden="true"
               >
-                <path d="M160 48 C115 48, 95 22, 62 22" fill="none" stroke="rgba(239, 68, 68, 0.55)" strokeWidth="1.4" />
-                <path d="M160 48 C115 48, 95 74, 62 74" fill="none" stroke="rgba(255, 255, 255, 0.35)" strokeWidth="1.4" />
-                <path d="M160 48 C205 48, 225 22, 258 22" fill="none" stroke="rgba(255, 255, 255, 0.35)" strokeWidth="1.4" />
-                <path d="M160 48 C205 48, 225 74, 258 74" fill="none" stroke="rgba(239, 68, 68, 0.6)" strokeWidth="1.4" />
+                <MindmapBranch d="M160 48 C115 48, 95 22, 62 22" stroke="rgba(239, 68, 68, 0.55)" dotColor="#EF4444" dur="2.5s" begin="0s" />
+                <MindmapBranch d="M160 48 C115 48, 95 74, 62 74" stroke="rgba(255, 255, 255, 0.35)" dotColor="#F3F4F6" dur="2.8s" begin="0.7s" />
+                <MindmapBranch d="M160 48 C205 48, 225 22, 258 22" stroke="rgba(255, 255, 255, 0.35)" dotColor="#F3F4F6" dur="3s" begin="0.4s" />
+                <MindmapBranch d="M160 48 C205 48, 225 74, 258 74" stroke="rgba(239, 68, 68, 0.6)" dotColor="#EF4444" dur="2.3s" begin="1.1s" />
               </svg>
 
-              <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 px-3 py-1.5 rounded-xl bg-[#240B0D] border border-red-500/55 shadow-[0_0_16px_rgba(195,10,15,0.35)] text-center">
+              <motion.div
+                animate={{ scale: [1, 1.04, 1] }}
+                transition={{ duration: 2.9, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 px-3 py-1.5 rounded-xl bg-[#240B0D] border border-red-500/55 shadow-[0_0_16px_rgba(195,10,15,0.35)] group-hover:shadow-[0_0_22px_rgba(239,68,68,0.65)] text-center transition-shadow"
+              >
                 <div className="text-[9px] font-bold text-white">ROAS Core</div>
                 <div className="text-[7px] font-mono text-red-300">+38.4% Lift</div>
-              </div>
+              </motion.div>
 
-              <div className="absolute left-1 top-1 px-2.5 py-1 rounded-md bg-[#16171B]/95 border border-white/20">
+              <div className="absolute left-1 top-1 px-2.5 py-1 rounded-md bg-[#16171B]/95 border border-white/20 group-hover:border-red-400/50 group-hover:-translate-y-0.5 transition-all duration-300">
                 <div className="text-[8px] font-bold text-white">Creatives</div>
                 <div className="text-[7px] font-mono text-red-300">140+ / Wk</div>
               </div>
 
-              <div className="absolute left-1 bottom-1 px-2.5 py-1 rounded-md bg-[#16171B]/95 border border-white/20">
+              <div className="absolute left-1 bottom-1 px-2.5 py-1 rounded-md bg-[#16171B]/95 border border-white/20 group-hover:border-white/40 group-hover:translate-y-0.5 transition-all duration-300">
                 <div className="text-[8px] font-bold text-white">Attribution</div>
                 <div className="text-[7px] font-mono text-gray-300">Multi-Touch</div>
               </div>
 
-              <div className="absolute right-1 top-1 px-2.5 py-1 rounded-md bg-[#16171B]/95 border border-white/20 text-right">
+              <div className="absolute right-1 top-1 px-2.5 py-1 rounded-md bg-[#16171B]/95 border border-white/20 group-hover:border-white/40 group-hover:-translate-y-0.5 transition-all duration-300 text-right">
                 <div className="text-[8px] font-bold text-white">Paid Media</div>
                 <div className="text-[7px] font-mono text-gray-300">Meta &amp; PMax</div>
               </div>
 
-              <div className="absolute right-1 bottom-1 px-2.5 py-1 rounded-md bg-[#16171B]/95 border border-red-500/45 text-right">
+              <div className="absolute right-1 bottom-1 px-2.5 py-1 rounded-md bg-[#16171B]/95 border border-red-500/45 group-hover:border-red-400 group-hover:translate-y-0.5 transition-all duration-300 text-right">
                 <div className="text-[8px] font-bold text-white">Nurture AI</div>
                 <div className="text-[7px] font-mono text-red-300">Auto-Convert</div>
               </div>
