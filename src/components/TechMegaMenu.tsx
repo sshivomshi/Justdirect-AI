@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronRight, ArrowRight, Sparkles, X } from "lucide-react";
+import { ChevronRight, ArrowRight, X } from "lucide-react";
 import { TECH_CATEGORIES } from "@/data/techStackData";
 import { DynamicIcon } from "./DynamicIcon";
 
@@ -136,7 +136,7 @@ export const TechMegaMenu: React.FC<TechMegaMenuProps> = ({
                   <div className="flex items-center justify-between pb-3 mb-4 border-b border-gray-100">
                     <div>
                       <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#C30A0F] mb-0.5">
-                        <Sparkles className="w-3.5 h-3.5" />
+                        <DynamicIcon name={activeCategory.iconName} className="w-4 h-4" />
                         <span>{activeCategory.name}</span>
                       </div>
                       <p className="text-xs text-bodyText line-clamp-2 max-w-lg">
@@ -153,21 +153,26 @@ export const TechMegaMenu: React.FC<TechMegaMenuProps> = ({
                     {activeCategory.items.map((item) => (
                       <div
                         key={item.name}
-                        className="group p-3 rounded-xl border border-gray-200 bg-white hover:border-[#0A0A0A] hover:shadow-sm transition-all flex flex-col justify-between gap-2"
+                        className="group p-3 rounded-xl border border-gray-200 bg-white hover:border-[#0A0A0A] hover:shadow-sm transition-all flex items-start gap-2.5"
                       >
-                        <div className="flex items-center justify-between gap-2">
-                          <h5 className="text-xs sm:text-sm font-extrabold text-[#111827] group-hover:text-[#C30A0F] transition-colors truncate">
-                            {item.name}
-                          </h5>
-                          <span className="text-[9.5px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-red-50 text-[#C30A0F] border border-red-200/80 group-hover:border-[#0A0A0A] shrink-0 transition-colors">
-                            {item.tag}
-                          </span>
+                        <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#141416] to-[#2B090C] text-[#F87171] border border-[#C30A0F]/35 group-hover:from-[#C30A0F] group-hover:to-[#9E060A] group-hover:text-white flex items-center justify-center shrink-0 transition-all shadow-xs mt-0.5">
+                          <DynamicIcon name={item.iconName} className="w-4 h-4" />
                         </div>
-                        <p className="text-[11px] text-bodyText leading-snug line-clamp-2">
-                          {item.description}
-                        </p>
-                        <div className="text-[10px] font-mono text-gray-500">
-                          {item.category}
+                        <div className="flex-1 min-w-0 flex flex-col justify-between gap-1.5">
+                          <div className="flex items-center justify-between gap-1.5">
+                            <h5 className="text-xs sm:text-sm font-extrabold text-[#111827] group-hover:text-[#C30A0F] transition-colors truncate">
+                              {item.name}
+                            </h5>
+                            <span className="text-[9.5px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-red-50 text-[#C30A0F] border border-red-200/80 group-hover:border-[#0A0A0A] shrink-0 transition-colors">
+                              {item.tag}
+                            </span>
+                          </div>
+                          <p className="text-[11px] text-bodyText leading-snug line-clamp-2">
+                            {item.description}
+                          </p>
+                          <div className="text-[10px] font-mono text-gray-500">
+                            {item.category}
+                          </div>
                         </div>
                       </div>
                     ))}
