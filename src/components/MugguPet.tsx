@@ -58,18 +58,31 @@ export const MugguPet: React.FC = () => {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Mutable animation & interaction state kept in refs for zero-jank 60fps loop
+  // Mutable positioning & interaction refs for instant drag response
   const posRef = useRef({ x: 0, y: 0 });
-  const targetRef = useRef({ x: 0, y: 0 });
+  const hasCustomPosRef = useRef(false);
   const isHoveringRef = useRef(false);
   const isDraggingRef = useRef(false);
   const isChatOpenRef = useRef(false);
   const isSleepingRef = useRef(false);
   const lastActiveRef = useRef(Date.now());
-  const nextMoveTimeRef = useRef(Date.now() + 2000);
   const dragStartRef = useRef({ x: 0, y: 0 });
   const dragOffsetRef = useRef({ x: 0, y: 0 });
   const movedDistRef = useRef(0);
+
+  const applyTransform = useCallback(() => {
+    if (petRef.current) {
+      petRef.current.style.transform = `translate3d(${posRef.current.x}px, ${posRef.current.y}px, 0)`;
+    }
+  }, []);
+
+  const getBottomRightCorner = useCallback(() => {
+    const margin = 24;
+    return {
+      x: Math.max(PAD, window.innerWidth - PET_W - margin),
+      y: Math.max(PAD, window.innerHeight - PET_H - margin),
+    };
+  }, []);
 
   const spawnParticle = useCallback((text: string, color = "#DC2626") => {
     if (typeof document === "undefined") return;
@@ -123,31 +136,22 @@ export const MugguPet: React.FC = () => {
     }
   }, []);
 
-  // Initialize mount coordinates safely on client
+  // Dock Muggu cleanly in the bottom-right corner on mount
   useEffect(() => {
-    const startX = Math.max(PAD, window.innerWidth - 110);
-    const startY = Math.max(PAD, window.innerHeight - 120);
-    posRef.current = { x: startX, y: startY };
-    targetRef.current = { x: startX, y: startY };
+    posRef.current = getBottomRightCorner();
     setMounted(true);
-  }, []);
+  }, [getBottomRightCorner]);
 
-  // Main requestAnimationFrame roaming + sleep loop
+  // Apply initial transform once DOM node mounts
+  useEffect(() => {
+    if (mounted) applyTransform();
+  }, [mounted, applyTransform]);
+
+  // Idle sleep timer (no autonomous roaming)
   useEffect(() => {
     if (!mounted) return;
-    let rafId = 0;
-
-    const pickNewTarget = () => {
-      const maxX = Math.max(PAD, window.innerWidth - PET_W - PAD);
-      const maxY = Math.max(PAD, window.innerHeight - PET_H - PAD);
-      targetRef.current.x = PAD + Math.random() * Math.max(0, maxX - PAD);
-      targetRef.current.y = PAD + Math.random() * Math.max(0, maxY - PAD);
-    };
-
-    const tick = () => {
-      const pet = petRef.current;
+    const intervalId = window.setInterval(() => {
       const now = Date.now();
-
       if (
         !isHoveringRef.current &&
         !isDraggingRef.current &&
@@ -157,48 +161,12 @@ export const MugguPet: React.FC = () => {
         if (!isSleepingRef.current) {
           isSleepingRef.current = true;
           setEmotion("sleepy");
-          pet?.classList.remove("muggu-hop");
         }
-        if (Math.random() < 0.015) spawnParticle("Zzz", "#18181B");
+        spawnParticle("Zzz", "#18181B");
       }
+    }, 1200);
 
-      if (pet) {
-        if (
-          !isHoveringRef.current &&
-          !isDraggingRef.current &&
-          !isChatOpenRef.current &&
-          !isSleepingRef.current
-        ) {
-          const dx = targetRef.current.x - posRef.current.x;
-          const dy = targetRef.current.y - posRef.current.y;
-          const dist = Math.hypot(dx, dy);
-
-          if (dist > 4) {
-            const speed = 1.6;
-            posRef.current.x += (dx / dist) * speed;
-            posRef.current.y += (dy / dist) * speed;
-            const tilt = Math.max(-8, Math.min(8, (dx / dist) * 6));
-            pet.classList.add("muggu-hop");
-            pet.style.transform = `translate3d(${posRef.current.x}px, ${posRef.current.y}px, 0) rotate(${tilt}deg)`;
-          } else {
-            pet.classList.remove("muggu-hop");
-            pet.style.transform = `translate3d(${posRef.current.x}px, ${posRef.current.y}px, 0)`;
-            if (now > nextMoveTimeRef.current) {
-              pickNewTarget();
-              nextMoveTimeRef.current = now + 3500 + Math.random() * 4000;
-            }
-          }
-        } else {
-          pet.classList.remove("muggu-hop");
-          pet.style.transform = `translate3d(${posRef.current.x}px, ${posRef.current.y}px, 0)`;
-        }
-      }
-
-      rafId = window.requestAnimationFrame(tick);
-    };
-
-    rafId = window.requestAnimationFrame(tick);
-    return () => window.cancelAnimationFrame(rafId);
+    return () => window.clearInterval(intervalId);
   }, [mounted, spawnParticle]);
 
   // Real-time eye tracking + window resize clamping
@@ -225,7 +193,12 @@ export const MugguPet: React.FC = () => {
     };
 
     const handleResize = () => {
-      clampPosition();
+      if (!hasCustomPosRef.current) {
+        posRef.current = getBottomRightCorner();
+      } else {
+        clampPosition();
+      }
+      applyTransform();
       if (isChatOpenRef.current) updateChatPosition();
     };
 
@@ -235,7 +208,7 @@ export const MugguPet: React.FC = () => {
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("resize", handleResize);
     };
-  }, [mounted, clampPosition, updateChatPosition]);
+  }, [mounted, clampPosition, updateChatPosition, getBottomRightCorner, applyTransform]);
 
   // Scroll message list & focus input when chat updates/opens
   useEffect(() => {
@@ -368,11 +341,12 @@ export const MugguPet: React.FC = () => {
       e.clientY - dragStartRef.current.y
     );
     if (movedDistRef.current > 6) {
+      hasCustomPosRef.current = true;
       setEmotion("surprised");
       posRef.current.x = e.clientX - dragOffsetRef.current.x;
       posRef.current.y = e.clientY - dragOffsetRef.current.y;
       clampPosition();
-      targetRef.current = { ...posRef.current };
+      applyTransform();
       if (isChatOpenRef.current) updateChatPosition();
     }
   };
