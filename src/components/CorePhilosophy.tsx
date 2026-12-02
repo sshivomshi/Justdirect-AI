@@ -5,6 +5,133 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
 
+interface SignalTrack {
+  d: string;
+  stroke: string;
+  dot: string;
+  r: number;
+  dur: string;
+  delay: number;
+  dashed?: boolean;
+  startMarker?: { cx: number; cy: number };
+  endMarker?: { cx: number; cy: number };
+}
+
+/** Per-card SVG signal tracks tailored to each illustration's geometry and concept. */
+const CARD_OVERLAY_TRACKS: Record<string, SignalTrack[]> = {
+  // Card 01: Radial neural processor traces fanning out from central AI chip
+  "01": [
+    {
+      d: "M160 100 C115 100, 95 45, 42 40",
+      stroke: "rgba(195, 10, 15, 0.24)",
+      dot: "#C30A0F",
+      r: 3,
+      dur: "2.6s",
+      delay: 0,
+      endMarker: { cx: 42, cy: 40 },
+    },
+    {
+      d: "M160 100 C115 100, 95 155, 42 160",
+      stroke: "rgba(10, 10, 10, 0.16)",
+      dot: "#111827",
+      r: 2.5,
+      dur: "3.1s",
+      delay: 0.7,
+      endMarker: { cx: 42, cy: 160 },
+    },
+    {
+      d: "M160 100 C205 100, 225 45, 278 40",
+      stroke: "rgba(195, 10, 15, 0.24)",
+      dot: "#C30A0F",
+      r: 3,
+      dur: "2.8s",
+      delay: 0.3,
+      endMarker: { cx: 278, cy: 40 },
+    },
+    {
+      d: "M160 100 C205 100, 225 155, 278 160",
+      stroke: "rgba(195, 10, 15, 0.24)",
+      dot: "#EF4444",
+      r: 3,
+      dur: "2.4s",
+      delay: 1.1,
+      endMarker: { cx: 278, cy: 160 },
+    },
+  ],
+  // Card 02: Protective shield dome perimeter & dual active-active failover orbits around server core
+  "02": [
+    {
+      d: "M102 68 Q 160 18 218 68",
+      stroke: "rgba(195, 10, 15, 0.32)",
+      dot: "#C30A0F",
+      r: 3.2,
+      dur: "2.5s",
+      delay: 0,
+      startMarker: { cx: 102, cy: 68 },
+      endMarker: { cx: 218, cy: 68 },
+    },
+    {
+      d: "M 76 112 A 84 44 0 1 0 244 112 A 84 44 0 1 0 76 112",
+      stroke: "rgba(195, 10, 15, 0.22)",
+      dot: "#EF4444",
+      r: 3,
+      dur: "5.2s",
+      delay: 0.2,
+      dashed: true,
+    },
+    {
+      d: "M 244 112 A 84 44 0 1 1 76 112 A 84 44 0 1 1 244 112",
+      stroke: "rgba(17, 24, 39, 0.16)",
+      dot: "#111827",
+      r: 2.6,
+      dur: "6.4s",
+      delay: 1.4,
+    },
+    {
+      d: "M 54 114 C 95 158, 225 158, 266 114",
+      stroke: "rgba(195, 10, 15, 0.24)",
+      dot: "#C30A0F",
+      r: 2.8,
+      dur: "3.2s",
+      delay: 0.6,
+      startMarker: { cx: 54, cy: 114 },
+      endMarker: { cx: 266, cy: 114 },
+    },
+  ],
+  // Card 03: Diagonal bottom-left to top-right modular cube scaling tracks
+  "03": [
+    {
+      d: "M 42 186 C 115 150, 190 106, 286 48",
+      stroke: "rgba(195, 10, 15, 0.26)",
+      dot: "#C30A0F",
+      r: 3,
+      dur: "2.8s",
+      delay: 0,
+      startMarker: { cx: 42, cy: 186 },
+      endMarker: { cx: 286, cy: 48 },
+    },
+    {
+      d: "M 54 162 C 124 122, 188 80, 274 22",
+      stroke: "rgba(239, 68, 68, 0.3)",
+      dot: "#EF4444",
+      r: 3.4,
+      dur: "2.3s",
+      delay: 0.5,
+      endMarker: { cx: 274, cy: 22 },
+    },
+    {
+      d: "M 72 128 C 134 92, 186 58, 248 16",
+      stroke: "rgba(17, 24, 39, 0.18)",
+      dot: "#111827",
+      r: 2.5,
+      dur: "3.1s",
+      delay: 1.0,
+      dashed: true,
+      endMarker: { cx: 248, cy: 16 },
+    },
+  ],
+};
+
 export const CorePhilosophy: React.FC = () => {
 
   const capabilities = [
@@ -133,13 +260,16 @@ export const CorePhilosophy: React.FC = () => {
                 className="theme-card group p-5 sm:p-6 flex flex-col justify-between relative overflow-hidden cursor-pointer"
               >
                 <div className="relative z-10">
-                  {/* Top Card Image with Ambient Motion + Mindmap Signal Overlay */}
+                  {/* Top Card Image with Context-Matched Ambient Motion & Signal Overlay */}
                   <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden border border-gray-100 group-hover:border-[#0A0A0A]/25 bg-white mb-5 transition-colors duration-300">
                     <motion.div
-                      animate={{
-                        scale: [1.02, 1.055, 1.02],
-                        y: [0, -3, 0],
-                      }}
+                      animate={
+                        card.number === "02"
+                          ? { scale: [1.02, 1.045, 1.02], y: [0, -2, 0] }
+                          : card.number === "03"
+                          ? { scale: [1.02, 1.055, 1.02], x: [0, 3, 0], y: [0, -3, 0] }
+                          : { scale: [1.02, 1.055, 1.02], y: [0, -3, 0] }
+                      }
                       transition={{
                         duration: 6 + idx * 0.8,
                         repeat: Infinity,
@@ -155,78 +285,84 @@ export const CorePhilosophy: React.FC = () => {
                       />
                     </motion.div>
 
-                    {/* Live Mindmap Signal Overlay */}
+                    {/* Context-Matched Live Signal Overlay */}
                     <svg
                       viewBox="0 0 320 200"
                       className="absolute inset-0 w-full h-full pointer-events-none"
                       aria-hidden="true"
                     >
-                      {[
-                        {
-                          d: "M160 100 C115 100, 95 45, 42 40",
-                          stroke: "rgba(195, 10, 15, 0.24)",
-                          dot: "#C30A0F",
-                          r: 3,
-                          dur: "2.6s",
-                          delay: 0,
-                          ex: 42,
-                          ey: 40,
-                        },
-                        {
-                          d: "M160 100 C115 100, 95 155, 42 160",
-                          stroke: "rgba(10, 10, 10, 0.16)",
-                          dot: "#111827",
-                          r: 2.5,
-                          dur: "3.1s",
-                          delay: 0.7,
-                          ex: 42,
-                          ey: 160,
-                        },
-                        {
-                          d: "M160 100 C205 100, 225 45, 278 40",
-                          stroke: "rgba(195, 10, 15, 0.24)",
-                          dot: "#C30A0F",
-                          r: 3,
-                          dur: "2.8s",
-                          delay: 0.3,
-                          ex: 278,
-                          ey: 40,
-                        },
-                        {
-                          d: "M160 100 C205 100, 225 155, 278 160",
-                          stroke: "rgba(195, 10, 15, 0.24)",
-                          dot: "#EF4444",
-                          r: 3,
-                          dur: "2.4s",
-                          delay: 1.1,
-                          ex: 278,
-                          ey: 160,
-                        },
-                      ].map((branch, bIdx) => (
+                      {(CARD_OVERLAY_TRACKS[card.number] ?? []).map((track, bIdx) => (
                         <g key={bIdx}>
                           <path
-                            d={branch.d}
+                            d={track.d}
                             fill="none"
-                            stroke={branch.stroke}
-                            strokeWidth="1.2"
+                            stroke={track.stroke}
+                            strokeWidth="1.25"
+                            strokeDasharray={track.dashed ? "3 3" : undefined}
                           />
-                          <circle r={branch.r} fill={branch.dot} opacity="0.88">
+                          <circle r={track.r + 1.5} fill={track.dot} opacity="0.22">
                             <animateMotion
-                              dur={branch.dur}
-                              begin={`${idx * 0.4 + branch.delay}s`}
+                              dur={track.dur}
+                              begin={`${idx * 0.3 + track.delay}s`}
                               repeatCount="indefinite"
-                              path={branch.d}
+                              path={track.d}
                             />
                           </circle>
-                          <circle
-                            cx={branch.ex}
-                            cy={branch.ey}
-                            r={branch.r}
-                            fill={branch.dot}
-                            opacity="0.55"
-                          />
+                          <circle r={track.r} fill={track.dot} opacity="0.9">
+                            <animateMotion
+                              dur={track.dur}
+                              begin={`${idx * 0.3 + track.delay}s`}
+                              repeatCount="indefinite"
+                              path={track.d}
+                            />
+                          </circle>
+                          {track.startMarker && (
+                            <circle
+                              cx={track.startMarker.cx}
+                              cy={track.startMarker.cy}
+                              r={track.r - 0.5}
+                              fill={track.dot}
+                              opacity="0.5"
+                            />
+                          )}
+                          {track.endMarker && (
+                            <circle
+                              cx={track.endMarker.cx}
+                              cy={track.endMarker.cy}
+                              r={track.r - 0.5}
+                              fill={track.dot}
+                              opacity="0.6"
+                            />
+                          )}
                         </g>
                       ))}
+
+                      {/* Card 03 Extra Cascading Cube Beacon Nodes climbing diagonally */}
+                      {card.number === "03" &&
+                        [
+                          { x: 102, y: 135 },
+                          { x: 158, y: 98 },
+                          { x: 214, y: 60 },
+                        ].map((node, nIdx) => (
+                          <rect
+                            key={nIdx}
+                            x={node.x - 3}
+                            y={node.y - 3}
+                            width="6"
+                            height="6"
+                            rx="1.5"
+                            fill="#C30A0F"
+                            opacity="0.65"
+                          >
+                            <animate
+                              attributeName="opacity"
+                              values="0.25;0.9;0.25"
+                              dur="2.4s"
+                              begin={`${nIdx * 0.55}s`}
+                              repeatCount="indefinite"
+                            />
+                          </rect>
+                        ))}
                     </svg>
                   </div>
 
