@@ -105,7 +105,7 @@ h1, h2, h3, h4, h5, h6 {
   animation: shimmer 3s infinite;
 }
 
-/* Seamless Right-to-Left Infinite Ecosystem Marquee */
+/* Seamless Right-to-Left & Left-to-Right Infinite Ecosystem Marquees */
 @keyframes jd-marquee-rtl {
   0% {
     transform: translate3d(0, 0, 0);
@@ -115,13 +115,30 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
+@keyframes jd-marquee-ltr {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 .animate-jd-marquee-rtl {
   display: flex;
   width: max-content;
-  animation: jd-marquee-rtl 36s linear infinite;
+  animation: jd-marquee-rtl 34s linear infinite;
   will-change: transform;
 }
 
-.marquee-group:hover .animate-jd-marquee-rtl {
+.animate-jd-marquee-ltr {
+  display: flex;
+  width: max-content;
+  animation: jd-marquee-ltr 34s linear infinite;
+  will-change: transform;
+}
+
+.marquee-group:hover .animate-jd-marquee-rtl,
+.marquee-group:hover .animate-jd-marquee-ltr {
   animation-play-state: paused;
 }
