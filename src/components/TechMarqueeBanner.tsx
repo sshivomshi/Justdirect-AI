@@ -46,7 +46,7 @@ const BRAND_ITEMS: BrandLogoEntry[] = [
   {
     name: "Next.js",
     logo: (
-      <svg viewBox="0 0 24 24" className="w-7 h-7 fill-current" aria-hidden="true">
+      <svg viewBox="0 0 24 24" className="w-7 h-7 fill-current" fillRule="evenodd" clipRule="evenodd" aria-hidden="true">
         <path d="M12 2a10 10 0 1 0 7.72 16.36L9.9 5.7A.8.8 0 0 0 8.5 6.2v11.6h1.6V9.25l8.36 10.76A10 10 0 0 0 12 2Zm3.9 5.5h-1.6v5.1l1.6 2.05V7.5Z" />
       </svg>
     ),
@@ -54,7 +54,7 @@ const BRAND_ITEMS: BrandLogoEntry[] = [
   {
     name: "TypeScript",
     logo: (
-      <svg viewBox="0 0 24 24" className="w-7 h-7 fill-current" aria-hidden="true">
+      <svg viewBox="0 0 24 24" className="w-7 h-7 fill-current" fillRule="evenodd" clipRule="evenodd" aria-hidden="true">
         <path d="M3 3h18v18H3V3Zm10.8 11.2h-2.1v6.3H9.8v-6.3H7.7v-1.6h6.1v1.6Zm4.8 4.4c0 .9-.4 1.6-1.1 2-.6.4-1.5.5-2.5.4-.8 0-1.6-.2-2.2-.5v-1.8c.6.4 1.3.7 2 .7.9 0 1.4-.3 1.4-.9 0-.4-.3-.7-1.2-1.1-1.3-.5-2.1-1.2-2.1-2.4 0-1.5 1.1-2.5 3-2.5.8 0 1.5.1 2.1.4l-.4 1.6c-.5-.2-1-.4-1.6-.4-.7 0-1.1.3-1.1.7 0 .5.4.7 1.4 1.1 1.4.6 2.3 1.3 2.3 2.7Z" />
       </svg>
     ),
