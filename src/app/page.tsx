@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { CorePhilosophy } from "@/components/CorePhilosophy";
+import { TechMarqueeBanner } from "@/components/TechMarqueeBanner";
 import { ServicesOverview } from "@/components/ServicesOverview";
 import { DevelopmentProcess } from "@/components/DevelopmentProcess";
 import { EngagementModels } from "@/components/EngagementModels";
@@ -54,6 +55,9 @@ export default function HomePage() {
 
         {/* 1. Core Philosophy */}
         <CorePhilosophy />
+
+        {/* Looping Right-to-Left AI & Development Stack Banner */}
+        <TechMarqueeBanner />
 
         {/* 2. Our Core Services (Services Overview with 6 Divisions) */}
         <ServicesOverview
