@@ -212,9 +212,9 @@ export const Hero: React.FC = () => {
                   rotateY,
                   transformStyle: "preserve-3d",
                   maskImage:
-                    "radial-gradient(ellipse 88% 84% at 50% 50%, black 66%, transparent 98%)",
+                    "radial-gradient(ellipse 78% 74% at 50% 48%, black 54%, transparent 90%)",
                   WebkitMaskImage:
-                    "radial-gradient(ellipse 88% 84% at 50% 50%, black 66%, transparent 98%)",
+                    "radial-gradient(ellipse 78% 74% at 50% 48%, black 54%, transparent 90%)",
                 }}
                 whileTap={{ scale: 0.965 }}
                 transition={{ type: "spring", stiffness: 320, damping: 22 }}
@@ -223,7 +223,7 @@ export const Hero: React.FC = () => {
                 {/* Video-Like Smooth Floating & Scaling Monogram Stage */}
                 <motion.div
                   animate={{
-                    scale: isHovered ? [1.1, 1.14, 1.1] : [1.06, 1.1, 1.06],
+                    scale: isHovered ? [1.06, 1.1, 1.06] : [1.02, 1.06, 1.02],
                     y: [0, -5, 0],
                   }}
                   transition={{
