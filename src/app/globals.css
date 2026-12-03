@@ -118,7 +118,7 @@ h1, h2, h3, h4, h5, h6 {
 .animate-jd-marquee-rtl {
   display: flex;
   width: max-content;
-  animation: jd-marquee-rtl 44s linear infinite;
+  animation: jd-marquee-rtl 36s linear infinite;
   will-change: transform;
 }
 
