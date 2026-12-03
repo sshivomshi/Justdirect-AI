@@ -2,6 +2,8 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { addDoc, collection, serverTimestamp } from "firebase/firestore";
+import { db } from "@/lib/firebase";
 import {
   Send,
   CheckCircle2,
@@ -27,11 +29,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     companyName: "",
     industry: "Healthcare & Medical Technology",
     serviceRequired: initialService || "AI Development & Engineering",
-    budget: "$25k - $50k",
+    budget: "$25,000 — $50,000",
     description: "",
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
@@ -61,16 +64,34 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     return Object.keys(errs).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitError(null);
     if (!validate()) return;
 
     setIsSubmitting(true);
-    // Simulate frontend validation & receipt confirmation
-    setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      await addDoc(collection(db, "inquiries"), {
+        fullName: formData.fullName.trim(),
+        email: formData.email.trim(),
+        companyName: formData.companyName.trim(),
+        industry: formData.industry,
+        serviceRequired: formData.serviceRequired,
+        budget: formData.budget,
+        description: formData.description.trim(),
+        status: "new",
+        source: "website_contact_form",
+        createdAt: serverTimestamp(),
+      });
       setIsSubmitted(true);
-    }, 900);
+    } catch (err) {
+      console.error("Failed to save inquiry to Firestore:", err);
+      setSubmitError(
+        "Unable to submit right now. Please ensure Cloud Firestore is enabled and Security Rules allow creating inquiries, or email contact@justdirect.ai."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const industriesList = [
@@ -210,7 +231,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       companyName: "",
                       industry: "Healthcare & Medical Technology",
                       serviceRequired: "AI Development & Engineering",
-                      budget: "$25k - $50k",
+                      budget: "$25,000 — $50,000",
                       description: "",
                     });
                   }}
@@ -391,6 +412,14 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     </span>
                   )}
                 </div>
+
+                {/* Submit Error Alert */}
+                {submitError && (
+                  <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-[#C30A0F] flex items-start gap-2">
+                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                    <span>{submitError}</span>
+                  </div>
+                )}
 
                 {/* Submit CTA */}
                 <button
