@@ -32,80 +32,50 @@ const HERO_METRICS = [
 
 // Coordinates calibrated precisely to /images/jd-logo-3d.jpg in 320x200 viewBox
 const HERO_SIGNAL_TRACKS: HeroSignalTrack[] = [
-  // J vertical neural channel sweeping down into J curved hook
+  // J ruby-crimson inlay channel flowing down stem & sweeping around bottom serif
   {
-    d: "M 140 38 L 140 106 Q 138 134 106 122",
-    stroke: "rgba(195, 10, 15, 0.36)",
+    d: "M 143 47 L 143 114 Q 142 142 119 142 Q 103 142 99 126",
+    stroke: "rgba(195, 10, 15, 0.34)",
     dot: "#C30A0F",
-    r: 2.7,
-    dur: "2.8s",
+    r: 2.5,
+    dur: "3.0s",
     delay: 0,
-    startMarker: { cx: 140, cy: 38 },
-    endMarker: { cx: 106, cy: 122 },
+    startMarker: { cx: 143, cy: 47 },
+    endMarker: { cx: 99, cy: 126 },
     layer: 0,
   },
-  // Interlocking J->D bridge flowing along the outer D loop
+  // D ruby-crimson inlay curve gliding along the outer geometric arc
   {
-    d: "M 140 94 Q 156 88 166 76 L 166 42 Q 214 38 220 84 Q 216 130 166 130 L 166 90",
-    stroke: "rgba(195, 10, 15, 0.36)",
+    d: "M 166 50 Q 209 50 209 96 Q 209 144 163 144",
+    stroke: "rgba(195, 10, 15, 0.34)",
     dot: "#C30A0F",
-    r: 2.7,
-    dur: "3.4s",
+    r: 2.5,
+    dur: "3.2s",
     delay: 0.45,
-    startMarker: { cx: 140, cy: 94 },
+    startMarker: { cx: 166, cy: 50 },
+    endMarker: { cx: 163, cy: 144 },
     layer: 0,
   },
-  // Circular pedestal crimson calibration bezel track
+  // Vertical brushed-chrome spine bridging the interlocking J and D forms
   {
-    d: "M 105 152 A 55 12 0 1 0 215 152 A 55 12 0 1 0 105 152",
+    d: "M 163 54 L 163 140",
     stroke: "rgba(17, 24, 39, 0.24)",
     dot: "#111827",
-    r: 2.3,
-    dur: "4.6s",
+    r: 2.2,
+    dur: "2.4s",
+    delay: 0.9,
+    layer: 1,
+  },
+  // Whisper-thin couture circular orbital aura framing the floating monogram
+  {
+    d: "M 72 96 A 86 74 0 1 0 244 96 A 86 74 0 1 0 72 96",
+    stroke: "rgba(17, 24, 39, 0.09)",
+    dot: "#C30A0F",
+    r: 2.1,
+    dur: "6.5s",
     delay: 0.2,
     dashed: true,
     layer: 2,
-  },
-  // 4 Floor circuit leads radiating outward from chrome pedestal
-  {
-    d: "M 118 164 L 98 178",
-    stroke: "rgba(195, 10, 15, 0.38)",
-    dot: "#C30A0F",
-    r: 2.4,
-    dur: "2.1s",
-    delay: 0.15,
-    endMarker: { cx: 98, cy: 178 },
-    layer: 1,
-  },
-  {
-    d: "M 104 148 L 91 144",
-    stroke: "rgba(195, 10, 15, 0.34)",
-    dot: "#C30A0F",
-    r: 2.2,
-    dur: "2.2s",
-    delay: 0.6,
-    endMarker: { cx: 91, cy: 144 },
-    layer: 1,
-  },
-  {
-    d: "M 200 163 L 222 178",
-    stroke: "rgba(195, 10, 15, 0.38)",
-    dot: "#C30A0F",
-    r: 2.4,
-    dur: "2.1s",
-    delay: 1.0,
-    endMarker: { cx: 222, cy: 178 },
-    layer: 1,
-  },
-  {
-    d: "M 216 148 L 228 144",
-    stroke: "rgba(195, 10, 15, 0.34)",
-    dot: "#C30A0F",
-    r: 2.2,
-    dur: "2.2s",
-    delay: 1.4,
-    endMarker: { cx: 228, cy: 144 },
-    layer: 1,
   },
 ];
 
@@ -325,18 +295,18 @@ export const Hero: React.FC = () => {
                       );
                     })}
 
-                    {/* Center Interlock Core Pulse */}
-                    <circle cx="158" cy="86" r="3.5" fill="#C30A0F" opacity="0.65">
+                    {/* Subtle Tangential Interlock Core Pulse */}
+                    <circle cx="155" cy="64" r="3" fill="#C30A0F" opacity="0.6">
                       <animate
                         attributeName="r"
-                        values="2.5;8;2.5"
-                        dur="2.6s"
+                        values="2;6.5;2"
+                        dur="2.8s"
                         repeatCount="indefinite"
                       />
                       <animate
                         attributeName="opacity"
-                        values="0.75;0.15;0.75"
-                        dur="2.6s"
+                        values="0.7;0.15;0.7"
+                        dur="2.8s"
                         repeatCount="indefinite"
                       />
                     </circle>
