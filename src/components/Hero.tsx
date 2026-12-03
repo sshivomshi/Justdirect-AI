@@ -2,11 +2,19 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, ShieldCheck, Activity } from "lucide-react";
+import { ArrowRight, ShieldCheck, Activity, ChevronDown } from "lucide-react";
 
 export const Hero: React.FC = () => {
+  const handleScrollToPhilosophy = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    const target = document.getElementById("philosophy");
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   return (
-    <section className="theme-section relative pt-32 pb-12 md:pt-36 md:pb-16 overflow-hidden bg-white">
+    <section className="theme-section relative pt-32 pb-8 md:pt-36 md:pb-12 overflow-hidden bg-white">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -59,6 +67,34 @@ export const Hero: React.FC = () => {
               <Activity className="w-4 h-4 text-[#C30A0F]" />
               <span>Autonomous Multi-Agent Systems</span>
             </div>
+          </div>
+
+          {/* Smooth Scroll-Down Slide Cue to Philosophy */}
+          <div className="pt-4">
+            <a
+              href="#philosophy"
+              onClick={handleScrollToPhilosophy}
+              className="group inline-flex flex-col items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-gray-500 hover:text-[#C30A0F] transition-colors"
+              aria-label="Scroll to Technology That Moves Businesses Forward"
+            >
+              <span className="w-5 h-8 rounded-full border border-gray-300 group-hover:border-[#0A0A0A] flex justify-center pt-1.5 bg-white transition-colors">
+                <motion.span
+                  animate={{ y: [0, 10, 0], opacity: [1, 0.35, 1] }}
+                  transition={{ duration: 1.7, repeat: Infinity, ease: "easeInOut" }}
+                  className="w-1.5 h-2 rounded-full bg-[#C30A0F]"
+                />
+              </span>
+              <span className="flex items-center gap-1">
+                <span>Scroll to Explore</span>
+                <motion.span
+                  animate={{ y: [0, 2.5, 0] }}
+                  transition={{ duration: 1.7, repeat: Infinity, ease: "easeInOut" }}
+                  className="inline-flex"
+                >
+                  <ChevronDown className="w-3.5 h-3.5 text-[#C30A0F]" />
+                </motion.span>
+              </span>
+            </a>
           </div>
         </motion.div>
       </div>

@@ -173,54 +173,58 @@ export const CorePhilosophy: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-10 md:mb-12">
           <motion.div
-            initial={{ opacity: 0, y: -12 }}
+            initial={{ opacity: 0, y: -14 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="theme-pill mb-5"
           >
             <span className="w-2 h-2 rounded-full bg-[var(--color-emerald)] animate-pulse" />
             <span>OUR CORE PHILOSOPHY</span>
           </motion.div>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
-            className="text-3xl sm:text-5xl lg:text-[3.25rem] font-heading font-extrabold tracking-tight leading-[1.12] mb-5"
-          >
-            <span className="text-[#111827] hover:text-[#C30A0F] transition-colors duration-200 cursor-default">
+          <h2 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-heading font-extrabold tracking-tight leading-[1.12] mb-5 overflow-hidden">
+            <motion.span
+              initial={{ opacity: 0, x: -32 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              className="inline-block text-[#111827] hover:text-[#C30A0F] transition-colors duration-200 cursor-default"
+            >
               Technology That Moves
-            </span>{" "}
+            </motion.span>{" "}
             <br className="hidden sm:block" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#C30A0F] via-[#DC2626] to-[#9E060A]">
+            <motion.span
+              initial={{ opacity: 0, x: 32 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-[#C30A0F] via-[#DC2626] to-[#9E060A]"
+            >
               Businesses Forward.
-            </span>
-          </motion.h2>
+            </motion.span>
+          </h2>
 
           <motion.p
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.6, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
             className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed max-w-2xl mx-auto font-normal"
           >
             We engineer dependable, enterprise-grade AI built to perform at scale — combining autonomous multi-agent workflows with resilient cloud infrastructure.
           </motion.p>
         </div>
 
-        {/* Full-Width 4-Column Symmetrical Capability Bar */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.25, ease: "easeOut" }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8 md:mb-10"
-        >
+        {/* Full-Width 4-Column Symmetrical Capability Bar with Staggered Slide */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8 md:mb-10">
           {capabilities.map((cap, i) => (
-            <div
+            <motion.div
               key={i}
+              initial={{ opacity: 0, x: -16, y: 14 }}
+              whileInView={{ opacity: 1, x: 0, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45, delay: 0.08 * i, ease: [0.22, 1, 0.36, 1] }}
               className="group h-full flex items-center gap-3.5 p-4 rounded-2xl bg-white border border-gray-200 shadow-xs hover:border-[#0A0A0A] hover:shadow-card hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
             >
               <div className="w-8 h-8 rounded-lg bg-red-50 border border-red-200 group-hover:bg-[#C30A0F] group-hover:border-[#0A0A0A] flex items-center justify-center flex-shrink-0 transition-all duration-200">
@@ -229,9 +233,9 @@ export const CorePhilosophy: React.FC = () => {
               <span className="text-[13.5px] font-bold text-[#111827] group-hover:text-[#C30A0F] leading-snug transition-colors duration-200">
                 {cap}
               </span>
-            </div>
+            </motion.div>
           ))}
-        </motion.div>
+        </div>
 
         {/* ─────────────────────────────────────────────────────────────
             THREE-COLUMN CLEAN WHITE CARD GRID
