@@ -1,8 +1,14 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import {
+  motion,
+  AnimatePresence,
+  useMotionValue,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import { ArrowRight, Cpu, Database, ShieldCheck } from "lucide-react";
 
 interface HeroSignalTrack {
@@ -63,66 +69,126 @@ const HERO_METRICS = [
   { value: "24/7", label: "Self-Healing Ops" },
 ];
 
+// Coordinates calibrated precisely to /images/jd-logo-3d.jpg in 320x200 viewBox
 const HERO_SIGNAL_TRACKS: HeroSignalTrack[] = [
+  // J vertical neural channel sweeping down into J curved hook
   {
-    d: "M 122 108 L 100 90",
-    stroke: "rgba(195, 10, 15, 0.36)",
+    d: "M 140 38 L 140 106 Q 138 134 106 122",
+    stroke: "rgba(195, 10, 15, 0.34)",
     dot: "#C30A0F",
-    r: 2.8,
-    dur: "2.3s",
+    r: 2.7,
+    dur: "2.8s",
     delay: 0,
-    startMarker: { cx: 122, cy: 108 },
-    endMarker: { cx: 100, cy: 90 },
+    startMarker: { cx: 140, cy: 38 },
+    endMarker: { cx: 106, cy: 122 },
     layer: "orchestrator",
   },
+  // Interlocking J->D bridge flowing along the outer D loop
   {
-    d: "M 126 134 L 100 146",
-    stroke: "rgba(195, 10, 15, 0.36)",
+    d: "M 140 94 Q 156 88 166 76 L 166 42 Q 214 38 220 84 Q 216 130 166 130 L 166 90",
+    stroke: "rgba(195, 10, 15, 0.34)",
     dot: "#C30A0F",
-    r: 2.8,
-    dur: "2.5s",
+    r: 2.7,
+    dur: "3.4s",
     delay: 0.45,
-    startMarker: { cx: 126, cy: 134 },
-    endMarker: { cx: 100, cy: 146 },
-    layer: "rag",
-  },
-  {
-    d: "M 198 108 L 220 90",
-    stroke: "rgba(195, 10, 15, 0.36)",
-    dot: "#C30A0F",
-    r: 2.8,
-    dur: "2.4s",
-    delay: 0.9,
-    startMarker: { cx: 198, cy: 108 },
-    endMarker: { cx: 220, cy: 90 },
+    startMarker: { cx: 140, cy: 94 },
     layer: "orchestrator",
   },
+  // Circular pedestal crimson calibration bezel track
   {
-    d: "M 194 134 L 220 146",
-    stroke: "rgba(195, 10, 15, 0.36)",
-    dot: "#C30A0F",
-    r: 2.8,
-    dur: "2.6s",
-    delay: 1.35,
-    startMarker: { cx: 194, cy: 134 },
-    endMarker: { cx: 220, cy: 146 },
-    layer: "rag",
-  },
-  {
-    d: "M 98 126 A 62 28 0 1 0 222 126 A 62 28 0 1 0 98 126",
-    stroke: "rgba(17, 24, 39, 0.24)",
+    d: "M 105 152 A 55 12 0 1 0 215 152 A 55 12 0 1 0 105 152",
+    stroke: "rgba(17, 24, 39, 0.22)",
     dot: "#111827",
-    r: 2.4,
+    r: 2.3,
     dur: "4.6s",
     delay: 0.2,
     dashed: true,
     layer: "guardrails",
   },
+  // 4 Floor circuit leads radiating outward from chrome pedestal
+  {
+    d: "M 118 164 L 98 178",
+    stroke: "rgba(195, 10, 15, 0.38)",
+    dot: "#C30A0F",
+    r: 2.4,
+    dur: "2.1s",
+    delay: 0.15,
+    endMarker: { cx: 98, cy: 178 },
+    layer: "rag",
+  },
+  {
+    d: "M 104 148 L 91 144",
+    stroke: "rgba(195, 10, 15, 0.34)",
+    dot: "#C30A0F",
+    r: 2.2,
+    dur: "2.2s",
+    delay: 0.6,
+    endMarker: { cx: 91, cy: 144 },
+    layer: "rag",
+  },
+  {
+    d: "M 200 163 L 222 178",
+    stroke: "rgba(195, 10, 15, 0.38)",
+    dot: "#C30A0F",
+    r: 2.4,
+    dur: "2.1s",
+    delay: 1.0,
+    endMarker: { cx: 222, cy: 178 },
+    layer: "rag",
+  },
+  {
+    d: "M 216 148 L 228 144",
+    stroke: "rgba(195, 10, 15, 0.34)",
+    dot: "#C30A0F",
+    r: 2.2,
+    dur: "2.2s",
+    delay: 1.4,
+    endMarker: { cx: 228, cy: 144 },
+    layer: "rag",
+  },
 ];
 
 export const Hero: React.FC = () => {
   const [activeSystemIdx, setActiveSystemIdx] = useState<number>(0);
+  const [burstCount, setBurstCount] = useState<number>(0);
+  const [isHovered, setIsHovered] = useState<boolean>(false);
+  const showcaseRef = useRef<HTMLDivElement | null>(null);
+
   const activeSystem = AI_SUBSYSTEMS[activeSystemIdx];
+
+  // Smooth spring-damped cursor tracking for responsive 3D perspective tilt + specular sheen
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const springConfig = { stiffness: 180, damping: 22, mass: 0.5 };
+  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-6, 6]), springConfig);
+  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [5, -5]), springConfig);
+  const sheenX = useSpring(useTransform(mouseX, [-0.5, 0.5], [15, 85]), springConfig);
+  const sheenY = useSpring(useTransform(mouseY, [-0.5, 0.5], [15, 85]), springConfig);
+  const sheenBackground = useTransform(
+    [sheenX, sheenY],
+    ([x, y]) =>
+      `radial-gradient(circle 220px at ${x}% ${y}%, rgba(255,255,255,0.65), rgba(195,10,15,0.06) 45%, transparent 72%)`
+  );
+
+  const handlePointerMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = showcaseRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    mouseX.set(nx);
+    mouseY.set(ny);
+  };
+
+  const handlePointerLeave = () => {
+    setIsHovered(false);
+    mouseX.set(0);
+    mouseY.set(0);
+  };
+
+  const handleLogoClick = () => {
+    setBurstCount((c) => c + 1);
+    setActiveSystemIdx((prev) => (prev + 1) % AI_SUBSYSTEMS.length);
+  };
 
   return (
     <section className="theme-section relative pt-28 pb-10 md:pt-32 md:pb-14 overflow-hidden bg-white">
@@ -189,7 +255,7 @@ export const Hero: React.FC = () => {
             </div>
           </motion.div>
 
-          {/* Right Column: Interactive 3D Isometric AI Neural Core Card */}
+          {/* Right Column: Interactive Combined J+D Monogram AI Showcase Box */}
           <motion.div
             initial={{ opacity: 0, x: 20, scale: 0.98 }}
             animate={{ opacity: 1, x: 0, scale: 1 }}
@@ -197,12 +263,12 @@ export const Hero: React.FC = () => {
             className="lg:col-span-6"
           >
             <div className="theme-card group p-4 sm:p-5 relative overflow-hidden">
-              {/* Top Telemetry Status Header inside Card */}
+              {/* Top Brand Monogram Telemetry Bar */}
               <div className="flex items-center justify-between pb-3 mb-3 border-b border-gray-100">
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-[#C30A0F] animate-pulse" />
                   <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#111827]">
-                    AI Neural Swarm Engine
+                    JD · Autonomous AI Core
                   </span>
                 </div>
                 <span className="text-[10px] font-mono font-semibold text-[#C30A0F] bg-red-50 px-2.5 py-0.5 rounded-full border border-red-200/70">
@@ -210,47 +276,79 @@ export const Hero: React.FC = () => {
                 </span>
               </div>
 
-              {/* Isometric Render Container + Pixel-Locked Live SVG Overlay */}
-              <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden border border-gray-100 group-hover:border-[#0A0A0A]/25 bg-white transition-colors duration-300">
+              {/* 3D Magnetic Tilt + Click-to-Pulse JD Monogram Stage */}
+              <div style={{ perspective: 1000 }}>
                 <motion.div
-                  animate={{ scale: [1.0, 1.03, 1.0], y: [0, -2.5, 0] }}
-                  transition={{
-                    duration: 6.4,
-                    repeat: Infinity,
-                    ease: "easeInOut",
+                  ref={showcaseRef}
+                  role="button"
+                  tabIndex={0}
+                  aria-label="Interactive JD 3D Monogram — Hover to tilt, click to cycle AI subsystem"
+                  onMouseEnter={() => setIsHovered(true)}
+                  onMouseMove={handlePointerMove}
+                  onMouseLeave={handlePointerLeave}
+                  onClick={handleLogoClick}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      handleLogoClick();
+                    }
                   }}
-                  className="w-full h-full relative"
+                  style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
+                  whileTap={{ scale: 0.975 }}
+                  transition={{ type: "spring", stiffness: 320, damping: 22 }}
+                  className="relative w-full aspect-[16/10] rounded-xl overflow-hidden border border-gray-100 hover:border-[#0A0A0A]/30 bg-white transition-colors duration-300 cursor-pointer select-none focus:outline-none focus:ring-2 focus:ring-[#C30A0F]/40"
                 >
-                  <div className="w-full h-full relative group-hover:scale-[1.03] transition-transform duration-500">
+                  {/* Video-Like Smooth Ambient Breathing Wrapper */}
+                  <motion.div
+                    animate={{
+                      scale: isHovered ? [1.02, 1.045, 1.02] : [1.0, 1.028, 1.0],
+                      y: [0, -3, 0],
+                    }}
+                    transition={{
+                      duration: isHovered ? 4.2 : 6.2,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }}
+                    className="w-full h-full relative"
+                  >
                     <Image
-                      src="/images/hero-ai-core.jpg"
-                      alt="Autonomous Multi-Agent AI Neural Core Architecture"
+                      src="/images/jd-logo-3d.jpg"
+                      alt="Justdirect AI Combined JD 3D Monogram"
                       fill
                       priority
-                      className="object-cover object-center"
+                      className="object-cover object-center transition-transform duration-500"
                     />
 
-                    {/* Context-Matched Live Signal Overlay Locked onto Hero Artwork */}
+                    {/* Soft Interactive Specular Sheen Following Cursor on Hover */}
+                    <motion.div
+                      className="absolute inset-0 pointer-events-none transition-opacity duration-300"
+                      style={{
+                        opacity: isHovered ? 0.45 : 0,
+                        background: sheenBackground,
+                      }}
+                    />
+
+                    {/* Pixel-Locked Neural Fiber Overlays & Click Shockwave */}
                     <svg
                       viewBox="0 0 320 200"
                       className="absolute inset-0 w-full h-full pointer-events-none"
                       aria-hidden="true"
                     >
                       {HERO_SIGNAL_TRACKS.map((track, idx) => {
-                        const isEmphasized = track.layer === activeSystem.id;
+                        const isEmphasized = track.layer === activeSystem.id || isHovered;
                         return (
                           <g key={idx} opacity={isEmphasized ? 1 : 0.65}>
                             <path
                               d={track.d}
                               fill="none"
                               stroke={track.stroke}
-                              strokeWidth={isEmphasized ? "1.6" : "1.1"}
+                              strokeWidth={isEmphasized ? "1.45" : "1.05"}
                               strokeDasharray={track.dashed ? "3 3" : undefined}
                             />
                             <circle
-                              r={isEmphasized ? track.r + 2.2 : track.r + 1.4}
+                              r={isEmphasized ? track.r + 2.0 : track.r + 1.3}
                               fill={track.dot}
-                              opacity={isEmphasized ? "0.3" : "0.18"}
+                              opacity={isEmphasized ? "0.28" : "0.16"}
                             >
                               <animateMotion
                                 dur={track.dur}
@@ -260,9 +358,9 @@ export const Hero: React.FC = () => {
                               />
                             </circle>
                             <circle
-                              r={isEmphasized ? track.r + 0.4 : track.r}
+                              r={isEmphasized ? track.r + 0.3 : track.r}
                               fill={track.dot}
-                              opacity="0.95"
+                              opacity="0.94"
                             >
                               <animateMotion
                                 dur={track.dur}
@@ -293,22 +391,45 @@ export const Hero: React.FC = () => {
                         );
                       })}
 
-                      {/* Central Synaptic Nucleus Pulse Beacon */}
-                      <circle cx="160" cy="74" r="4" fill="#C30A0F" opacity="0.75">
+                      {/* Subtle Center Interlock Core Pulse */}
+                      <circle cx="158" cy="86" r="3.5" fill="#C30A0F" opacity="0.6">
                         <animate
                           attributeName="r"
-                          values="3;10;3"
-                          dur="2.6s"
+                          values="2.5;7;2.5"
+                          dur="2.8s"
                           repeatCount="indefinite"
                         />
                         <animate
                           attributeName="opacity"
-                          values="0.8;0.15;0.8"
-                          dur="2.6s"
+                          values="0.7;0.15;0.7"
+                          dur="2.8s"
                           repeatCount="indefinite"
                         />
                       </circle>
                     </svg>
+                  </motion.div>
+
+                  {/* Click-Triggered Expanding Crimson Pulse Burst */}
+                  <AnimatePresence>
+                    {burstCount > 0 && (
+                      <motion.span
+                        key={burstCount}
+                        initial={{ scale: 0.15, opacity: 0.75 }}
+                        animate={{ scale: 2.2, opacity: 0 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+                        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-36 h-36 rounded-full border-2 border-[#C30A0F]/60 bg-[#C30A0F]/10 pointer-events-none"
+                      />
+                    )}
+                  </AnimatePresence>
+
+                  {/* Subtle Hover Prompt Pill Bottom-Right Inside Frame */}
+                  <div
+                    className={`absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-white/90 border border-gray-200 text-[9px] font-mono font-bold text-[#111827] shadow-sm transition-all duration-300 pointer-events-none ${
+                      isHovered ? "opacity-100 translate-y-0" : "opacity-0 translate-y-1"
+                    }`}
+                  >
+                    CLICK TO PULSE CORE
                   </div>
                 </motion.div>
               </div>
@@ -323,7 +444,10 @@ export const Hero: React.FC = () => {
                       <button
                         key={sub.id}
                         type="button"
-                        onClick={() => setActiveSystemIdx(idx)}
+                        onClick={() => {
+                          setActiveSystemIdx(idx);
+                          setBurstCount((c) => c + 1);
+                        }}
                         className={`px-2.5 py-2 rounded-lg border text-left transition-all duration-200 cursor-pointer flex items-center gap-2 ${
                           isSelected
                             ? "bg-[#111827] text-white border-[#111827] shadow-sm"
