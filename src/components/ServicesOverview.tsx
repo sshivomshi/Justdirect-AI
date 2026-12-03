@@ -310,7 +310,7 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
       {/* Hairline Divider */}
       <div className="absolute top-0 inset-x-0 h-px bg-gray-100" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3 mb-8 md:mb-10">
           <div className="theme-pill">
@@ -328,7 +328,7 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
         </div>
 
         {/* 6 Showcase Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8">
           {SERVICE_CATEGORIES.map((cat, idx) => {
             const visual = DIVISION_VISUALS[cat.illustrationType];
 
@@ -339,9 +339,9 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="theme-card group p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden cursor-pointer"
+                className="theme-card group p-5 sm:p-6 lg:p-7 flex flex-col justify-between relative overflow-hidden cursor-pointer"
               >
-                <div className="space-y-2.5">
+                <div className="space-y-3.5">
                   {/* Visual Asset Header: Isometric Render + Locked Signal Overlay */}
                   <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden border border-gray-100 group-hover:border-[#0A0A0A]/25 bg-white transition-colors duration-300">
                     <motion.div
@@ -440,34 +440,34 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
 
                   {/* Service Header Info */}
                   <div className="flex items-center justify-between pt-1">
-                    <span className="text-[11px] font-mono font-bold text-[#C30A0F] bg-red-50 px-2 py-0.5 rounded-md border border-red-200 group-hover:border-[#0A0A0A] transition-colors">
+                    <span className="text-xs font-mono font-bold text-[#C30A0F] bg-red-50 px-2.5 py-1 rounded-md border border-red-200 group-hover:border-[#0A0A0A] transition-colors">
                       Division {cat.number}
                     </span>
-                    <span className="text-[11px] text-bodyText-muted font-medium">
+                    <span className="text-xs text-[#1F2937] font-semibold">
                       {cat.subservices.length} Specialized Offerings
                     </span>
                   </div>
 
                   {/* Category Title */}
-                  <h3 className="text-[18px] font-heading font-bold text-[#111827] group-hover:text-[#C30A0F] leading-snug transition-colors">
+                  <h3 className="text-[20px] sm:text-[21px] font-heading font-extrabold text-[#0B0F19] group-hover:text-[#C30A0F] leading-snug transition-colors">
                     {cat.title}
                   </h3>
 
                   {/* Short Description */}
-                  <p className="text-[13px] text-bodyText leading-snug line-clamp-2">
+                  <p className="text-[14.5px] sm:text-[15px] font-medium text-[#111827] leading-relaxed line-clamp-3">
                     {cat.shortDescription}
                   </p>
 
                   {/* Compact Capabilities Pills */}
-                  <div className="space-y-1.5 pt-1">
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-bodyText-muted">
+                  <div className="space-y-2 pt-1">
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#1F2937]">
                       Key Capabilities
                     </div>
-                    <div className="flex flex-wrap gap-1.5">
+                    <div className="flex flex-wrap gap-2">
                       {cat.capabilities.map((cap) => (
                         <span
                           key={cap}
-                          className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-gray-50 text-[#111827] border border-gray-200 group-hover:border-gray-300 transition-colors"
+                          className="text-xs font-semibold px-2.5 py-1 rounded-md bg-gray-50 text-[#0B0F19] border border-gray-200 group-hover:border-gray-300 transition-colors"
                         >
                           {cap}
                         </span>
@@ -477,16 +477,16 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
                 </div>
 
                 {/* Card Footer: Explore Services CTA */}
-                <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between">
+                <div className="mt-6 pt-4 border-t border-gray-200/80 flex items-center justify-between">
                   <button
                     type="button"
                     onClick={() => onSelectCategoryModal(cat)}
-                    className="text-[13px] font-bold text-[#111827] group-hover:text-[#C30A0F] flex items-center gap-1.5 transition-colors"
+                    className="text-sm font-bold text-[#0B0F19] group-hover:text-[#C30A0F] flex items-center gap-1.5 transition-colors"
                   >
                     <span>Explore All {cat.subservices.length} Offerings</span>
                     <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </button>
-                  <div className="w-7 h-7 rounded-full bg-red-50 group-hover:bg-[#C30A0F] group-hover:text-white text-[#C30A0F] flex items-center justify-center transition-colors">
+                  <div className="w-8 h-8 rounded-full bg-red-50 group-hover:bg-[#C30A0F] group-hover:text-white text-[#C30A0F] flex items-center justify-center transition-colors">
                     <ArrowRight className="w-3.5 h-3.5" />
                   </div>
                 </div>
