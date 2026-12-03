@@ -195,8 +195,8 @@ export const TechMarqueeBanner: React.FC = () => {
       aria-label="AI Brands and Development Stack Marquee"
       className="w-full bg-white py-10 sm:py-12 overflow-hidden relative"
     >
-      {/* Top Tilted Ribbon (-1.6deg): Exact Site Brand Crimson (#C30A0F), Sliding Right to Left */}
-      <div className="w-[108%] -ml-[4%] -rotate-[1.6deg] relative z-20 shadow-[0_10px_28px_rgba(195,10,15,0.2)]">
+      {/* Top Tilted Ribbon (-1.2deg): Exact Site Brand Crimson (#C30A0F), Sliding Right to Left */}
+      <div className="w-[108%] -ml-[4%] -rotate-[1.2deg] relative z-20 shadow-[0_10px_28px_rgba(195,10,15,0.2)]">
         <div className="marquee-group w-full bg-gradient-to-r from-[#9E060A] via-[#C30A0F] to-[#9E060A] border-y border-[#111827]/15 py-4 sm:py-5 overflow-hidden">
           <div className="animate-jd-marquee-rtl">
             <RibbonTrack
@@ -216,8 +216,8 @@ export const TechMarqueeBanner: React.FC = () => {
         </div>
       </div>
 
-      {/* Bottom Counter-Tilted Ribbon (+1.6deg): Exact Site Matte Black (#111827), Sliding Left to Right */}
-      <div className="w-[108%] -ml-[4%] rotate-[1.6deg] mt-3 sm:mt-4 relative z-10 shadow-[0_10px_28px_rgba(17,24,39,0.22)]">
+      {/* Bottom Counter-Tilted Ribbon (+1.2deg): Exact Site Matte Black (#111827), Sliding Left to Right */}
+      <div className="w-[108%] -ml-[4%] rotate-[1.2deg] mt-8 sm:mt-10 relative z-10 shadow-[0_10px_28px_rgba(17,24,39,0.22)]">
         <div className="marquee-group w-full bg-[#111827] border-y border-[#C30A0F]/60 py-4 sm:py-5 overflow-hidden">
           <div className="animate-jd-marquee-ltr">
             <RibbonTrack
