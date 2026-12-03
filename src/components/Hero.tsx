@@ -176,7 +176,7 @@ export const Hero: React.FC = () => {
                   <div className="text-lg sm:text-xl font-heading font-extrabold text-[#111827] tracking-tight">
                     {item.value}
                   </div>
-                  <div className="text-[11px] font-medium text-gray-500 mt-0.5">
+                  <div className="text-[11px] font-medium text-bodyText-muted mt-0.5">
                     {item.label}
                   </div>
                 </div>
