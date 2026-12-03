@@ -76,7 +76,7 @@ const HERO_SIGNAL_TRACKS: HeroSignalTrack[] = [
 
 export const Hero: React.FC = () => {
   return (
-    <section className="theme-section relative pt-28 pb-10 md:pt-32 md:pb-14 overflow-hidden bg-transparent">
+    <section className="theme-section relative pt-28 pb-10 md:pt-32 md:pb-14 overflow-hidden bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Column: Core Narrative & Action Buttons */}

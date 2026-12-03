@@ -306,7 +306,7 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
   onSelectCategoryModal,
 }) => {
   return (
-    <section id="services-overview" className="py-10 md:py-12 bg-transparent relative overflow-hidden scroll-mt-20">
+    <section id="services-overview" className="py-10 md:py-12 bg-white relative overflow-hidden scroll-mt-20">
       {/* Hairline Divider */}
       <div className="absolute top-0 inset-x-0 h-px bg-gray-100" />
 

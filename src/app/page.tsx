@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import { Navbar } from "@/components/Navbar";
-import { AmbientAiBackground } from "@/components/AmbientAiBackground";
 import { Hero } from "@/components/Hero";
 import { CorePhilosophy } from "@/components/CorePhilosophy";
 import { ServicesOverview } from "@/components/ServicesOverview";
@@ -44,15 +43,12 @@ export default function HomePage() {
   };
 
   return (
-    <div className="min-h-screen bg-transparent text-bodyText flex flex-col relative selection:bg-mint selection:text-forest overflow-x-hidden">
-      {/* Full-Viewport Isometric AI & Neural Moving Background */}
-      <AmbientAiBackground />
-
+    <div className="min-h-screen bg-white text-bodyText flex flex-col relative selection:bg-mint selection:text-forest overflow-x-hidden">
       {/* Sticky Navigation Bar */}
       <Navbar onSelectSubservice={handleSelectSubservice} />
 
       {/* Main Content Sections — In Exact Specified Order */}
-      <main className="flex-1 bg-transparent relative z-10">
+      <main className="flex-1 bg-white">
         {/* HERO SECTION */}
         <Hero />
 
