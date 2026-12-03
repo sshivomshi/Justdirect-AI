@@ -35,7 +35,7 @@ const NEURAL_STREAMS: NeuralStream[] = [
   },
   // Left gutter isometric AI PCB bus
   {
-    d: "M 48 -20 L 48 190 L 118 250 L 118 460 L 66 515 L 66 760 L 124 820 L 124 940",
+    d: "M 36 -20 L 36 190 L 46 250 L 46 460 L 58 515 L 58 760 L 96 820 L 96 940",
     stroke: "rgba(195, 10, 15, 0.18)",
     dot: "#C30A0F",
     r: 3.0,
@@ -43,7 +43,7 @@ const NEURAL_STREAMS: NeuralStream[] = [
     begin: "0.4s",
   },
   {
-    d: "M 142 -20 L 142 150 L 92 205 L 92 385 L 152 445 L 152 680 L 96 740 L 96 940",
+    d: "M 74 -20 L 74 150 L 32 205 L 32 385 L 84 445 L 84 680 L 68 740 L 68 940",
     stroke: "rgba(17, 24, 39, 0.12)",
     dot: "#111827",
     r: 2.4,
@@ -88,7 +88,7 @@ const NEURAL_STREAMS: NeuralStream[] = [
   },
   // Diagonal neural bridge arcs connecting side hubs
   {
-    d: "M 118 250 Q 430 330 720 390 T 1320 450",
+    d: "M 46 250 Q 430 330 720 390 T 1320 450",
     stroke: "rgba(195, 10, 15, 0.1)",
     dot: "#C30A0F",
     r: 2.4,
@@ -97,7 +97,7 @@ const NEURAL_STREAMS: NeuralStream[] = [
     dashed: true,
   },
   {
-    d: "M 124 680 Q 460 610 740 565 T 1320 670",
+    d: "M 96 680 Q 460 610 740 565 T 1320 670",
     stroke: "rgba(17, 24, 39, 0.08)",
     dot: "#111827",
     r: 2.2,
@@ -116,11 +116,11 @@ interface IsometricCubeNode {
 }
 
 const ISOMETRIC_NODES: IsometricCubeNode[] = [
-  { x: 118, y: 250, scale: 1.0, floatDelay: 0, redCore: true },
+  { x: 46, y: 250, scale: 1.0, floatDelay: 0, redCore: true },
   { x: 1316, y: 120, scale: 0.92, floatDelay: 1.2, redCore: true },
-  { x: 66, y: 515, scale: 0.85, floatDelay: 2.1, redCore: false },
+  { x: 58, y: 515, scale: 0.85, floatDelay: 2.1, redCore: false },
   { x: 1320, y: 450, scale: 1.05, floatDelay: 0.7, redCore: true },
-  { x: 124, y: 820, scale: 0.9, floatDelay: 1.7, redCore: true },
+  { x: 96, y: 820, scale: 0.9, floatDelay: 1.7, redCore: true },
   { x: 1320, y: 670, scale: 0.88, floatDelay: 2.6, redCore: false },
 ];
 
