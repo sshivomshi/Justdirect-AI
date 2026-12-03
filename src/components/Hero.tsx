@@ -32,49 +32,58 @@ const HERO_METRICS = [
 
 // Coordinates calibrated precisely to /images/jd-logo-3d.jpg in 320x200 viewBox
 const HERO_SIGNAL_TRACKS: HeroSignalTrack[] = [
-  // J ruby-crimson inlay channel flowing down stem & sweeping around bottom serif
+  // J frosted-glass crimson core light tube
   {
-    d: "M 143 47 L 143 114 Q 142 142 119 142 Q 103 142 99 126",
+    d: "M 110 40 L 138 40 L 138 118 L 120 134 L 94 134 L 69 113 L 69 98",
     stroke: "rgba(195, 10, 15, 0.34)",
     dot: "#C30A0F",
     r: 2.5,
-    dur: "3.0s",
+    dur: "3.1s",
     delay: 0,
-    startMarker: { cx: 143, cy: 47 },
-    endMarker: { cx: 99, cy: 126 },
+    startMarker: { cx: 110, cy: 40 },
+    endMarker: { cx: 69, cy: 98 },
     layer: 0,
   },
-  // D ruby-crimson inlay curve gliding along the outer geometric arc
+  // D frosted-glass crimson core light tube
   {
-    d: "M 166 50 Q 209 50 209 96 Q 209 144 163 144",
+    d: "M 176 58 L 176 40 L 226 40 L 252 64 L 252 114 L 226 136 L 176 136 L 176 116",
     stroke: "rgba(195, 10, 15, 0.34)",
     dot: "#C30A0F",
     r: 2.5,
-    dur: "3.2s",
+    dur: "3.4s",
     delay: 0.45,
-    startMarker: { cx: 166, cy: 50 },
-    endMarker: { cx: 163, cy: 144 },
+    startMarker: { cx: 176, cy: 58 },
+    endMarker: { cx: 176, cy: 116 },
     layer: 0,
   },
-  // Vertical brushed-chrome spine bridging the interlocking J and D forms
+  // Left beveled hardware skirt crimson seam
   {
-    d: "M 163 54 L 163 140",
-    stroke: "rgba(17, 24, 39, 0.24)",
-    dot: "#111827",
+    d: "M 64 130 L 90 156 L 128 156 L 154 128",
+    stroke: "rgba(195, 10, 15, 0.32)",
+    dot: "#C30A0F",
     r: 2.2,
-    dur: "2.4s",
+    dur: "2.6s",
+    delay: 0.25,
+    layer: 1,
+  },
+  // Right beveled hardware skirt crimson seam
+  {
+    d: "M 158 156 L 236 156 L 265 130",
+    stroke: "rgba(195, 10, 15, 0.32)",
+    dot: "#C30A0F",
+    r: 2.2,
+    dur: "2.6s",
     delay: 0.9,
     layer: 1,
   },
-  // Whisper-thin couture circular orbital aura framing the floating monogram
+  // Central CNC chamfered interlock spine bridging J and D
   {
-    d: "M 72 96 A 86 74 0 1 0 244 96 A 86 74 0 1 0 72 96",
-    stroke: "rgba(17, 24, 39, 0.09)",
-    dot: "#C30A0F",
-    r: 2.1,
-    dur: "6.5s",
-    delay: 0.2,
-    dashed: true,
+    d: "M 150 84 L 196 84",
+    stroke: "rgba(17, 24, 39, 0.26)",
+    dot: "#111827",
+    r: 2.3,
+    dur: "2.2s",
+    delay: 0.65,
     layer: 2,
   },
 ];
@@ -203,18 +212,18 @@ export const Hero: React.FC = () => {
                   rotateY,
                   transformStyle: "preserve-3d",
                   maskImage:
-                    "radial-gradient(ellipse 80% 80% at 50% 52%, black 52%, transparent 94%)",
+                    "radial-gradient(ellipse 88% 84% at 50% 50%, black 66%, transparent 98%)",
                   WebkitMaskImage:
-                    "radial-gradient(ellipse 80% 80% at 50% 52%, black 52%, transparent 94%)",
+                    "radial-gradient(ellipse 88% 84% at 50% 50%, black 66%, transparent 98%)",
                 }}
                 whileTap={{ scale: 0.965 }}
                 transition={{ type: "spring", stiffness: 320, damping: 22 }}
-                className="relative w-full aspect-[16/11] cursor-pointer select-none focus:outline-none"
+                className="relative w-full aspect-[16/10] cursor-pointer select-none focus:outline-none"
               >
                 {/* Video-Like Smooth Floating & Scaling Monogram Stage */}
                 <motion.div
                   animate={{
-                    scale: isHovered ? [1.22, 1.26, 1.22] : [1.16, 1.2, 1.16],
+                    scale: isHovered ? [1.1, 1.14, 1.1] : [1.06, 1.1, 1.06],
                     y: [0, -5, 0],
                   }}
                   transition={{
@@ -229,7 +238,7 @@ export const Hero: React.FC = () => {
                     alt="Justdirect AI Combined JD 3D Monogram"
                     fill
                     priority
-                    className="object-cover object-center brightness-[1.06] contrast-[1.03]"
+                    className="object-cover object-center contrast-[1.04]"
                   />
 
                   {/* Pixel-Locked Neural Fiber & Orbital Calibration Signals */}
@@ -295,8 +304,8 @@ export const Hero: React.FC = () => {
                       );
                     })}
 
-                    {/* Subtle Tangential Interlock Core Pulse */}
-                    <circle cx="155" cy="64" r="3" fill="#C30A0F" opacity="0.6">
+                    {/* Subtle CNC Interlock Bridge Core Pulse */}
+                    <circle cx="155" cy="84" r="3" fill="#C30A0F" opacity="0.65">
                       <animate
                         attributeName="r"
                         values="2;6.5;2"
@@ -305,7 +314,7 @@ export const Hero: React.FC = () => {
                       />
                       <animate
                         attributeName="opacity"
-                        values="0.7;0.15;0.7"
+                        values="0.75;0.15;0.75"
                         dur="2.8s"
                         repeatCount="indefinite"
                       />
