@@ -162,7 +162,7 @@ export const CorePhilosophy: React.FC = () => {
   return (
     <section
       id="philosophy"
-      className="py-14 md:py-16 relative overflow-hidden bg-white text-[var(--text-secondary)] scroll-mt-20"
+      className="py-14 md:py-16 relative overflow-hidden bg-transparent text-[var(--text-secondary)] scroll-mt-20"
     >
       {/* Top Hairline Transition Border */}
       <div className="absolute top-0 inset-x-0 h-px bg-gray-100 z-10" />

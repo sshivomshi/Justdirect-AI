@@ -6,7 +6,7 @@ import { ArrowRight } from "lucide-react";
 
 export const Hero: React.FC = () => {
   return (
-    <section className="theme-section relative pt-32 pb-10 md:pt-36 md:pb-14 overflow-hidden bg-white">
+    <section className="theme-section relative pt-32 pb-10 md:pt-36 md:pb-14 overflow-hidden bg-transparent">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 16 }}

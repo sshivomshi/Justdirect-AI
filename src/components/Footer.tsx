@@ -56,7 +56,7 @@ const POLICIES: Record<
 export const Footer: React.FC = () => {
   const [activePolicy, setActivePolicy] = useState<PolicyKey | null>(null);
   return (
-    <footer className="bg-[#0B0B0D] text-white pt-20 pb-12 border-t border-white/10 relative overflow-hidden">
+    <footer className="bg-[#0B0B0D] text-white pt-20 pb-12 border-t border-white/10 relative z-10 overflow-hidden">
       {/* Animated Obsidian & Crimson Moving Background */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
         {/* Subtle Architectural Grid Mesh */}
