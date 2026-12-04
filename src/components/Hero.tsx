@@ -130,12 +130,6 @@ export const Hero: React.FC = () => {
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-6 space-y-6 text-center lg:text-left flex flex-col items-center lg:items-start"
           >
-            {/* Status Pill */}
-            <div className="theme-pill">
-              <span className="w-2 h-2 rounded-full bg-[#C30A0F] animate-pulse" />
-              <span>AI-FIRST ENTERPRISE ENGINEERING</span>
-            </div>
-
             {/* Main Headline */}
             <h1 className="text-4xl sm:text-5xl xl:text-[3.5rem] font-heading font-extrabold text-[#111827] leading-[1.08] tracking-tight">
               Organic Growth. <br />
