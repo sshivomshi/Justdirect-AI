@@ -237,9 +237,9 @@ export const DevelopmentProcess: React.FC = () => {
                             delay: 0.06 + dIdx * 0.05,
                             ease: [0.22, 1, 0.36, 1],
                           }}
-                          className="p-3 bg-white rounded-lg border border-gray-200 hover:border-[#0A0A0A] transition-colors text-xs font-semibold text-[#111827] flex items-center gap-2"
+                          className="group p-3 bg-white rounded-lg border border-gray-200 hover:border-[#C30A0F]/45 hover:bg-[#FFF9FA] hover:-translate-y-0.5 hover:shadow-sm transition-all duration-200 text-xs font-semibold text-[#111827] flex items-center gap-2"
                         >
-                          <CheckCircle2 className="w-4 h-4 text-[#C30A0F] shrink-0" />
+                          <CheckCircle2 className="w-4 h-4 text-[#C30A0F] group-hover:scale-110 transition-transform duration-200 shrink-0" />
                           <span>{del}</span>
                         </motion.div>
                       ))}

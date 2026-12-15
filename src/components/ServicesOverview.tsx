@@ -348,7 +348,7 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
                 className="theme-card group p-5 sm:p-6 lg:p-7 flex flex-col justify-between relative overflow-hidden cursor-pointer"
               >
-                <div className="space-y-3.5">
+                <div className="space-y-3.5 relative z-10">
                   {/* Visual Asset Header: Isometric Render + Locked Signal Overlay */}
                   <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden border border-gray-100 group-hover:border-[#0A0A0A]/25 bg-white transition-colors duration-300">
                     <motion.div
@@ -484,7 +484,7 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
                 </div>
 
                 {/* Card Footer: Explore Services CTA */}
-                <div className="mt-6 pt-4 border-t border-gray-200/80 flex items-center justify-between">
+                <div className="mt-6 pt-4 border-t border-gray-200/80 flex items-center justify-between relative z-10">
                   <button
                     type="button"
                     onClick={() => onSelectCategoryModal(cat)}

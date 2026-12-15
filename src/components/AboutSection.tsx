@@ -99,15 +99,15 @@ export const AboutSection: React.FC = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: idx * 0.08 }}
-                  className="theme-card p-5"
+                  className="theme-card group p-5 cursor-pointer"
                 >
-                  <div className="w-10 h-10 rounded-xl theme-icon-badge flex items-center justify-center mb-3">
+                  <div className="w-10 h-10 rounded-xl theme-icon-badge theme-icon-badge-hover group-hover:scale-105 flex items-center justify-center mb-3 transition-all duration-300 relative z-10">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <h3 className="text-sm font-heading font-bold text-forest mb-1.5">
+                  <h3 className="text-sm font-heading font-bold text-forest group-hover:text-[#C30A0F] mb-1.5 transition-colors relative z-10">
                     {pillar.title}
                   </h3>
-                  <p className="text-xs text-bodyText leading-relaxed">
+                  <p className="text-xs text-bodyText leading-relaxed relative z-10">
                     {pillar.desc}
                   </p>
                 </motion.div>
