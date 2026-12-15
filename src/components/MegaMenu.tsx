@@ -70,7 +70,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({
           {/* Main 2-Column Mega Menu Grid */}
           <div className="grid grid-cols-12 min-h-[440px] bg-white">
             {/* LEFT COLUMN: 6 Service Divisions */}
-            <div className="col-span-12 md:col-span-5 bg-[#FAF8F8] p-4 border-r border-gray-200 space-y-1.5 overflow-y-auto max-h-[480px]">
+            <div className="col-span-12 md:col-span-5 bg-[#FAF8F8] p-3.5 border-r border-gray-200 space-y-1 overflow-y-auto max-h-[540px]">
               <div className="px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#374151]">
                 Main Service Divisions
               </div>
@@ -126,7 +126,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({
             </div>
 
             {/* RIGHT COLUMN: Subservices under selected category */}
-            <div className="col-span-12 md:col-span-7 p-6 bg-white flex flex-col justify-between overflow-y-auto max-h-[480px]">
+            <div className="col-span-12 md:col-span-7 p-6 bg-white flex flex-col justify-between overflow-y-auto max-h-[540px]">
               <div>
                 {/* Header for Category */}
                 <div className="flex items-center justify-between pb-3 mb-4 border-b border-gray-200/80 gap-3">

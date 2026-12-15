@@ -74,7 +74,7 @@ export const TechMegaMenu: React.FC<TechMegaMenuProps> = ({
             {/* Main 2-Column Dropdown Grid */}
             <div className="grid grid-cols-12 min-h-[400px] bg-white">
               {/* LEFT COLUMN: 6 Tech Ecosystems */}
-              <div className="col-span-12 md:col-span-5 bg-[#FAF8F8] p-4 border-r border-gray-200 space-y-1.5 overflow-y-auto max-h-[460px]">
+              <div className="col-span-12 md:col-span-5 bg-[#FAF8F8] p-3.5 border-r border-gray-200 space-y-1 overflow-y-auto max-h-[540px]">
                 <div className="px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#374151]">
                   Technology Ecosystems
                 </div>
@@ -131,7 +131,7 @@ export const TechMegaMenu: React.FC<TechMegaMenuProps> = ({
               </div>
 
               {/* RIGHT COLUMN: Technologies under selected ecosystem */}
-              <div className="col-span-12 md:col-span-7 p-6 bg-white flex flex-col justify-between overflow-y-auto max-h-[460px]">
+              <div className="col-span-12 md:col-span-7 p-6 bg-white flex flex-col justify-between overflow-y-auto max-h-[540px]">
                 <div>
                   {/* Category Header */}
                   <div className="flex items-center justify-between pb-3 mb-4 border-b border-gray-200/80 gap-3">
