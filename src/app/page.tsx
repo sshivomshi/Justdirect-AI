@@ -64,7 +64,7 @@ export default function HomePage() {
           className="relative"
           style={{
             background:
-              "linear-gradient(180deg, #FFFFFF 0px, #FFF7F8 140px, #FFF3F5 55%, #FFF7F8 100%)",
+              "linear-gradient(180deg, #FFFFFF 0px, #FFEFF1 140px, #FCE8EB 55%, #FFEFF1 100%)",
           }}
         >
           {/* 2. Our Core Services (Services Overview with 6 Divisions) */}
