@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, CheckCircle2, ArrowLeft, ArrowRight } from "lucide-react";
 import { DEVELOPMENT_PROCESS } from "@/data/processData";
 import { PhaseStepIcon } from "./TechBrandIcon";
+import { getClickableCardProps, scrollToSection } from "@/lib/cardInteraction";
 
 const phaseSlideVariants = {
   enter: (dir: number) => ({
@@ -232,12 +233,17 @@ export const DevelopmentProcess: React.FC = () => {
                           key={del}
                           initial={{ opacity: 0, y: 10 }}
                           animate={{ opacity: 1, y: 0 }}
+                          whileTap={{ scale: 0.985 }}
                           transition={{
                             duration: 0.24,
                             delay: 0.06 + dIdx * 0.05,
                             ease: [0.22, 1, 0.36, 1],
                           }}
-                          className="group p-3 bg-white rounded-lg border border-gray-200 hover:border-[#C30A0F]/45 hover:bg-[#FFF9FA] hover:-translate-y-0.5 hover:shadow-sm transition-all duration-200 text-xs font-semibold text-[#111827] flex items-center gap-2"
+                          {...getClickableCardProps(
+                            () => scrollToSection("contact", '#contact input[type="text"]'),
+                            `Inquire about ${del}`
+                          )}
+                          className="group p-3 bg-white rounded-lg border border-gray-200 hover:border-[#C30A0F]/45 hover:bg-[#FFF9FA] hover:-translate-y-0.5 hover:shadow-sm transition-all duration-200 text-xs font-semibold text-[#111827] flex items-center gap-2 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#C30A0F]/40"
                         >
                           <CheckCircle2 className="w-4 h-4 text-[#C30A0F] group-hover:scale-110 transition-transform duration-200 shrink-0" />
                           <span>{del}</span>

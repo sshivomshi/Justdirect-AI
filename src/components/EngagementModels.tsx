@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { Sparkles, Check, ArrowRight } from "lucide-react";
 import { ENGAGEMENT_MODELS } from "@/data/engagementModels";
 import { DynamicIcon } from "./DynamicIcon";
+import { getClickableCardProps, scrollToSection } from "@/lib/cardInteraction";
 
 export const EngagementModels: React.FC = () => {
   return (
@@ -34,9 +35,14 @@ export const EngagementModels: React.FC = () => {
                 key={model.id}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
+                whileTap={{ scale: 0.99 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.15 }}
-                className={`group relative rounded-[20px] p-8 flex flex-col justify-between transition-all duration-300 ${
+                {...getClickableCardProps(
+                  () => scrollToSection("contact", '#contact input[type="text"]'),
+                  `Discuss ${model.title}`
+                )}
+                className={`group relative rounded-[20px] p-8 flex flex-col justify-between transition-all duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#C30A0F]/40 ${
                   isPopular
                     ? "bg-white border-2 border-[#C30A0F] hover:border-[#0A0A0A] shadow-card hover:shadow-[0_22px_46px_-10px_rgba(195,10,15,0.22)] hover:-translate-y-1.5"
                     : "theme-card"
@@ -99,18 +105,17 @@ export const EngagementModels: React.FC = () => {
                 </div>
 
                 {/* CTA Button */}
-                <div className="mt-8 pt-6 border-t border-gray-100">
-                  <a
-                    href="#contact"
+                <div className="mt-8 pt-6 border-t border-gray-100 relative z-10">
+                  <div
                     className={`w-full py-3.5 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-all ${
                       isPopular
                         ? "theme-btn-red"
-                        : "bg-gray-50 hover:bg-[#111827] text-[#111827] hover:text-white border border-gray-200 hover:border-[#0A0A0A]"
+                        : "bg-gray-50 group-hover:bg-[#111827] text-[#111827] group-hover:text-white border border-gray-200 group-hover:border-[#0A0A0A]"
                     }`}
                   >
                     <span>Discuss Your Project</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </a>
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                  </div>
                 </div>
               </motion.div>
             );

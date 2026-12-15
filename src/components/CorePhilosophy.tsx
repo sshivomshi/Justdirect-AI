@@ -3,7 +3,8 @@
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { getClickableCardProps, scrollToSection } from "@/lib/cardInteraction";
 
 interface SignalTrack {
   d: string;
@@ -123,10 +124,10 @@ const CARD_OVERLAY_TRACKS: Record<string, SignalTrack[]> = {
 export const CorePhilosophy: React.FC = () => {
 
   const capabilities = [
-    "Deterministic Neural Reasoning",
-    "Self-Healing Agent Workflows",
-    "Fault-Tolerant Enterprise APIs",
-    "Zero-Downtime Scalable Cloud",
+    { label: "Deterministic Neural Reasoning", target: "services-overview" },
+    { label: "Self-Healing Agent Workflows", target: "process" },
+    { label: "Fault-Tolerant Enterprise APIs", target: "services-overview" },
+    { label: "Zero-Downtime Scalable Cloud", target: "engagement" },
   ];
 
   const cards = [
@@ -138,6 +139,7 @@ export const CorePhilosophy: React.FC = () => {
         "We develop technology that transforms complex challenges into intelligent solutions through autonomous reasoning, multi-agent swarms, and predictive modeling that drive measurable operational outcomes.",
       image: "/images/philosophy-autonomous.jpg",
       metric: "Sub-10ms Inference",
+      target: "services-overview",
     },
     {
       number: "02",
@@ -147,6 +149,7 @@ export const CorePhilosophy: React.FC = () => {
         "AI is only as powerful as the infrastructure supporting it. We combine modern engineering practices with strict typing, clean architectures, resilient APIs, and zero-downtime fault tolerance.",
       image: "/images/philosophy-engineering.jpg",
       metric: "99.99% SLA Uptime",
+      target: "process",
     },
     {
       number: "03",
@@ -156,6 +159,7 @@ export const CorePhilosophy: React.FC = () => {
         "Modular, cloud-agnostic solutions designed to evolve seamlessly with enterprise requirements, ensuring horizontal scaling, multi-tenant governance, and lasting technological advantage.",
       image: "/images/philosophy-scalable.jpg",
       metric: "Cloud-Agnostic Scale",
+      target: "engagement",
     },
   ];
 
@@ -209,18 +213,20 @@ export const CorePhilosophy: React.FC = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8 md:mb-10">
           {capabilities.map((cap, i) => (
             <motion.div
-              key={i}
+              key={cap.label}
               initial={{ opacity: 0, x: -16, y: 14 }}
               whileInView={{ opacity: 1, x: 0, y: 0 }}
+              whileTap={{ scale: 0.985 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.45, delay: 0.08 * i, ease: [0.22, 1, 0.36, 1] }}
-              className="group h-full flex items-center gap-3.5 p-4 rounded-2xl bg-white border border-gray-200 shadow-xs hover:border-[#0A0A0A] hover:shadow-card hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
+              {...getClickableCardProps(() => scrollToSection(cap.target), cap.label)}
+              className="group h-full flex items-center gap-3.5 p-4 rounded-2xl bg-white border border-gray-200 shadow-xs hover:border-[#0A0A0A] hover:shadow-card hover:-translate-y-0.5 transition-all duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#C30A0F]/40"
             >
               <div className="w-8 h-8 rounded-lg bg-red-50 border border-red-200 group-hover:bg-[#C30A0F] group-hover:border-[#0A0A0A] flex items-center justify-center flex-shrink-0 transition-all duration-200">
                 <CheckCircle2 className="w-4 h-4 text-[#C30A0F] group-hover:text-white transition-colors duration-200" />
               </div>
               <span className="text-[13.5px] font-bold text-[#111827] group-hover:text-[#C30A0F] leading-snug transition-colors duration-200">
-                {cap}
+                {cap.label}
               </span>
             </motion.div>
           ))}
@@ -236,9 +242,11 @@ export const CorePhilosophy: React.FC = () => {
                 key={card.number}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
+                whileTap={{ scale: 0.99 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.12, ease: "easeOut" }}
-                className="theme-card group p-6 sm:p-7 lg:p-8 flex flex-col justify-between relative overflow-hidden cursor-pointer"
+                {...getClickableCardProps(() => scrollToSection(card.target), `Explore ${card.title}`)}
+                className="theme-card group p-6 sm:p-7 lg:p-8 flex flex-col justify-between relative overflow-hidden cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#C30A0F]/40"
               >
                 <div className="relative z-10">
                   {/* Top Card Image with Locked Ambient Motion + Signal Overlay */}
@@ -373,8 +381,9 @@ export const CorePhilosophy: React.FC = () => {
                     <CheckCircle2 className="w-4 h-4 text-[#C30A0F]" />
                     <span>Validated Architecture</span>
                   </div>
-                  <span className="text-xs font-mono text-[#111827] font-bold">
-                    {card.metric}
+                  <span className="text-xs font-mono text-[#111827] group-hover:text-[#C30A0F] font-bold inline-flex items-center gap-1 transition-colors">
+                    <span>{card.metric}</span>
+                    <ArrowRight className="w-3.5 h-3.5 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
                   </span>
                 </div>
               </motion.div>

@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight, Sparkles, ChevronRight } from "lucide-react";
 import { SERVICE_CATEGORIES, ServiceCategory, SubService } from "@/data/servicesData";
+import { getClickableCardProps } from "@/lib/cardInteraction";
 
 interface ServicesOverviewProps {
   onSelectCategoryModal: (cat: ServiceCategory) => void;
@@ -344,9 +345,11 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
                 key={cat.id}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
+                whileTap={{ scale: 0.99 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="theme-card group p-5 sm:p-6 lg:p-7 flex flex-col justify-between relative overflow-hidden cursor-pointer"
+                {...getClickableCardProps(() => onSelectCategoryModal(cat), `Explore ${cat.title} offerings`)}
+                className="theme-card group p-5 sm:p-6 lg:p-7 flex flex-col justify-between relative overflow-hidden cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#C30A0F]/40"
               >
                 <div className="space-y-3.5 relative z-10">
                   {/* Visual Asset Header: Isometric Render + Locked Signal Overlay */}
@@ -485,14 +488,10 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
 
                 {/* Card Footer: Explore Services CTA */}
                 <div className="mt-6 pt-4 border-t border-gray-200/80 flex items-center justify-between relative z-10">
-                  <button
-                    type="button"
-                    onClick={() => onSelectCategoryModal(cat)}
-                    className="text-sm font-bold text-[#0B0F19] group-hover:text-[#C30A0F] flex items-center gap-1.5 transition-colors"
-                  >
+                  <span className="text-sm font-bold text-[#0B0F19] group-hover:text-[#C30A0F] flex items-center gap-1.5 transition-colors">
                     <span>Explore All {cat.subservices.length} Offerings</span>
                     <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </button>
+                  </span>
                   <div className="w-8 h-8 rounded-full bg-red-50 group-hover:bg-[#C30A0F] group-hover:text-white text-[#C30A0F] flex items-center justify-center transition-colors">
                     <ArrowRight className="w-3.5 h-3.5" />
                   </div>

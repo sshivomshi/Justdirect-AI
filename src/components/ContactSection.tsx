@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { addDoc, collection, serverTimestamp } from "firebase/firestore";
 import { db } from "@/lib/firebase";
+import { getClickableCardProps, scrollToSection } from "@/lib/cardInteraction";
 import {
   Send,
   CheckCircle2,
@@ -117,7 +118,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   ];
 
   return (
-    <section id="contact" className="py-14 md:py-16 bg-transparent relative">
+    <section id="contact" className="py-14 md:py-16 bg-transparent relative scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Column: Direct Consultation Info */}
@@ -139,7 +140,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
             {/* Direct Contact Points */}
             <div className="space-y-4 pt-4 border-t border-gray-200">
-              <div className="group flex items-start gap-3.5 p-4 rounded-xl bg-white border border-gray-200 hover:border-[#0A0A0A] hover:-translate-y-0.5 hover:shadow-sm transition-all duration-200">
+              <a
+                href="mailto:contact@justdirect.ai"
+                className="group flex items-start gap-3.5 p-4 rounded-xl bg-white border border-gray-200 hover:border-[#0A0A0A] hover:-translate-y-0.5 hover:shadow-sm transition-all duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#C30A0F]/40"
+              >
                 <div className="w-10 h-10 rounded-lg theme-icon-badge theme-icon-badge-hover group-hover:scale-105 flex items-center justify-center shrink-0 transition-all duration-200">
                   <Mail className="w-5 h-5" />
                 </div>
@@ -147,16 +151,22 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   <div className="text-xs font-bold uppercase tracking-wider text-bodyText-muted">
                     Engineering Inquiries
                   </div>
-                  <div className="text-sm font-bold text-[#111827]">
+                  <div className="text-sm font-bold text-[#111827] group-hover:text-[#C30A0F] transition-colors">
                     contact@justdirect.ai
                   </div>
                   <div className="text-xs text-bodyText mt-0.5">
                     Response time: within 24 business hours
                   </div>
                 </div>
-              </div>
+              </a>
 
-              <div className="group flex items-start gap-3.5 p-4 rounded-xl bg-white border border-gray-200 hover:border-[#0A0A0A] hover:-translate-y-0.5 hover:shadow-sm transition-all duration-200">
+              <div
+                {...getClickableCardProps(
+                  () => scrollToSection("contact", '#contact input[type="text"]'),
+                  "Schedule 30-Minute Architecture Review"
+                )}
+                className="group flex items-start gap-3.5 p-4 rounded-xl bg-white border border-gray-200 hover:border-[#0A0A0A] hover:-translate-y-0.5 hover:shadow-sm transition-all duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#C30A0F]/40"
+              >
                 <div className="w-10 h-10 rounded-lg theme-icon-badge theme-icon-badge-hover group-hover:scale-105 flex items-center justify-center shrink-0 transition-all duration-200">
                   <Clock className="w-5 h-5" />
                 </div>
@@ -164,7 +174,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   <div className="text-xs font-bold uppercase tracking-wider text-bodyText-muted">
                     Technical Discovery Call
                   </div>
-                  <div className="text-sm font-bold text-[#111827]">
+                  <div className="text-sm font-bold text-[#111827] group-hover:text-[#C30A0F] transition-colors">
                     30-Minute Architecture Review
                   </div>
                   <div className="text-xs text-bodyText mt-0.5">
@@ -173,7 +183,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 </div>
               </div>
 
-              <div className="group flex items-start gap-3.5 p-4 rounded-xl bg-white border border-gray-200 hover:border-[#0A0A0A] hover:-translate-y-0.5 hover:shadow-sm transition-all duration-200">
+              <div
+                {...getClickableCardProps(
+                  () => scrollToSection("contact", "#contact textarea"),
+                  "Request Mutual NDA in Project Inquiry"
+                )}
+                className="group flex items-start gap-3.5 p-4 rounded-xl bg-white border border-gray-200 hover:border-[#0A0A0A] hover:-translate-y-0.5 hover:shadow-sm transition-all duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#C30A0F]/40"
+              >
                 <div className="w-10 h-10 rounded-lg theme-icon-badge theme-icon-badge-hover group-hover:scale-105 flex items-center justify-center shrink-0 transition-all duration-200">
                   <ShieldCheck className="w-5 h-5" />
                 </div>
@@ -181,7 +197,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   <div className="text-xs font-bold uppercase tracking-wider text-bodyText-muted">
                     Data Confidentiality
                   </div>
-                  <div className="text-sm font-bold text-[#111827]">
+                  <div className="text-sm font-bold text-[#111827] group-hover:text-[#C30A0F] transition-colors">
                     Mutual NDA Available
                   </div>
                   <div className="text-xs text-bodyText mt-0.5">

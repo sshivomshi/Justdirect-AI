@@ -4,14 +4,13 @@ import React from "react";
 import { motion } from "framer-motion";
 import {
   Sparkles,
-  CheckCircle2,
   Cpu,
   Layers,
   ShieldCheck,
   Target,
   RefreshCw,
-  GitBranch,
 } from "lucide-react";
+import { getClickableCardProps, scrollToSection } from "@/lib/cardInteraction";
 
 export const AboutSection: React.FC = () => {
   const pillars = [
@@ -19,36 +18,42 @@ export const AboutSection: React.FC = () => {
       title: "Innovation-Driven Engineering",
       desc: "Pushing boundaries with autonomous multi-agent graphs and multimodal neural pipelines.",
       icon: Cpu,
+      target: "services-overview",
     },
     {
       title: "AI-First Development",
       desc: "Integrating cognitive reasoning, semantic search, and intelligence at the core architectural level.",
       icon: Sparkles,
+      target: "services-overview",
     },
     {
       title: "Business-Focused Solutions",
       desc: "Prioritizing measurable operational efficiency, verifiable ROI, and strategic margin expansion.",
       icon: Target,
+      target: "engagement",
     },
     {
       title: "Scalable Architecture",
       desc: "Cloud-native microservices, isolated multi-tenant databases, and sub-second P99 response times.",
       icon: Layers,
+      target: "process",
     },
     {
       title: "Reliable Implementation",
       desc: "Strict automated testing, SOC2-aligned privacy boundaries, and zero-downtime blue/green rollouts.",
       icon: ShieldCheck,
+      target: "process",
     },
     {
       title: "Continuous Improvement",
       desc: "Active AgentOps telemetry, prompt caching, hallucination mitigation, and model fine-tuning loops.",
       icon: RefreshCw,
+      target: "contact",
     },
   ];
 
   return (
-    <section id="about" className="py-14 md:py-16 bg-transparent relative overflow-hidden">
+    <section id="about" className="py-14 md:py-16 bg-transparent relative overflow-hidden scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left Column: Mission Narrative & Story */}
@@ -97,9 +102,11 @@ export const AboutSection: React.FC = () => {
                   key={pillar.title}
                   initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
+                  whileTap={{ scale: 0.985 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: idx * 0.08 }}
-                  className="theme-card group p-5 cursor-pointer"
+                  {...getClickableCardProps(() => scrollToSection(pillar.target), pillar.title)}
+                  className="theme-card group p-5 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#C30A0F]/40"
                 >
                   <div className="w-10 h-10 rounded-xl theme-icon-badge theme-icon-badge-hover group-hover:scale-105 flex items-center justify-center mb-3 transition-all duration-300 relative z-10">
                     <Icon className="w-5 h-5" />
