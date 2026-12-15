@@ -59,23 +59,32 @@ export default function HomePage() {
         {/* Looping Right-to-Left AI & Development Stack Banner */}
         <TechMarqueeBanner />
 
-        {/* 2. Our Core Services (Services Overview with 6 Divisions) */}
-        <ServicesOverview
-          onSelectCategoryModal={handleSelectCategoryModal}
-          onSelectSubservice={handleSelectSubservice}
-        />
+        {/* Soft Reddish-Cherry Tinted Surface from Complete Technology Capabilities Onward */}
+        <div
+          className="relative"
+          style={{
+            background:
+              "linear-gradient(180deg, #FFFFFF 0px, #FFF7F8 140px, #FFF3F5 55%, #FFF7F8 100%)",
+          }}
+        >
+          {/* 2. Our Core Services (Services Overview with 6 Divisions) */}
+          <ServicesOverview
+            onSelectCategoryModal={handleSelectCategoryModal}
+            onSelectSubservice={handleSelectSubservice}
+          />
 
-        {/* 3. Our Development Process (6-Phase Timeline) */}
-        <DevelopmentProcess />
+          {/* 3. Our Development Process (6-Phase Timeline) */}
+          <DevelopmentProcess />
 
-        {/* 5. Engagement Models */}
-        <EngagementModels />
+          {/* 5. Engagement Models */}
+          <EngagementModels />
 
-        {/* 8. About Justdirect AI */}
-        <AboutSection />
+          {/* 8. About Justdirect AI */}
+          <AboutSection />
 
-        {/* 9. Contact & Project Inquiry */}
-        <ContactSection initialService={inquiryService} />
+          {/* 9. Contact & Project Inquiry */}
+          <ContactSection initialService={inquiryService} />
+        </div>
       </main>
 
       {/* 10. Footer */}

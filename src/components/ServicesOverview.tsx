@@ -306,9 +306,16 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
   onSelectCategoryModal,
 }) => {
   return (
-    <section id="services-overview" className="py-10 md:py-12 bg-white relative overflow-hidden scroll-mt-20">
-      {/* Hairline Divider */}
-      <div className="absolute top-0 inset-x-0 h-px bg-gray-100" />
+    <section id="services-overview" className="py-10 md:py-12 bg-transparent relative overflow-hidden scroll-mt-20">
+      {/* Subtle Reddish-Cherry Ambient Highlight */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(ellipse 80% 50% at 50% 6%, rgba(195, 10, 15, 0.065), transparent 72%)",
+        }}
+        aria-hidden="true"
+      />
 
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
