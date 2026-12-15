@@ -312,7 +312,7 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse 80% 50% at 50% 6%, rgba(195, 10, 15, 0.095), transparent 72%)",
+            "radial-gradient(ellipse 70% 44% at 50% 38%, rgba(195, 10, 15, 0.065), transparent 72%)",
         }}
         aria-hidden="true"
       />

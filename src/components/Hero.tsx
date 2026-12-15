@@ -212,7 +212,6 @@ export const Hero: React.FC = () => {
                 style={{
                   rotateX,
                   rotateY,
-                  transformStyle: "preserve-3d",
                   maskImage:
                     "radial-gradient(ellipse 78% 74% at 50% 48%, black 54%, transparent 90%)",
                   WebkitMaskImage:
@@ -220,7 +219,7 @@ export const Hero: React.FC = () => {
                 }}
                 whileTap={{ scale: 0.965 }}
                 transition={{ type: "spring", stiffness: 320, damping: 22 }}
-                className="relative w-full aspect-[16/10] cursor-pointer select-none focus:outline-none"
+                className="relative w-full aspect-[16/10] cursor-pointer select-none focus:outline-none mix-blend-multiply"
               >
                 {/* Video-Like Smooth Floating & Scaling Monogram Stage */}
                 <motion.div
@@ -240,7 +239,7 @@ export const Hero: React.FC = () => {
                     alt="Justdirect AI Combined JD 3D Monogram"
                     fill
                     priority
-                    className="object-cover object-center contrast-[1.05] brightness-[1.03] mix-blend-multiply"
+                    className="object-cover object-center contrast-[1.05] brightness-[1.04]"
                   />
 
                   {/* Pixel-Locked Neural Fiber & Orbital Calibration Signals */}
