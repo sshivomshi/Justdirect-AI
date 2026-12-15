@@ -10,7 +10,7 @@ interface DynamicIconProps extends LucideProps {
 
 export const DynamicIcon: React.FC<DynamicIconProps> = ({
   name,
-  strokeWidth = 1.85,
+  strokeWidth = 2.15,
   ...props
 }) => {
   // @ts-ignore

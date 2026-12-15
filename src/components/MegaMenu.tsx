@@ -37,29 +37,29 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({
           transition={{ duration: 0.22, ease: "easeOut" }}
           className="w-full max-w-5xl pointer-events-auto"
         >
-          {/* Luxury Glassmorphic Mega Menu Card */}
-          <div className="bg-white/95 backdrop-blur-2xl rounded-3xl shadow-[0_24px_70px_rgba(16,61,43,0.16)] border border-white/80 ring-1 ring-mint/60 overflow-hidden">
+          {/* Crisp Solid-Surface Mega Menu Card */}
+          <div className="bg-white rounded-3xl shadow-[0_24px_70px_rgba(17,24,39,0.16)] border border-gray-200 ring-1 ring-[#C30A0F]/10 overflow-hidden">
           {/* Top Bar with Category Highlights */}
-          <div className="bg-lightGreen/70 backdrop-blur-md px-6 py-3 border-b border-mint/40 flex items-center justify-between text-xs">
-            <div className="flex items-center gap-2.5 text-forest font-semibold">
-              <span className="w-2 h-2 rounded-full bg-brightEmerald animate-pulse" />
+          <div className="bg-[#FAF7F7] px-6 py-3 border-b border-gray-200 flex items-center justify-between text-xs">
+            <div className="flex items-center gap-2.5 text-[#0B0F19] font-bold">
+              <span className="w-2 h-2 rounded-full bg-[#C30A0F] animate-pulse" />
               <span>Enterprise Services Directory</span>
-              <span className="text-bodyText-muted font-normal hidden sm:inline">
-                • 6 Core Divisions & 48 Scalable Offerings
+              <span className="text-[#374151] font-medium hidden sm:inline">
+                • 6 Core Divisions &amp; 48 Scalable Offerings
               </span>
             </div>
             <div className="flex items-center gap-4">
               <a
                 href="#services-overview"
                 onClick={onClose}
-                className="text-darkEmerald hover:text-primaryGreen font-semibold flex items-center gap-1 group transition-colors"
+                className="text-[#0B0F19] hover:text-[#C30A0F] font-bold flex items-center gap-1 group transition-colors"
               >
                 <span>View Full Matrix</span>
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
               </a>
               <button
                 onClick={onClose}
-                className="p-1 rounded-full text-bodyText hover:text-forest hover:bg-white/60 transition-colors"
+                className="p-1 rounded-full text-[#374151] hover:text-[#0B0F19] hover:bg-gray-200/70 transition-colors"
                 aria-label="Close menu"
               >
                 <X className="w-4 h-4" />
@@ -68,10 +68,10 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({
           </div>
 
           {/* Main 2-Column Mega Menu Grid */}
-          <div className="grid grid-cols-12 min-h-[440px]">
+          <div className="grid grid-cols-12 min-h-[440px] bg-white">
             {/* LEFT COLUMN: 6 Service Divisions */}
-            <div className="col-span-12 md:col-span-5 bg-softGrey/50 backdrop-blur-sm p-4 border-r border-softGrey-border space-y-1.5 overflow-y-auto max-h-[480px]">
-              <div className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-forest/70">
+            <div className="col-span-12 md:col-span-5 bg-[#FAF8F8] p-4 border-r border-gray-200 space-y-1.5 overflow-y-auto max-h-[480px]">
+              <div className="px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#374151]">
                 Main Service Divisions
               </div>
               {SERVICE_CATEGORIES.map((category) => {
@@ -83,41 +83,41 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({
                     onClick={() => setActiveCategoryId(category.id)}
                     className={`w-full text-left p-3 rounded-xl transition-all flex items-start gap-3 group relative ${
                       isActive
-                        ? "bg-paleMint/90 text-forest shadow-xs border border-mint/90 font-medium"
-                        : "hover:bg-white/80 text-bodyText hover:text-forest border border-transparent"
+                        ? "bg-[#FFF5F6] text-[#0B0F19] shadow-xs border border-[#C30A0F]/40 font-semibold"
+                        : "hover:bg-white text-[#1F2937] hover:text-[#0B0F19] border border-transparent hover:border-gray-200"
                     }`}
                   >
                     <div
-                      className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
+                      className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-all ${
                         isActive
-                          ? "bg-darkEmerald text-white shadow-xs"
-                          : "bg-white text-bodyText group-hover:bg-paleMint group-hover:text-primaryGreen border border-gray-200"
+                          ? "theme-icon-badge-active"
+                          : "theme-icon-badge theme-icon-badge-hover"
                       }`}
                     >
-                      <DynamicIcon name={category.iconName} className="w-4 h-4" />
+                      <DynamicIcon name={category.iconName} className="w-[18px] h-[18px]" strokeWidth={2.15} />
                     </div>
                     <div className="flex-1 min-w-0 pr-1">
                       <div className="flex items-center gap-1.5">
-                        <span className="text-[11px] font-mono font-bold text-primaryGreen">
+                        <span className="text-[11px] font-mono font-extrabold text-[#C30A0F]">
                           {category.number}
                         </span>
                         <h4
-                          className={`text-xs sm:text-sm font-semibold truncate ${
-                            isActive ? "text-forest" : "text-gray-800"
+                          className={`text-xs sm:text-sm font-bold truncate ${
+                            isActive ? "text-[#0B0F19]" : "text-[#111827]"
                           }`}
                         >
                           {category.title}
                         </h4>
                       </div>
-                      <p className="text-[11px] text-bodyText line-clamp-1 mt-0.5">
+                      <p className="text-[11.5px] font-medium text-[#374151] line-clamp-1 mt-0.5">
                         {category.shortDescription}
                       </p>
                     </div>
                     <ChevronRight
                       className={`w-4 h-4 mt-2 transition-transform shrink-0 ${
                         isActive
-                          ? "text-primaryGreen translate-x-1"
-                          : "text-gray-400 group-hover:text-gray-600"
+                          ? "text-[#C30A0F] translate-x-1"
+                          : "text-[#4B5563] group-hover:text-[#0B0F19]"
                       }`}
                     />
                   </button>
@@ -126,20 +126,20 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({
             </div>
 
             {/* RIGHT COLUMN: Subservices under selected category */}
-            <div className="col-span-12 md:col-span-7 p-6 bg-white/70 backdrop-blur-sm flex flex-col justify-between overflow-y-auto max-h-[480px]">
+            <div className="col-span-12 md:col-span-7 p-6 bg-white flex flex-col justify-between overflow-y-auto max-h-[480px]">
               <div>
                 {/* Header for Category */}
-                <div className="flex items-center justify-between pb-3 mb-4 border-b border-gray-100">
+                <div className="flex items-center justify-between pb-3 mb-4 border-b border-gray-200/80 gap-3">
                   <div>
-                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primaryGreen mb-0.5">
+                    <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#C30A0F] mb-1">
                       <Sparkles className="w-3.5 h-3.5" />
                       <span>{activeCategory.title}</span>
                     </div>
-                    <p className="text-xs text-bodyText line-clamp-2 max-w-lg">
+                    <p className="text-xs font-medium text-[#1F2937] line-clamp-2 max-w-lg leading-relaxed">
                       {activeCategory.fullDescription}
                     </p>
                   </div>
-                  <span className="hidden sm:inline-flex text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-paleMint text-forest border border-mint shrink-0">
+                  <span className="hidden sm:inline-flex text-[11px] font-bold px-2.5 py-1 rounded-md bg-[#FFF5F6] text-[#C30A0F] border border-[#FECACA] shrink-0">
                     {activeCategory.subservices.length} Solutions
                   </span>
                 </div>
@@ -155,22 +155,23 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({
                         }
                         onClose();
                       }}
-                      className="group p-2.5 rounded-xl border border-gray-200 bg-white hover:border-[#0A0A0A] hover:shadow-sm transition-all cursor-pointer flex items-start gap-2.5"
+                      className="group p-2.5 rounded-xl border border-gray-200 bg-white hover:border-[#0A0A0A] hover:shadow-sm transition-all cursor-pointer flex items-start gap-3"
                     >
-                      <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#141416] to-[#2B090C] text-[#F87171] border border-[#C30A0F]/35 group-hover:from-[#C30A0F] group-hover:to-[#9E060A] group-hover:text-white flex items-center justify-center shrink-0 transition-all shadow-xs">
+                      <div className="w-9 h-9 rounded-xl theme-icon-badge theme-icon-badge-hover flex items-center justify-center shrink-0 transition-all">
                         <DynamicIcon
                           name={subservice.iconName}
-                          className="w-4 h-4"
+                          className="w-[18px] h-[18px]"
+                          strokeWidth={2.15}
                         />
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between">
-                          <h5 className="text-xs font-bold text-forest group-hover:text-primaryGreen transition-colors truncate">
+                          <h5 className="text-[12.5px] font-bold text-[#0B0F19] group-hover:text-[#C30A0F] transition-colors truncate">
                             {subservice.title}
                           </h5>
-                          <ArrowRight className="w-3 h-3 text-transparent group-hover:text-primaryGreen group-hover:translate-x-0.5 transition-all shrink-0" />
+                          <ArrowRight className="w-3 h-3 text-transparent group-hover:text-[#C30A0F] group-hover:translate-x-0.5 transition-all shrink-0" />
                         </div>
-                        <p className="text-[11px] text-bodyText leading-snug line-clamp-1 mt-0.5">
+                        <p className="text-[11.5px] font-medium text-[#374151] leading-snug line-clamp-1 mt-0.5">
                           {subservice.description}
                         </p>
                       </div>
@@ -180,14 +181,14 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({
               </div>
 
               {/* Bottom Discovery Strip */}
-              <div className="mt-5 pt-3 border-t border-gray-100 flex items-center justify-between text-xs bg-lightGreen/30 -mx-6 -mb-6 px-6 py-2.5">
-                <span className="text-bodyText text-[11px]">
+              <div className="mt-5 pt-3 border-t border-gray-200 flex items-center justify-between text-xs bg-[#FAF8F8] -mx-6 -mb-6 px-6 py-3">
+                <span className="text-[#1F2937] font-medium text-[11.5px]">
                   Need dedicated AI engineering or custom architecture?
                 </span>
                 <a
                   href="#contact"
                   onClick={onClose}
-                  className="font-bold text-darkEmerald hover:text-primaryGreen underline flex items-center gap-1 text-[11px]"
+                  className="font-bold text-[#0B0F19] hover:text-[#C30A0F] underline flex items-center gap-1 text-[11.5px] transition-colors"
                 >
                   Schedule Discovery Call
                   <ChevronRight className="w-3 h-3" />

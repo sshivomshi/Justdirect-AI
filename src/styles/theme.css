@@ -209,6 +209,22 @@ h1, h2, h3, h4, h5, h6 {
   color: #C30A0F;
 }
 
+/* Luminous Light-Cherry Pearl Icon Tile */
+.theme-icon-badge {
+  background: linear-gradient(145deg, #FFFFFF 0%, #FFF1F2 55%, #FFE4E6 100%);
+  color: #C30A0F;
+  border: 1px solid rgba(195, 10, 15, 0.22);
+  box-shadow: 0 4px 12px -3px rgba(195, 10, 15, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.group:hover .theme-icon-badge-hover,
+.theme-icon-badge-active {
+  background: linear-gradient(145deg, #DC2626 0%, #C30A0F 55%, #9E060A 100%);
+  color: #FFFFFF;
+  border-color: #9E060A;
+  box-shadow: 0 8px 18px -4px rgba(195, 10, 15, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
 /* Reusable Glass Form Inputs */
 .theme-input {
   width: 100%;

@@ -101,7 +101,7 @@ export const AboutSection: React.FC = () => {
                   transition={{ duration: 0.4, delay: idx * 0.08 }}
                   className="theme-card p-5"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#141416] to-[#2B090C] flex items-center justify-center text-[#F87171] mb-3 border border-[#C30A0F]/40">
+                  <div className="w-10 h-10 rounded-xl theme-icon-badge flex items-center justify-center mb-3">
                     <Icon className="w-5 h-5" />
                   </div>
                   <h3 className="text-sm font-heading font-bold text-forest mb-1.5">

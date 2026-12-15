@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, CheckCircle2, ArrowLeft, ArrowRight } from "lucide-react";
 import { DEVELOPMENT_PROCESS } from "@/data/processData";
-import { DynamicIcon } from "./DynamicIcon";
+import { PhaseStepIcon } from "./TechBrandIcon";
 
 const phaseSlideVariants = {
   enter: (dir: number) => ({
@@ -49,7 +49,7 @@ export const DevelopmentProcess: React.FC = () => {
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-extrabold text-forest tracking-tight">
             From Business Challenge to Intelligent Solution.
           </h2>
-          <p className="text-base sm:text-lg text-bodyText leading-relaxed">
+          <p className="text-base sm:text-lg text-[#1F2937] font-medium leading-relaxed">
             Our 6-phase engineering lifecycle ensures strategic clarity,
             rigorous quality gates, and seamless production adoption.
           </p>
@@ -108,7 +108,7 @@ export const DevelopmentProcess: React.FC = () => {
                           ? "bg-[#C30A0F] text-white shadow-[0_8px_20px_-4px_rgba(195,10,15,0.45)]"
                           : isPast
                           ? "bg-[#111827] text-white shadow-sm group-hover:bg-[#C30A0F]"
-                          : "bg-white text-gray-500 border-2 border-gray-200 group-hover:border-[#111827] group-hover:text-[#111827]"
+                          : "bg-white text-[#374151] border-2 border-gray-300 group-hover:border-[#111827] group-hover:text-[#111827]"
                       }`}
                     >
                       {step.step}
@@ -119,10 +119,10 @@ export const DevelopmentProcess: React.FC = () => {
                     <span
                       className={`text-xs transition-colors duration-200 ${
                         isActive
-                          ? "font-bold text-[#111827]"
+                          ? "font-bold text-[#0B0F19]"
                           : isPast
-                          ? "font-semibold text-gray-700 group-hover:text-[#C30A0F]"
-                          : "font-medium text-gray-400 group-hover:text-[#111827]"
+                          ? "font-semibold text-[#1F2937] group-hover:text-[#C30A0F]"
+                          : "font-semibold text-[#374151] group-hover:text-[#0B0F19]"
                       }`}
                     >
                       {step.name}
@@ -199,26 +199,26 @@ export const DevelopmentProcess: React.FC = () => {
                       initial={{ scale: 0.85, rotate: -6 }}
                       animate={{ scale: 1, rotate: 0 }}
                       transition={{ type: "spring", stiffness: 320, damping: 20 }}
-                      className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#141416] to-[#2B090C] text-[#F87171] border border-[#C30A0F]/40 shadow-sm flex items-center justify-center shrink-0"
+                      className="w-14 h-14 rounded-2xl theme-icon-badge flex items-center justify-center shrink-0"
                     >
-                      <DynamicIcon name={activeStep.iconName} className="w-7 h-7" />
+                      <PhaseStepIcon step={activeStep.step} className="w-7 h-7" />
                     </motion.div>
                     <div>
-                      <span className="text-xs font-mono font-bold text-[#C30A0F]">
+                      <span className="text-xs font-mono font-extrabold text-[#C30A0F] tracking-wide">
                         PHASE {activeStep.step} OF 06
                       </span>
-                      <h3 className="text-2xl font-heading font-extrabold text-[#111827]">
+                      <h3 className="text-2xl font-heading font-extrabold text-[#0B0F19]">
                         {activeStep.name}
                       </h3>
                     </div>
                   </div>
-                  <div className="text-xs font-semibold text-[#111827] bg-gray-50 px-3 py-1.5 rounded-lg border border-gray-200">
+                  <div className="text-xs font-bold text-[#111827] bg-[#FFF5F6] px-3.5 py-1.5 rounded-lg border border-[#FECACA]">
                     {activeStep.tagline}
                   </div>
                 </div>
 
                 <div className="space-y-6">
-                  <p className="text-base text-bodyText leading-relaxed">
+                  <p className="text-base text-[#1F2937] font-medium leading-relaxed">
                     {activeStep.description}
                   </p>
 
@@ -258,8 +258,8 @@ export const DevelopmentProcess: React.FC = () => {
               disabled={activeStepIdx === 0}
               className={`text-xs font-bold px-3.5 py-2 rounded-lg inline-flex items-center gap-1.5 transition-all duration-200 ${
                 activeStepIdx === 0
-                  ? "text-gray-300 cursor-not-allowed"
-                  : "text-[#111827] bg-white border border-gray-200 hover:border-[#111827] shadow-sm cursor-pointer"
+                  ? "text-[#4B5563] bg-gray-100/80 border border-gray-200/80 opacity-65 cursor-not-allowed"
+                  : "text-[#0B0F19] bg-white border border-gray-300 hover:border-[#111827] shadow-sm cursor-pointer"
               }`}
             >
               <ArrowLeft className="w-3.5 h-3.5" />
@@ -290,7 +290,7 @@ export const DevelopmentProcess: React.FC = () => {
               disabled={activeStepIdx === DEVELOPMENT_PROCESS.length - 1}
               className={`text-xs font-bold px-4 py-2 rounded-lg inline-flex items-center gap-1.5 transition-all duration-200 ${
                 activeStepIdx === DEVELOPMENT_PROCESS.length - 1
-                  ? "text-gray-300 bg-gray-100 cursor-not-allowed"
+                  ? "text-[#4B5563] bg-gray-100/80 border border-gray-200/80 opacity-65 cursor-not-allowed"
                   : "bg-[#C30A0F] text-white hover:bg-[#9E080C] shadow-sm cursor-pointer"
               }`}
             >

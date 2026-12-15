@@ -55,8 +55,8 @@ export const EngagementModels: React.FC = () => {
                     <div
                       className={`w-12 h-12 rounded-xl flex items-center justify-center ${
                         isPopular
-                          ? "bg-[#C30A0F] text-white shadow-sm"
-                          : "bg-gradient-to-br from-[#141416] to-[#2B090C] text-[#F87171] border border-[#C30A0F]/40"
+                          ? "theme-icon-badge-active"
+                          : "theme-icon-badge"
                       }`}
                     >
                       <DynamicIcon name={model.iconName} className="w-6 h-6" />

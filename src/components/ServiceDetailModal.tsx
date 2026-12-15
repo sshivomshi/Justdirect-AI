@@ -57,7 +57,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
           {/* Header Bar */}
           <div className="bg-white px-6 py-5 border-b border-gray-200 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-red-300 px-2.5 py-1 bg-gradient-to-br from-[#141416] to-[#2B090C] rounded-md border border-[#C30A0F]/40">
+              <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md theme-icon-badge">
                 Division {category.number} • {category.title}
               </span>
             </div>
@@ -73,7 +73,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
           {/* Modal Body */}
           <div className="p-6 sm:p-8 space-y-6">
             <div className="flex items-start gap-4">
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#141416] via-[#1C1012] to-[#2B090C] flex items-center justify-center text-[#F87171] shrink-0 border border-[#C30A0F]/40 shadow-[0_8px_18px_-4px_rgba(10,10,10,0.35),inset_0_1px_0_rgba(255,255,255,0.14)]">
+              <div className="w-14 h-14 rounded-2xl theme-icon-badge flex items-center justify-center shrink-0">
                 <DynamicIcon name={service.iconName} className="w-7 h-7" />
               </div>
               <div>
