@@ -120,7 +120,7 @@ export const Hero: React.FC = () => {
   };
 
   return (
-    <section className="theme-section relative min-h-screen flex items-center pt-24 pb-12 md:pt-28 md:pb-16 overflow-hidden bg-white">
+    <section className="theme-section relative pt-24 pb-8 md:pt-28 md:pb-10 overflow-hidden bg-white">
       <div className="max-w-[1400px] w-full mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Column: Core Narrative, Action Buttons & AI Metrics */}
