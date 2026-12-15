@@ -126,7 +126,7 @@ export const Hero: React.FC = () => {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse 75% 55% at 72% 45%, rgba(195, 10, 15, 0.075), transparent 72%)",
+            "radial-gradient(ellipse 75% 55% at 72% 45%, rgba(195, 10, 15, 0.055), transparent 72%)",
         }}
         aria-hidden="true"
       />

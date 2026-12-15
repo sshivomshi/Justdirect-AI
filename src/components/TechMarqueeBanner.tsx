@@ -220,7 +220,7 @@ export const TechMarqueeBanner: React.FC = () => {
       <div className="w-[108%] -ml-[4%] rotate-[1.2deg] mt-8 sm:mt-10 relative z-10">
         {/* Lower-half light slate-blue canvas locked directly behind & below the #111827 ribbon */}
         <div
-          className="pointer-events-none absolute -inset-x-[10%] top-1/2 h-[320px] bg-[#ECF1F9]"
+          className="pointer-events-none absolute -inset-x-[10%] top-1/2 h-[320px] bg-[#F1F5FB]"
           aria-hidden="true"
         />
         <div className="marquee-group relative z-10 w-full bg-[#111827] border-y border-[#C30A0F]/60 py-4 sm:py-5 overflow-hidden shadow-[0_10px_28px_rgba(17,24,39,0.22)]">

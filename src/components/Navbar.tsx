@@ -50,8 +50,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onSelectSubservice }) => {
       ref={navRef}
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
         isScrolled
-          ? "bg-[#FFEFF1]/90 backdrop-blur-md shadow-[0_8px_30px_rgba(195,10,15,0.08)] border-b border-[#C30A0F]/15 py-3"
-          : "bg-[#FFEFF1]/80 backdrop-blur-sm border-b border-[#C30A0F]/10 py-4 sm:py-5"
+          ? "bg-white/85 backdrop-blur-md shadow-[0_8px_28px_rgba(17,24,39,0.06)] border-b border-gray-200/80 py-3"
+          : "bg-[#FFEFF1]/85 backdrop-blur-sm border-b border-[#C30A0F]/10 py-4 sm:py-5"
       }`}
     >
       {/* Top Crimson Accent Line */}

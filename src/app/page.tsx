@@ -72,12 +72,12 @@ export default function HomePage() {
           <TechMarqueeBanner />
         </div>
 
-        {/* Lower Half Backdrop: Soft Light Blue-Slate Tint of the Lower #111827 Ribbon */}
+        {/* Lower Half Backdrop: Balanced Light Blue-Slate Tint matching Upper Opacity */}
         <div
           className="w-full"
           style={{
             background:
-              "linear-gradient(180deg, #ECF1F9 0%, #E3ECF8 48%, #ECF1F9 100%)",
+              "linear-gradient(180deg, #F1F5FB 0%, #EBF0FA 48%, #F1F5FB 100%)",
           }}
         >
           {/* 2. Our Core Services (Services Overview with 6 Divisions) */}
