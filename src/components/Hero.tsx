@@ -131,8 +131,8 @@ export const Hero: React.FC = () => {
             className="lg:col-span-6 space-y-6 text-center lg:text-left flex flex-col items-center lg:items-start"
           >
             {/* Main Headline */}
-            <h1 className="text-4xl sm:text-5xl xl:text-[3.25rem] font-heading font-extrabold text-[#111827] leading-[1.08] tracking-tight">
-              Enterprise Engineering. <br />
+            <h1 className="text-4xl sm:text-5xl xl:text-[3.4rem] font-heading font-extrabold text-[#111827] leading-[1.08] tracking-tight">
+              Smart Solutions. <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#C30A0F] via-[#DC2626] to-[#9E060A]">
                 Powered by Autonomous AI.
               </span>
