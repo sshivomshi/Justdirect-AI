@@ -131,18 +131,17 @@ export const Hero: React.FC = () => {
             className="lg:col-span-6 space-y-6 text-center lg:text-left flex flex-col items-center lg:items-start"
           >
             {/* Main Headline */}
-            <h1 className="text-4xl sm:text-5xl xl:text-[3.5rem] font-heading font-extrabold text-[#111827] leading-[1.08] tracking-tight">
-              Organic Growth. <br />
+            <h1 className="text-4xl sm:text-5xl xl:text-[3.25rem] font-heading font-extrabold text-[#111827] leading-[1.08] tracking-tight">
+              Enterprise Engineering. <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#C30A0F] via-[#DC2626] to-[#9E060A]">
                 Powered by Autonomous AI.
               </span>
             </h1>
 
             {/* Description */}
-            <p className="text-base sm:text-lg text-[var(--text-secondary)] max-w-xl leading-relaxed font-normal">
-              Leveraging organic-meets-tech intelligence, Justdirect AI empowers
-              enterprises to architect autonomous agent networks, scalable data
-              pipelines, and fault-tolerant AI systems.
+            <p className="text-base sm:text-lg text-[var(--text-secondary)] max-w-xl leading-relaxed font-medium">
+              We design, build, and scale multi-agent AI platforms, modern web
+              &amp; mobile products, and cloud infrastructure for high-growth teams.
             </p>
 
             {/* CTA Buttons */}
