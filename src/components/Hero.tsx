@@ -231,7 +231,7 @@ export const Hero: React.FC = () => {
                   className="w-full h-full relative"
                 >
                   <Image
-                    src="/images/jd-logo-3d.png"
+                    src="/images/jd-logo-3d-cutout.png"
                     alt="Justdirect AI Combined JD 3D Monogram"
                     fill
                     priority
