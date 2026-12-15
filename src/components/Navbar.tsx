@@ -57,7 +57,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onSelectSubservice }) => {
       {/* Top Crimson Accent Line */}
       <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#C30A0F]/60 to-transparent pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           {/* LEFT: JUSTDIRECT AI Logo & Name - Prominent Enterprise Sizing */}
           <a

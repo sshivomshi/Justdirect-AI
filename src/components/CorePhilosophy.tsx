@@ -172,17 +172,6 @@ export const CorePhilosophy: React.FC = () => {
       ───────────────────────────────────────────────────────────── */}
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-10 md:mb-12">
-          <motion.div
-            initial={{ opacity: 0, y: -14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="theme-pill mb-5"
-          >
-            <span className="w-2 h-2 rounded-full bg-[var(--color-emerald)] animate-pulse" />
-            <span>OUR CORE PHILOSOPHY</span>
-          </motion.div>
-
           <h2 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-heading font-extrabold tracking-tight leading-[1.12] mb-5 overflow-hidden">
             <motion.span
               initial={{ opacity: 0, x: -32 }}

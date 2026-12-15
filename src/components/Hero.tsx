@@ -120,9 +120,9 @@ export const Hero: React.FC = () => {
   };
 
   return (
-    <section className="theme-section relative pt-28 pb-10 md:pt-32 md:pb-12 overflow-hidden bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+    <section className="theme-section relative min-h-[calc(100vh-4rem)] lg:min-h-[820px] flex items-center pt-28 pb-16 md:pt-32 md:pb-20 overflow-hidden bg-white">
+      <div className="max-w-[1400px] w-full mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Column: Core Narrative, Action Buttons & AI Metrics */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
@@ -131,7 +131,7 @@ export const Hero: React.FC = () => {
             className="lg:col-span-6 space-y-6 text-center lg:text-left flex flex-col items-center lg:items-start"
           >
             {/* Main Headline */}
-            <h1 className="text-4xl sm:text-5xl xl:text-[3.4rem] font-heading font-extrabold text-[#111827] leading-[1.08] tracking-tight">
+            <h1 className="text-4xl sm:text-5xl xl:text-[3.6rem] font-heading font-extrabold text-[#111827] leading-[1.08] tracking-tight">
               Smart Solutions <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#C30A0F] via-[#DC2626] to-[#9E060A]">
                 Powered by Autonomous AI
@@ -163,7 +163,7 @@ export const Hero: React.FC = () => {
             </div>
 
             {/* Clean AI Performance & Reliability Proof Strip */}
-            <div className="pt-5 mt-1 border-t border-gray-100 grid grid-cols-3 gap-5 sm:gap-8 w-full max-w-lg">
+            <div className="pt-6 mt-2 border-t border-gray-200/80 grid grid-cols-3 gap-6 sm:gap-8 w-full max-w-md">
               {HERO_METRICS.map((item) => (
                 <div key={item.label} className="text-center lg:text-left">
                   <div className="text-lg sm:text-xl font-heading font-extrabold text-[#111827] tracking-tight">
