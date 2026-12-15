@@ -120,7 +120,16 @@ export const Hero: React.FC = () => {
   };
 
   return (
-    <section className="theme-section relative min-h-screen pt-28 pb-12 md:pt-32 md:pb-16 overflow-hidden bg-white">
+    <section className="theme-section relative min-h-screen pt-28 pb-12 md:pt-32 md:pb-16 overflow-hidden bg-transparent">
+      {/* Matching Subtle Cherry Ambient Bloom */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(ellipse 75% 55% at 72% 45%, rgba(195, 10, 15, 0.075), transparent 72%)",
+        }}
+        aria-hidden="true"
+      />
       <div className="max-w-[1400px] w-full mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Column: Core Narrative, Action Buttons & AI Metrics */}
@@ -231,7 +240,7 @@ export const Hero: React.FC = () => {
                     alt="Justdirect AI Combined JD 3D Monogram"
                     fill
                     priority
-                    className="object-cover object-center contrast-[1.04]"
+                    className="object-cover object-center contrast-[1.05] brightness-[1.03] mix-blend-multiply"
                   />
 
                   {/* Pixel-Locked Neural Fiber & Orbital Calibration Signals */}

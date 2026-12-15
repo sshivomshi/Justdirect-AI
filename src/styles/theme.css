@@ -10,9 +10,9 @@
   --color-emerald: #C30A0F;
   --color-deep-green: #111827;
 
-  /* Surfaces & Canvas (Clean White Theme) */
-  --background-main: #FFFFFF;
-  --background-gradient: #FFFFFF;
+  /* Surfaces & Canvas (Unified Subtle Cherry-Blush Theme) */
+  --background-main: #FFEFF1;
+  --background-gradient: linear-gradient(180deg, #FFEFF1 0%, #FCE8EB 50%, #FFEFF1 100%);
   --text-primary: #0B0F19;
   --text-secondary: #111827;
   --text-muted: #1F2937;
@@ -57,7 +57,7 @@ html,
 body {
   margin: 0;
   min-height: 100%;
-  background: #FFFFFF;
+  background: #FFEFF1;
   color: var(--text-primary);
   font-family: var(--font-manrope), var(--font-inter), -apple-system, BlinkMacSystemFont, sans-serif;
   overflow-x: hidden;

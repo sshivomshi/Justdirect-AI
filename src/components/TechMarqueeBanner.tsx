@@ -193,7 +193,7 @@ export const TechMarqueeBanner: React.FC = () => {
   return (
     <section
       aria-label="AI Brands and Development Stack Marquee"
-      className="w-full bg-white py-10 sm:py-12 overflow-hidden relative"
+      className="w-full bg-transparent py-10 sm:py-12 overflow-hidden relative"
     >
       {/* Top Tilted Ribbon (-1.2deg): Exact Site Brand Crimson (#C30A0F), Sliding Right to Left */}
       <div className="w-[108%] -ml-[4%] -rotate-[1.2deg] relative z-20 shadow-[0_10px_28px_rgba(195,10,15,0.2)]">
