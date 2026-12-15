@@ -29,7 +29,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     companyName: "",
     industry: "Healthcare & Medical Technology",
     serviceRequired: initialService || "AI Development & Engineering",
-    budget: "$25,000 — $50,000",
     description: "",
   });
 
@@ -77,7 +76,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
         companyName: formData.companyName.trim(),
         industry: formData.industry,
         serviceRequired: formData.serviceRequired,
-        budget: formData.budget,
         description: formData.description.trim(),
         status: "new",
         source: "website_contact_form",
@@ -116,13 +114,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     "AI Managed Services & Optimization",
     "AI Marketing & Growth Solutions",
     "Other",
-  ];
-
-  const budgetRanges = [
-    "$10,000 — $25,000",
-    "$25,000 — $50,000",
-    "$50,000 — $100,000",
-    "$100,000+",
   ];
 
   return (
@@ -231,7 +222,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       companyName: "",
                       industry: "Healthcare & Medical Technology",
                       serviceRequired: "AI Development & Engineering",
-                      budget: "$25,000 — $50,000",
                       description: "",
                     });
                   }}
@@ -345,48 +335,27 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   </div>
                 </div>
 
-                {/* Row 3: Service Required & Budget */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-forest mb-1">
-                      Service Required *
-                    </label>
-                    <select
-                      value={formData.serviceRequired}
-                      onChange={(e) =>
-                        setFormData({
-                          ...formData,
-                          serviceRequired: e.target.value,
-                        })
-                      }
-                      className="w-full px-4 py-2.5 rounded-xl bg-white border border-mint/80 text-sm text-forest focus:outline-none focus:ring-2 focus:ring-primaryGreen"
-                    >
-                      {servicesList.map((srv) => (
-                        <option key={srv} value={srv}>
-                          {srv}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-forest mb-1">
-                      Project Budget Range
-                    </label>
-                    <select
-                      value={formData.budget}
-                      onChange={(e) =>
-                        setFormData({ ...formData, budget: e.target.value })
-                      }
-                      className="w-full px-4 py-2.5 rounded-xl bg-white border border-mint/80 text-sm text-forest focus:outline-none focus:ring-2 focus:ring-primaryGreen"
-                    >
-                      {budgetRanges.map((b) => (
-                        <option key={b} value={b}>
-                          {b}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
+                {/* Row 3: Service Required */}
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-forest mb-1">
+                    Service Required *
+                  </label>
+                  <select
+                    value={formData.serviceRequired}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        serviceRequired: e.target.value,
+                      })
+                    }
+                    className="w-full px-4 py-2.5 rounded-xl bg-white border border-mint/80 text-sm text-forest focus:outline-none focus:ring-2 focus:ring-primaryGreen"
+                  >
+                    {servicesList.map((srv) => (
+                      <option key={srv} value={srv}>
+                        {srv}
+                      </option>
+                    ))}
+                  </select>
                 </div>
 
                 {/* Project Description */}
