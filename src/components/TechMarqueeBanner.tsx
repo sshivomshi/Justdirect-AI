@@ -216,9 +216,14 @@ export const TechMarqueeBanner: React.FC = () => {
         </div>
       </div>
 
-      {/* Bottom Counter-Tilted Ribbon (+1.2deg): Exact Site Matte Black (#111827), Sliding Left to Right */}
-      <div className="w-[108%] -ml-[4%] rotate-[1.2deg] mt-8 sm:mt-10 relative z-10 shadow-[0_10px_28px_rgba(17,24,39,0.22)]">
-        <div className="marquee-group w-full bg-[#111827] border-y border-[#C30A0F]/60 py-4 sm:py-5 overflow-hidden">
+      {/* Bottom Counter-Tilted Ribbon (+1.2deg): Dark Navy-Slate (#111827), Sliding Left to Right */}
+      <div className="w-[108%] -ml-[4%] rotate-[1.2deg] mt-8 sm:mt-10 relative z-10">
+        {/* Lower-half light slate-blue canvas locked directly behind & below the #111827 ribbon */}
+        <div
+          className="pointer-events-none absolute -inset-x-[10%] top-1/2 h-[320px] bg-[#ECF1F9]"
+          aria-hidden="true"
+        />
+        <div className="marquee-group relative z-10 w-full bg-[#111827] border-y border-[#C30A0F]/60 py-4 sm:py-5 overflow-hidden shadow-[0_10px_28px_rgba(17,24,39,0.22)]">
           <div className="animate-jd-marquee-ltr">
             <RibbonTrack
               items={DEV_BRANDS_BOTTOM}

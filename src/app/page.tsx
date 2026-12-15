@@ -54,34 +54,50 @@ export default function HomePage() {
       {/* Sticky Navigation Bar */}
       <Navbar onSelectSubservice={handleSelectSubservice} />
 
-      {/* Main Content Sections — In Exact Specified Order */}
       <main className="flex-1 bg-transparent">
-        {/* HERO SECTION */}
-        <Hero />
+        {/* Upper Half Backdrop: Soft Cherry Tint (Hero + Core Philosophy + Upper Marquee) */}
+        <div
+          className="w-full"
+          style={{
+            background: "linear-gradient(180deg, #FFEFF1 0%, #FCE8EB 100%)",
+          }}
+        >
+          {/* HERO SECTION */}
+          <Hero />
 
-        {/* 1. Core Philosophy */}
-        <CorePhilosophy />
+          {/* 1. Core Philosophy */}
+          <CorePhilosophy />
 
-        {/* Looping Right-to-Left AI & Development Stack Banner */}
-        <TechMarqueeBanner />
+          {/* Looping AI & Development Stack Ribbon Divider (splits cherry top / light-blue bottom) */}
+          <TechMarqueeBanner />
+        </div>
 
-        {/* 2. Our Core Services (Services Overview with 6 Divisions) */}
-        <ServicesOverview
-          onSelectCategoryModal={handleSelectCategoryModal}
-          onSelectSubservice={handleSelectSubservice}
-        />
+        {/* Lower Half Backdrop: Soft Light Blue-Slate Tint of the Lower #111827 Ribbon */}
+        <div
+          className="w-full"
+          style={{
+            background:
+              "linear-gradient(180deg, #ECF1F9 0%, #E3ECF8 48%, #ECF1F9 100%)",
+          }}
+        >
+          {/* 2. Our Core Services (Services Overview with 6 Divisions) */}
+          <ServicesOverview
+            onSelectCategoryModal={handleSelectCategoryModal}
+            onSelectSubservice={handleSelectSubservice}
+          />
 
-        {/* 3. Our Development Process (6-Phase Timeline) */}
-        <DevelopmentProcess />
+          {/* 3. Our Development Process (6-Phase Timeline) */}
+          <DevelopmentProcess />
 
-        {/* 5. Engagement Models */}
-        <EngagementModels />
+          {/* 5. Engagement Models */}
+          <EngagementModels />
 
-        {/* 8. About Justdirect AI */}
-        <AboutSection />
+          {/* 8. About Justdirect AI */}
+          <AboutSection />
 
-        {/* 9. Contact & Project Inquiry */}
-        <ContactSection initialService={inquiryService} />
+          {/* 9. Contact & Project Inquiry */}
+          <ContactSection initialService={inquiryService} />
+        </div>
       </main>
 
       {/* 10. Footer */}
