@@ -168,9 +168,6 @@ export const CorePhilosophy: React.FC = () => {
       id="philosophy"
       className="pt-6 pb-12 md:pt-8 md:pb-14 relative overflow-hidden bg-transparent text-[var(--text-secondary)] scroll-mt-20"
     >
-      {/* Top Hairline Transition Border */}
-      <div className="absolute top-0 inset-x-0 h-px bg-slate-900/[0.06] z-10" />
-
       {/* ─────────────────────────────────────────────────────────────
           CENTERED HEADER + 4-COLUMN ARCHITECTURAL STRIP
       ───────────────────────────────────────────────────────────── */}

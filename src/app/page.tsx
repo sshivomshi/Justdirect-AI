@@ -15,10 +15,18 @@ import { ServiceDetailModal } from "@/components/ServiceDetailModal";
 import { CategoryDetailModal } from "@/components/CategoryDetailModal";
 import { ServiceCategory, SubService } from "@/data/servicesData";
 
-const CHERRY_SECTION_BG =
-  "linear-gradient(180deg, #FFEFF1 0%, #FCE8EB 55%, #FFEFF1 100%)";
-const SLATE_BLUE_SECTION_BG =
-  "linear-gradient(180deg, #F1F5FB 0%, #EBF0FA 55%, #F1F5FB 100%)";
+const HERO_CHERRY_BG =
+  "linear-gradient(180deg, #FFEFF1 0%, #FCE8EB 76%, #F8F2F6 100%)";
+const PHILOSOPHY_BLUE_BG =
+  "linear-gradient(180deg, #F8F2F6 0px, #F1F5FB 110px, #EBF0FA 55%, #F1F5FB 100%)";
+const SERVICES_CHERRY_BG =
+  "linear-gradient(180deg, #FFEFF1 0%, #FCE8EB 55%, #FFEFF1 calc(100% - 110px), #F8F2F6 100%)";
+const BLEND_BLUE_BG =
+  "linear-gradient(180deg, #F8F2F6 0px, #F1F5FB 110px, #EBF0FA 50%, #F1F5FB calc(100% - 110px), #F8F2F6 100%)";
+const BLEND_CHERRY_BG =
+  "linear-gradient(180deg, #F8F2F6 0px, #FFEFF1 110px, #FCE8EB 50%, #FFEFF1 calc(100% - 110px), #F8F2F6 100%)";
+const CONTACT_CHERRY_BG =
+  "linear-gradient(180deg, #F8F2F6 0px, #FFEFF1 110px, #FCE8EB 65%, #FFEFF1 100%)";
 
 export default function HomePage() {
   // State for subservice detail modal
@@ -56,56 +64,44 @@ export default function HomePage() {
       <Navbar onSelectSubservice={handleSelectSubservice} />
 
       <main className="flex-1 bg-transparent">
-        {/* 1. HERO SECTION — Soft Cherry */}
-        <div className="w-full" style={{ background: CHERRY_SECTION_BG }}>
+        {/* 1. HERO SECTION — Soft Cherry fading gently into #F8F2F6 */}
+        <div className="w-full" style={{ background: HERO_CHERRY_BG }}>
           <Hero />
         </div>
 
-        {/* 2. CORE PHILOSOPHY + TOP MARQUEE — Light Slate-Blue (#111827 tint) */}
-        <div className="w-full" style={{ background: SLATE_BLUE_SECTION_BG }}>
+        {/* 2. CORE PHILOSOPHY + TOP MARQUEE — #F8F2F6 fading into Light Slate-Blue */}
+        <div className="w-full" style={{ background: PHILOSOPHY_BLUE_BG }}>
           <CorePhilosophy />
 
           {/* Diagonal Ribbon Divider: bridges Light Slate-Blue above into Soft Cherry below */}
           <TechMarqueeBanner />
         </div>
 
-        {/* 3. CORE SERVICES — Soft Cherry */}
-        <div className="w-full" style={{ background: CHERRY_SECTION_BG }}>
+        {/* 3. CORE SERVICES — Soft Cherry fading gently into #F8F2F6 */}
+        <div className="w-full" style={{ background: SERVICES_CHERRY_BG }}>
           <ServicesOverview
             onSelectCategoryModal={handleSelectCategoryModal}
             onSelectSubservice={handleSelectSubservice}
           />
         </div>
 
-        {/* 4. DEVELOPMENT PROCESS — Light Slate-Blue */}
-        <div
-          className="w-full border-t border-slate-900/[0.06]"
-          style={{ background: SLATE_BLUE_SECTION_BG }}
-        >
+        {/* 4. DEVELOPMENT PROCESS — Light Slate-Blue blended top & bottom */}
+        <div className="w-full" style={{ background: BLEND_BLUE_BG }}>
           <DevelopmentProcess />
         </div>
 
-        {/* 5. ENGAGEMENT MODELS — Soft Cherry */}
-        <div
-          className="w-full border-t border-slate-900/[0.06]"
-          style={{ background: CHERRY_SECTION_BG }}
-        >
+        {/* 5. ENGAGEMENT MODELS — Soft Cherry blended top & bottom */}
+        <div className="w-full" style={{ background: BLEND_CHERRY_BG }}>
           <EngagementModels />
         </div>
 
-        {/* 6. ABOUT JUSTDIRECT AI — Light Slate-Blue */}
-        <div
-          className="w-full border-t border-slate-900/[0.06]"
-          style={{ background: SLATE_BLUE_SECTION_BG }}
-        >
+        {/* 6. ABOUT JUSTDIRECT AI — Light Slate-Blue blended top & bottom */}
+        <div className="w-full" style={{ background: BLEND_BLUE_BG }}>
           <AboutSection />
         </div>
 
-        {/* 7. CONTACT & PROJECT INQUIRY — Soft Cherry */}
-        <div
-          className="w-full border-t border-slate-900/[0.06]"
-          style={{ background: CHERRY_SECTION_BG }}
-        >
+        {/* 7. CONTACT & PROJECT INQUIRY — Blended into Soft Cherry */}
+        <div className="w-full" style={{ background: CONTACT_CHERRY_BG }}>
           <ContactSection initialService={inquiryService} />
         </div>
       </main>
