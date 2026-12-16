@@ -15,6 +15,11 @@ import { ServiceDetailModal } from "@/components/ServiceDetailModal";
 import { CategoryDetailModal } from "@/components/CategoryDetailModal";
 import { ServiceCategory, SubService } from "@/data/servicesData";
 
+const CHERRY_SECTION_BG =
+  "linear-gradient(180deg, #FFEFF1 0%, #FCE8EB 55%, #FFEFF1 100%)";
+const SLATE_BLUE_SECTION_BG =
+  "linear-gradient(180deg, #F1F5FB 0%, #EBF0FA 55%, #F1F5FB 100%)";
+
 export default function HomePage() {
   // State for subservice detail modal
   const [selectedSubservice, setSelectedSubservice] = useState<{
@@ -45,57 +50,62 @@ export default function HomePage() {
 
   return (
     <div
-      className="min-h-screen text-bodyText flex flex-col relative selection:bg-mint selection:text-forest overflow-x-hidden"
-      style={{
-        background:
-          "linear-gradient(180deg, #FFEFF1 0%, #FCE8EB 48%, #FFEFF1 100%)",
-      }}
+      className="min-h-screen text-bodyText flex flex-col relative selection:bg-mint selection:text-forest overflow-x-hidden bg-[#FFEFF1]"
     >
       {/* Sticky Navigation Bar */}
       <Navbar onSelectSubservice={handleSelectSubservice} />
 
       <main className="flex-1 bg-transparent">
-        {/* Upper Half Backdrop: Soft Cherry Tint (Hero + Core Philosophy + Upper Marquee) */}
-        <div
-          className="w-full"
-          style={{
-            background: "linear-gradient(180deg, #FFEFF1 0%, #FCE8EB 100%)",
-          }}
-        >
-          {/* HERO SECTION */}
+        {/* 1. HERO SECTION — Soft Cherry */}
+        <div className="w-full" style={{ background: CHERRY_SECTION_BG }}>
           <Hero />
+        </div>
 
-          {/* 1. Core Philosophy */}
+        {/* 2. CORE PHILOSOPHY + TOP MARQUEE — Light Slate-Blue (#111827 tint) */}
+        <div className="w-full" style={{ background: SLATE_BLUE_SECTION_BG }}>
           <CorePhilosophy />
 
-          {/* Looping AI & Development Stack Ribbon Divider (splits cherry top / light-blue bottom) */}
+          {/* Diagonal Ribbon Divider: bridges Light Slate-Blue above into Soft Cherry below */}
           <TechMarqueeBanner />
         </div>
 
-        {/* Lower Half Backdrop: Balanced Light Blue-Slate Tint matching Upper Opacity */}
-        <div
-          className="w-full"
-          style={{
-            background:
-              "linear-gradient(180deg, #F1F5FB 0%, #EBF0FA 48%, #F1F5FB 100%)",
-          }}
-        >
-          {/* 2. Our Core Services (Services Overview with 6 Divisions) */}
+        {/* 3. CORE SERVICES — Soft Cherry */}
+        <div className="w-full" style={{ background: CHERRY_SECTION_BG }}>
           <ServicesOverview
             onSelectCategoryModal={handleSelectCategoryModal}
             onSelectSubservice={handleSelectSubservice}
           />
+        </div>
 
-          {/* 3. Our Development Process (6-Phase Timeline) */}
+        {/* 4. DEVELOPMENT PROCESS — Light Slate-Blue */}
+        <div
+          className="w-full border-t border-slate-900/[0.06]"
+          style={{ background: SLATE_BLUE_SECTION_BG }}
+        >
           <DevelopmentProcess />
+        </div>
 
-          {/* 5. Engagement Models */}
+        {/* 5. ENGAGEMENT MODELS — Soft Cherry */}
+        <div
+          className="w-full border-t border-slate-900/[0.06]"
+          style={{ background: CHERRY_SECTION_BG }}
+        >
           <EngagementModels />
+        </div>
 
-          {/* 8. About Justdirect AI */}
+        {/* 6. ABOUT JUSTDIRECT AI — Light Slate-Blue */}
+        <div
+          className="w-full border-t border-slate-900/[0.06]"
+          style={{ background: SLATE_BLUE_SECTION_BG }}
+        >
           <AboutSection />
+        </div>
 
-          {/* 9. Contact & Project Inquiry */}
+        {/* 7. CONTACT & PROJECT INQUIRY — Soft Cherry */}
+        <div
+          className="w-full border-t border-slate-900/[0.06]"
+          style={{ background: CHERRY_SECTION_BG }}
+        >
           <ContactSection initialService={inquiryService} />
         </div>
       </main>
