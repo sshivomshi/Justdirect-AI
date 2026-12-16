@@ -50,8 +50,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onSelectSubservice }) => {
       ref={navRef}
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
         isScrolled
-          ? "bg-white/85 backdrop-blur-md shadow-[0_8px_28px_rgba(17,24,39,0.06)] border-b border-gray-200/80 py-3"
-          : "bg-[#FFEFF1]/85 backdrop-blur-sm border-b border-[#C30A0F]/10 py-4 sm:py-5"
+          ? "bg-white/85 backdrop-blur-md shadow-[0_8px_28px_rgba(17,24,39,0.06)] border-b border-gray-200/80 py-2.5"
+          : "bg-[#FFEFF1]/85 backdrop-blur-sm border-b border-[#C30A0F]/10 py-3.5 sm:py-4"
       }`}
     >
       {/* Top Crimson Accent Line */}
@@ -64,13 +64,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onSelectSubservice }) => {
             href="#"
             className="flex items-center gap-3 group focus:outline-none shrink-0"
           >
-            <div className="relative flex items-center h-10 sm:h-11 md:h-12 w-auto">
+            <div className="relative flex items-center h-8 sm:h-9 w-auto">
               <Image
                 src="/logo.png"
                 alt="JUSTDIRECT AI Logo"
-                width={220}
-                height={50}
-                className="h-10 sm:h-11 md:h-12 w-auto object-contain mix-blend-multiply transition-transform duration-200 group-hover:scale-[1.02]"
+                width={180}
+                height={38}
+                className="h-8 sm:h-9 w-auto object-contain mix-blend-multiply transition-transform duration-200 group-hover:scale-[1.02]"
                 priority
               />
             </div>

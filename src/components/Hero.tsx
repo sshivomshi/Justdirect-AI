@@ -120,7 +120,7 @@ export const Hero: React.FC = () => {
   };
 
   return (
-    <section className="theme-section relative min-h-screen pt-28 pb-12 md:pt-32 md:pb-16 overflow-hidden bg-transparent">
+    <section className="theme-section relative min-h-[calc(100vh-16px)] flex items-center pt-20 pb-8 md:pt-24 md:pb-10 overflow-hidden bg-transparent">
       {/* Matching Subtle Cherry Ambient Bloom */}
       <div
         className="absolute inset-0 pointer-events-none"
@@ -193,7 +193,7 @@ export const Hero: React.FC = () => {
             transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-6 flex items-center justify-center"
           >
-            <div style={{ perspective: 1100 }} className="w-full max-w-[660px]">
+            <div style={{ perspective: 1100 }} className="w-full max-w-[520px]">
               <motion.div
                 ref={stageRef}
                 role="button"
