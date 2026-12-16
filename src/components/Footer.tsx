@@ -57,99 +57,27 @@ export const Footer: React.FC = () => {
   const [activePolicy, setActivePolicy] = useState<PolicyKey | null>(null);
   return (
     <footer className="bg-[#0B0B0D] text-white pt-20 pb-12 border-t border-white/10 relative z-10 overflow-hidden">
-      {/* Animated Obsidian & Crimson Moving Background */}
+      {/* Cybernetic Crimson Cityscape Background Artwork */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-        {/* Subtle Architectural Grid Mesh */}
+        <Image
+          src="/images/footer-bg.jpg"
+          alt=""
+          fill
+          className="object-cover object-center opacity-80"
+        />
+        {/* Balanced Cinematic Dark Vignette for Crisp White/Crimson Text Readability */}
         <div
-          className="absolute inset-0 opacity-[0.14]"
+          className="absolute inset-0"
           style={{
-            backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px)",
-            backgroundSize: "48px 48px",
-            maskImage:
-              "radial-gradient(ellipse 85% 75% at 50% 45%, black 30%, transparent 100%)",
-            WebkitMaskImage:
-              "radial-gradient(ellipse 85% 75% at 50% 45%, black 30%, transparent 100%)",
+            background:
+              "linear-gradient(180deg, rgba(7,7,10,0.88) 0%, rgba(8,7,10,0.62) 48%, rgba(5,5,7,0.86) 100%)",
           }}
         />
-
-        {/* Drifting Crimson Aurora Glow 1 */}
-        <motion.div
-          animate={{
-            x: ["-8%", "12%", "-8%"],
-            y: ["-6%", "10%", "-6%"],
-            scale: [1, 1.15, 1],
-          }}
-          transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -top-24 left-[12%] w-[460px] h-[320px] rounded-full bg-[#C30A0F]/20 blur-[110px]"
-        />
-
-        {/* Drifting Crimson Aurora Glow 2 */}
-        <motion.div
-          animate={{
-            x: ["10%", "-12%", "10%"],
-            y: ["8%", "-8%", "8%"],
-            scale: [1.1, 0.95, 1.1],
-          }}
-          transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute bottom-[-60px] right-[10%] w-[520px] h-[340px] rounded-full bg-[#DC2626]/16 blur-[120px]"
-        />
-
-        {/* Animated Flowing Neural Light Streams */}
-        <svg
-          viewBox="0 0 1440 520"
-          preserveAspectRatio="none"
-          className="absolute inset-0 w-full h-full opacity-55"
-        >
-          {[
-            {
-              d: "M -60 95 Q 360 35 720 110 T 1500 80",
-              stroke: "rgba(220, 38, 38, 0.24)",
-              dot: "#EF4444",
-              dur: "9s",
-              begin: "0s",
-            },
-            {
-              d: "M 1500 245 Q 1080 315 720 235 T -60 285",
-              stroke: "rgba(255, 255, 255, 0.1)",
-              dot: "#FCA5A5",
-              dur: "11s",
-              begin: "2s",
-            },
-            {
-              d: "M -60 410 Q 420 350 860 430 T 1500 390",
-              stroke: "rgba(220, 38, 38, 0.2)",
-              dot: "#DC2626",
-              dur: "10s",
-              begin: "4s",
-            },
-          ].map((wave, wIdx) => (
-            <g key={wIdx}>
-              <path d={wave.d} fill="none" stroke={wave.stroke} strokeWidth="1.2" />
-              <circle r="10" fill={wave.dot} opacity="0.16">
-                <animateMotion
-                  dur={wave.dur}
-                  begin={wave.begin}
-                  repeatCount="indefinite"
-                  path={wave.d}
-                />
-              </circle>
-              <circle r="3" fill={wave.dot} opacity="0.85">
-                <animateMotion
-                  dur={wave.dur}
-                  begin={wave.begin}
-                  repeatCount="indefinite"
-                  path={wave.d}
-                />
-              </circle>
-            </g>
-          ))}
-        </svg>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Top Pre-Footer Banner with Subtle Sweeping Light */}
-        <div className="bg-gradient-to-br from-[#16161B]/95 via-[#121216]/95 to-[#22090C]/95 backdrop-blur-md rounded-2xl p-8 sm:p-10 mb-16 border border-white/15 hover:border-[#C30A0F]/50 transition-colors flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl relative overflow-hidden">
+        <div className="bg-gradient-to-br from-[#121216]/85 via-[#101014]/82 to-[#22090C]/85 backdrop-blur-md rounded-2xl p-8 sm:p-10 mb-16 border border-white/15 hover:border-[#C30A0F]/50 transition-colors flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl relative overflow-hidden">
           <motion.div
             animate={{ x: ["-100%", "220%"] }}
             transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
@@ -177,7 +105,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Main Footer Links Columns */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-16 border-b border-white/10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-16 border-b border-white/15 [text-shadow:0_1px_2px_rgba(0,0,0,0.85)]">
           {/* Brand Info (Cols 1-4) */}
           <div className="lg:col-span-4 space-y-6">
             <div className="bg-white/95 p-3 rounded-xl inline-block shadow-sm">
@@ -237,16 +165,13 @@ export const Footer: React.FC = () => {
             <h4 className="text-xs font-bold uppercase tracking-wider text-mint">
               Service Divisions
             </h4>
-            <ul className="space-y-2.5 text-xs text-gray-300">
+            <ul className="space-y-2.5 text-xs text-gray-200">
               {SERVICE_CATEGORIES.map((cat) => (
                 <li key={cat.id}>
                   <a
                     href="#services-overview"
-                    className="hover:text-brightEmerald transition-colors flex items-center gap-2 group"
+                    className="hover:text-brightEmerald transition-colors flex items-center group"
                   >
-                    <span className="text-[10px] font-mono text-mint/70">
-                      {cat.number}
-                    </span>
                     <span className="group-hover:translate-x-0.5 transition-transform">
                       {cat.title}
                     </span>
@@ -261,7 +186,7 @@ export const Footer: React.FC = () => {
             <h4 className="text-xs font-bold uppercase tracking-wider text-mint">
               Explore
             </h4>
-            <ul className="space-y-2 text-xs text-gray-300">
+            <ul className="space-y-2 text-xs text-gray-200">
               <li>
                 <a href="#philosophy" className="hover:text-brightEmerald transition-colors">
                   Core Philosophy
@@ -300,7 +225,7 @@ export const Footer: React.FC = () => {
             <h4 className="text-xs font-bold uppercase tracking-wider text-mint">
               Corporate Headquarters
             </h4>
-            <div className="space-y-3 text-xs text-gray-300">
+            <div className="space-y-3 text-xs text-gray-200">
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-brightEmerald shrink-0 mt-0.5" />
                 <span>
