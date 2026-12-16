@@ -2,12 +2,8 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import {
   ArrowRight,
-  Linkedin,
-  Github,
-  Instagram,
   Mail,
   MapPin,
   Sparkles,
@@ -76,28 +72,23 @@ export const Footer: React.FC = () => {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Top Pre-Footer Banner with Subtle Sweeping Light */}
-        <div className="bg-gradient-to-br from-[#121216]/85 via-[#101014]/82 to-[#22090C]/85 backdrop-blur-md rounded-2xl p-8 sm:p-10 mb-16 border border-white/15 hover:border-[#C30A0F]/50 transition-colors flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl relative overflow-hidden">
-          <motion.div
-            animate={{ x: ["-100%", "220%"] }}
-            transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
-            className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/[0.04] to-transparent skew-x-12 pointer-events-none"
-          />
-          <div className="space-y-2 text-center md:text-left relative z-10">
+        {/* Top Pre-Footer Plain Text CTA Row */}
+        <div className="pb-12 mb-14 border-b border-white/15 flex flex-col md:flex-row items-center justify-between gap-6 [text-shadow:0_1px_2px_rgba(0,0,0,0.85)]">
+          <div className="space-y-2 text-center md:text-left">
             <span className="text-xs font-mono font-bold uppercase tracking-wider text-red-400">
               Accelerate Your Enterprise Transformation
             </span>
             <h3 className="text-2xl sm:text-3xl font-heading font-extrabold text-white">
               Ready to engineer your next AI advantage?
             </h3>
-            <p className="text-sm text-gray-300 max-w-xl">
+            <p className="text-sm text-gray-200 max-w-xl">
               Schedule a 30-minute discovery session with our Principal AI Architects
               to evaluate technical feasibility and ROI roadmap.
             </p>
           </div>
           <a
             href="#contact"
-            className="theme-btn-red px-6 py-3.5 text-sm shrink-0 group relative z-10"
+            className="theme-btn-red px-6 py-3.5 text-sm shrink-0 group"
           >
             <span>Let&apos;s Build Together</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -108,13 +99,13 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-16 border-b border-white/15 [text-shadow:0_1px_2px_rgba(0,0,0,0.85)]">
           {/* Brand Info (Cols 1-4) */}
           <div className="lg:col-span-4 space-y-6">
-            <div className="bg-white/95 p-3 rounded-xl inline-block shadow-sm">
+            <div className="bg-white/95 px-3.5 py-2.5 rounded-xl inline-block shadow-sm">
               <Image
-                src="/logo.png"
-                alt="JUSTDIRECT AI Logo"
-                width={200}
-                height={44}
-                className="h-9 w-auto object-contain"
+                src="/images/footer-logo.png"
+                alt="JUSTDIRECT AI — Direct Intelligence Automation"
+                width={230}
+                height={52}
+                className="h-11 sm:h-12 w-auto object-contain"
               />
             </div>
 
@@ -122,40 +113,62 @@ export const Footer: React.FC = () => {
               &ldquo;Intelligence Engineered. Possibilities Unlocked.&rdquo;
             </div>
 
-            <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
+            <p className="text-xs sm:text-sm text-gray-200 leading-relaxed">
               Justdirect AI is an AI-first digital engineering and consulting
               company helping forward-thinking enterprises architect autonomous
               agent networks, scalable digital products, and high-throughput data platforms.
             </p>
 
-            {/* Social Icons */}
+            {/* Platform-Colored Social Icons */}
             <div className="flex items-center gap-3 pt-2">
               <a
                 href="https://linkedin.com"
                 target="_blank"
-                rel="noreferrer"
-                className="w-9 h-9 rounded-lg bg-white/10 hover:bg-[#C30A0F] hover:text-white flex items-center justify-center text-gray-300 transition-colors"
+                rel="noopener noreferrer"
+                className="w-9 h-9 rounded-lg bg-[#0A66C2] hover:bg-[#0958A8] text-white flex items-center justify-center shadow-sm hover:-translate-y-0.5 transition-all"
                 aria-label="LinkedIn"
               >
-                <Linkedin className="w-4 h-4" />
+                <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+                </svg>
               </a>
               <a
                 href="https://github.com/sshivomshi/Justdirect-AI"
                 target="_blank"
-                rel="noreferrer"
-                className="w-9 h-9 rounded-lg bg-white/10 hover:bg-[#C30A0F] hover:text-white flex items-center justify-center text-gray-300 transition-colors"
+                rel="noopener noreferrer"
+                className="w-9 h-9 rounded-lg bg-[#24292F] hover:bg-[#1B1F23] text-white border border-white/25 flex items-center justify-center shadow-sm hover:-translate-y-0.5 transition-all"
                 aria-label="GitHub"
               >
-                <Github className="w-4 h-4" />
+                <svg viewBox="0 0 24 24" className="w-[18px] h-[18px] fill-current" aria-hidden="true">
+                  <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.8c.85 0 1.7.11 2.5.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" />
+                </svg>
               </a>
               <a
                 href="https://instagram.com"
                 target="_blank"
-                rel="noreferrer"
-                className="w-9 h-9 rounded-lg bg-white/10 hover:bg-[#C30A0F] hover:text-white flex items-center justify-center text-gray-300 transition-colors"
+                rel="noopener noreferrer"
+                className="w-9 h-9 rounded-lg bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#515BD4] hover:brightness-110 text-white flex items-center justify-center shadow-sm hover:-translate-y-0.5 transition-all"
                 aria-label="Instagram"
               >
-                <Instagram className="w-4 h-4" />
+                <svg viewBox="0 0 24 24" className="w-[18px] h-[18px] fill-none stroke-current" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                </svg>
+              </a>
+              <a
+                href="https://slack.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-9 h-9 rounded-lg bg-white hover:bg-gray-50 flex items-center justify-center shadow-sm hover:-translate-y-0.5 transition-all"
+                aria-label="Slack"
+              >
+                <svg viewBox="0 0 24 24" className="w-[18px] h-[18px]" aria-hidden="true">
+                  <path fill="#E01E5A" d="M6 15a2 2 0 1 1-2-2h2v2Zm1 0a2 2 0 0 1 4 0v5a2 2 0 1 1-4 0v-5Z" />
+                  <path fill="#36C5F0" d="M9 6a2 2 0 1 1 2-2v2H9Zm0 1a2 2 0 0 1 0 4H4a2 2 0 1 1 0-4h5Z" />
+                  <path fill="#2EB67D" d="M18 9a2 2 0 1 1 2 2h-2V9Zm-1 0a2 2 0 0 1-4 0V4a2 2 0 1 1 4 0v5Z" />
+                  <path fill="#ECB22E" d="M15 18a2 2 0 1 1-2 2v-2h2Zm0-1a2 2 0 0 1 0-4h5a2 2 0 1 1 0 4h-5Z" />
+                </svg>
               </a>
             </div>
           </div>
