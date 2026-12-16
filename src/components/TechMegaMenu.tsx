@@ -102,18 +102,13 @@ export const TechMegaMenu: React.FC<TechMegaMenuProps> = ({
                         <DynamicIcon name={category.iconName} className="w-[18px] h-[18px]" strokeWidth={2.15} />
                       </div>
                       <div className="flex-1 min-w-0 pr-1">
-                        <div className="flex items-center gap-1.5">
-                          <span className="text-[11px] font-mono font-extrabold text-[#C30A0F]">
-                            0{idx + 1}
-                          </span>
-                          <h4
-                            className={`text-xs sm:text-sm font-bold truncate ${
-                              isActive ? "text-[#0B0F19]" : "text-[#111827]"
-                            }`}
-                          >
-                            {category.name}
-                          </h4>
-                        </div>
+                        <h4
+                          className={`text-xs sm:text-sm font-bold truncate ${
+                            isActive ? "text-[#0B0F19]" : "text-[#111827]"
+                          }`}
+                        >
+                          {category.name}
+                        </h4>
                         <p className="text-[11.5px] font-medium text-[#374151] line-clamp-1 mt-0.5">
                           {category.description}
                         </p>
