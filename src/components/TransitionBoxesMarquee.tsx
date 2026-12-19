@@ -138,7 +138,7 @@ function SolutionSquareTrack({
           {/* Bottom Content: Solution Category, Title, Summary & Covered Sectors */}
           <div className="pt-2 space-y-1 w-full min-w-0">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C30A0F] truncate">
+              <span className="inline-flex items-center rounded-full bg-slate-100 border border-slate-200/90 px-2.5 py-0.5 text-[9.5px] font-heading font-bold uppercase tracking-[0.06em] text-[#1E293B] truncate">
                 {item.tag}
               </span>
               <ArrowUpRight className="w-3.5 h-3.5 text-gray-400 group-hover/box:text-[#C30A0F] group-hover/box:translate-x-0.5 group-hover/box:-translate-y-0.5 shrink-0 transition-all duration-200" />

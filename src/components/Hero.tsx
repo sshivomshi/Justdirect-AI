@@ -171,7 +171,7 @@ export const Hero: React.FC = () => {
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5 flex items-center justify-center lg:justify-start"
+            className="lg:col-span-5 flex items-center justify-center lg:justify-start lg:-ml-6 xl:-ml-8"
           >
             <div style={{ perspective: 1100 }} className="w-full max-w-[380px] sm:max-w-[430px] lg:max-w-[460px]">
               <motion.div

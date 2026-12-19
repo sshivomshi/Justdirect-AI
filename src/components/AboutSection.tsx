@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import {
   Sparkles,
@@ -243,12 +244,33 @@ export const AboutSection: React.FC = () => {
         </div>
 
         {/* Full-Width 16-Sector Coverage Box Grid */}
-        <div id="about-sectors" className="mt-14 scroll-mt-24 space-y-6">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-gray-200/80 pb-5">
+        <div
+          id="about-sectors"
+          className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-[#F1F5FB] p-6 sm:p-8 mt-14 scroll-mt-24 space-y-6"
+        >
+          {/* Context-Relevant Global Enterprise Sectors Background Image */}
+          <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+            <Image
+              src="/images/sectors-bg.jpg"
+              alt=""
+              fill
+              sizes="(max-width: 1280px) 100vw, 1280px"
+              className="object-cover object-right-bottom opacity-80"
+            />
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(105deg, rgba(241, 245, 251, 0.92) 0%, rgba(241, 245, 251, 0.72) 48%, rgba(241, 245, 251, 0.42) 100%)",
+              }}
+            />
+          </div>
+
+          <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-300/60 pb-5">
             <div className="space-y-2 max-w-2xl">
-              <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C30A0F]">
-                <Building2 className="w-4 h-4" />
-                <span>16 Core Sectors Covered</span>
+              <div className="inline-flex items-center gap-2 text-xs font-heading font-bold uppercase tracking-wider text-[#1E293B]">
+                <Building2 className="w-4 h-4 text-[#C30A0F]" />
+                <span>Sectors Covered</span>
               </div>
               <h3 className="text-2xl sm:text-3xl font-heading font-extrabold text-[#111827] tracking-tight">
                 All Sectors We Engineer AI Solutions For
@@ -266,7 +288,7 @@ export const AboutSection: React.FC = () => {
             </a>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {sectors.map((sector, idx) => {
               const Icon = sector.icon;
               return (
