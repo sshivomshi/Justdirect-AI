@@ -77,81 +77,113 @@ export const AboutSection: React.FC = () => {
       name: "FinTech & Banking",
       focus: "Fraud detection, risk scoring, KYC automation & financial compliance AI",
       icon: Landmark,
+      image: "/images/division-strategy.jpg",
+      imgOpacity: "opacity-30 group-hover:opacity-45",
     },
     {
       name: "Healthcare & MedTech",
       focus: "Clinical intake agents, medical RAG knowledge bases & patient workflows",
       icon: HeartPulse,
+      image: "/images/division-ai.jpg",
+      imgOpacity: "opacity-28 group-hover:opacity-42",
     },
     {
       name: "E-Commerce & Retail",
       focus: "Visual product search, dynamic pricing, personalization & demand forecasting",
       icon: ShoppingBag,
+      image: "/images/sector-ecommerce.jpg",
+      imgOpacity: "opacity-65 group-hover:opacity-85",
     },
     {
       name: "SaaS & Enterprise Tech",
       focus: "Embedded AI copilots, multi-tenant APIs & scalable web applications",
       icon: Code2,
+      image: "/images/sector-saas.jpg",
+      imgOpacity: "opacity-65 group-hover:opacity-85",
     },
     {
       name: "Logistics & Supply Chain",
       focus: "Route optimization, warehouse telemetry, fleet tracking & ERP automation",
       icon: Truck,
+      image: "/images/sector-logistics.jpg",
+      imgOpacity: "opacity-65 group-hover:opacity-85",
     },
     {
       name: "Real Estate & PropTech",
       focus: "Smart lead qualification, lease parsing & automated property valuation",
       icon: Home,
+      image: "/images/sector-realestate.jpg",
+      imgOpacity: "opacity-65 group-hover:opacity-85",
     },
     {
       name: "EdTech & Training",
       focus: "Adaptive tutoring assistants, automated grading & learning personalization",
       icon: GraduationCap,
+      image: "/images/sector-edtech.jpg",
+      imgOpacity: "opacity-65 group-hover:opacity-85",
     },
     {
       name: "Manufacturing & IoT",
       focus: "Predictive maintenance, computer-vision QA inspection & digital twins",
       icon: Factory,
+      image: "/images/sector-manufacturing.jpg",
+      imgOpacity: "opacity-65 group-hover:opacity-85",
     },
     {
       name: "Legal & Compliance",
       focus: "Contract intelligence, clause extraction, policy search & audit workflows",
       icon: Scale,
+      image: "/images/sector-legal.jpg",
+      imgOpacity: "opacity-65 group-hover:opacity-85",
     },
     {
       name: "Insurance & InsurTech",
       focus: "Claims triage automation, underwriting copilots & document extraction",
       icon: Umbrella,
+      image: "/images/sector-insurance.jpg",
+      imgOpacity: "opacity-65 group-hover:opacity-85",
     },
     {
       name: "Media & Entertainment",
       focus: "Generative content workflows, audience analytics & moderation systems",
       icon: Clapperboard,
+      image: "/images/sector-media.jpg",
+      imgOpacity: "opacity-65 group-hover:opacity-85",
     },
     {
       name: "Travel & Hospitality",
       focus: "Multilingual booking concierges, dynamic pricing & itinerary automation",
       icon: Plane,
+      image: "/images/sectors-bg.jpg",
+      imgOpacity: "opacity-55 group-hover:opacity-75",
     },
     {
       name: "Energy & Climate",
       focus: "Grid load forecasting, sensor anomaly alerts & sustainability reporting",
       icon: Zap,
+      image: "/images/sector-energy.jpg",
+      imgOpacity: "opacity-65 group-hover:opacity-85",
     },
     {
       name: "Telecom & Customer Ops",
       focus: "Omnichannel voice/chat support automation, churn signals & NOC triage",
       icon: Radio,
+      image: "/images/sector-telecom.jpg",
+      imgOpacity: "opacity-65 group-hover:opacity-85",
     },
     {
       name: "Cybersecurity & Risk",
       focus: "Threat log correlation, automated incident response & anomaly detection",
       icon: Lock,
+      image: "/images/sector-cybersecurity.jpg",
+      imgOpacity: "opacity-65 group-hover:opacity-85",
     },
     {
       name: "Marketing & Growth",
       focus: "AI ad creatives, multi-channel attribution, lead scoring & programmatic SEO",
       icon: TrendingUp,
+      image: "/images/division-marketing.jpg",
+      imgOpacity: "opacity-28 group-hover:opacity-42",
     },
   ];
 
@@ -303,8 +335,25 @@ export const AboutSection: React.FC = () => {
                     () => scrollToSection("contact", '#contact input[type="text"]'),
                     `Explore AI solutions for ${sector.name}`
                   )}
-                  className="theme-card group p-4 cursor-pointer flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-[#C30A0F]/40"
+                  className="theme-card group relative overflow-hidden p-4 cursor-pointer flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-[#C30A0F]/40"
                 >
+                  {/* Subtle Sector Background Image */}
+                  <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+                    <Image
+                      src={sector.image}
+                      alt=""
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      className={`object-cover object-right transition-all duration-500 group-hover:scale-105 ${sector.imgOpacity}`}
+                    />
+                    <div
+                      className="absolute inset-0"
+                      style={{
+                        background:
+                          "linear-gradient(110deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.78) 46%, rgba(255,255,255,0.34) 100%)",
+                      }}
+                    />
+                  </div>
                   <div className="space-y-2.5 relative z-10">
                     <div className="flex items-center justify-between">
                       <div className="w-9 h-9 rounded-lg theme-icon-badge theme-icon-badge-hover group-hover:scale-105 flex items-center justify-center transition-all duration-200">
