@@ -143,7 +143,7 @@ export const Hero: React.FC = () => {
             <h1 className="text-4xl sm:text-5xl xl:text-[3.55rem] font-heading font-extrabold text-[#111827] leading-[1.08] tracking-tight">
               Smart Solutions <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#C30A0F] via-[#DC2626] to-[#9E060A]">
-                Powered by Autonomous AI
+                Powered by Autonomous&nbsp;AI
               </span>
             </h1>
 
