@@ -209,17 +209,6 @@ export const AboutSection: React.FC = () => {
               AI as an add-on gimmick, we architect enterprise systems where
               intelligence and software reliability are fundamentally unified.
             </p>
-
-            {/* Quote Pill */}
-            <div className="p-4 rounded-xl bg-white border border-gray-200 hover:border-[#0A0A0A] border-l-4 border-l-[#C30A0F] shadow-xs transition-colors">
-              <div className="text-xs font-mono font-bold text-[#C30A0F] uppercase tracking-wider">
-                Our Guiding Mandate
-              </div>
-              <div className="text-sm font-semibold text-[#111827] mt-1 italic">
-                &ldquo;Direct Intelligence Automation — engineering robust software
-                that unlocks boundless human possibility.&rdquo;
-              </div>
-            </div>
           </div>
 
           {/* Right Column: 6 Engineering Pillars */}
