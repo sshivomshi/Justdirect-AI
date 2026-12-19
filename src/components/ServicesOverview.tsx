@@ -329,8 +329,8 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
             End-to-End Digital Engineering & AI Solutions
           </h2>
           <p className="text-base sm:text-lg text-bodyText leading-relaxed">
-            Serving 12+ high-impact sectors—from FinTech, Healthcare, and SaaS
-            to Logistics, Manufacturing, and Retail—we deliver end-to-end AI
+            Serving 16+ high-impact sectors—from FinTech, Healthcare, and SaaS
+            to Logistics, Manufacturing, and Energy—we deliver end-to-end AI
             solutions from architecture blueprint to cloud launch and ongoing
             optimization.
           </p>
@@ -345,9 +345,13 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
               "EdTech",
               "Manufacturing",
               "LegalTech",
-              "Energy",
+              "Insurance",
+              "Media & Gaming",
               "Hospitality",
-              "Media & Growth",
+              "Energy",
+              "Telecom",
+              "Cybersecurity",
+              "Marketing",
             ].map((sector) => (
               <a
                 key={sector}
