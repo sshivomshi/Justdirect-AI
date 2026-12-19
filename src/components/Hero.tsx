@@ -120,7 +120,7 @@ export const Hero: React.FC = () => {
   };
 
   return (
-    <section className="theme-section relative pt-[88px] pb-8 sm:pt-[96px] sm:pb-10 lg:pt-[96px] lg:pb-10 overflow-hidden bg-transparent">
+    <section className="theme-section relative lg:min-h-[min(78vh,630px)] pt-[88px] pb-14 sm:pt-[96px] sm:pb-16 lg:pt-[96px] lg:pb-20 overflow-hidden bg-transparent">
       {/* Matching Subtle Cherry Ambient Bloom */}
       <div
         className="absolute inset-0 pointer-events-none"

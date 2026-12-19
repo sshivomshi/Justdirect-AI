@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { CorePhilosophy } from "@/components/CorePhilosophy";
+import { TransitionBoxesMarquee } from "@/components/TransitionBoxesMarquee";
 import { TechMarqueeBanner } from "@/components/TechMarqueeBanner";
 import { ServicesOverview } from "@/components/ServicesOverview";
 import { DevelopmentProcess } from "@/components/DevelopmentProcess";
@@ -98,8 +99,9 @@ export default function HomePage() {
 
         <SectionBlendBridge variant="cherry-to-blue" />
 
-        {/* 2. CORE PHILOSOPHY + TOP MARQUEE — Light Slate-Blue */}
+        {/* 2. MOVING CAPABILITY BOXES + CORE PHILOSOPHY + TOP MARQUEE — Light Slate-Blue */}
         <div className="w-full relative" style={{ background: PHILOSOPHY_BLUE_BG }}>
+          <TransitionBoxesMarquee />
           <CorePhilosophy />
 
           {/* Diagonal Ribbon Divider: bridges Light Slate-Blue above into Soft Cherry below */}
