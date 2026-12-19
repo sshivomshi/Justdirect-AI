@@ -120,7 +120,7 @@ export const Hero: React.FC = () => {
   };
 
   return (
-    <section className="theme-section relative pt-[88px] pb-8 sm:pt-[92px] sm:pb-10 lg:pt-[92px] lg:pb-10 overflow-hidden bg-transparent">
+    <section className="theme-section relative pt-[80px] pb-4 sm:pt-[84px] sm:pb-5 lg:pt-[84px] lg:pb-5 overflow-hidden bg-transparent">
       {/* Matching Subtle Cherry Ambient Bloom */}
       <div
         className="absolute inset-0 pointer-events-none"
@@ -137,10 +137,10 @@ export const Hero: React.FC = () => {
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-6 space-y-6 text-center lg:text-left flex flex-col items-center lg:items-start"
+            className="lg:col-span-6 space-y-4 text-center lg:text-left flex flex-col items-center lg:items-start"
           >
             {/* Main Headline */}
-            <h1 className="text-4xl sm:text-5xl xl:text-[3.55rem] font-heading font-extrabold text-[#111827] leading-[1.08] tracking-tight">
+            <h1 className="text-[2.15rem] sm:text-5xl lg:text-[2.85rem] xl:text-[3.15rem] font-heading font-extrabold text-[#111827] leading-[1.07] tracking-tight">
               Smart Solutions <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#C30A0F] via-[#DC2626] to-[#9E060A]">
                 Powered by Autonomous AI
@@ -154,10 +154,10 @@ export const Hero: React.FC = () => {
             </p>
 
             {/* CTA Buttons */}
-            <div className="pt-1 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 w-full sm:w-auto">
+            <div className="pt-0.5 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 w-full sm:w-auto">
               <a
                 href="#contact"
-                className="theme-btn-red w-full sm:w-auto px-8 py-4 text-sm group"
+                className="theme-btn-red w-full sm:w-auto px-7 py-3.5 text-sm group"
               >
                 <span>START A PROJECT</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -165,14 +165,14 @@ export const Hero: React.FC = () => {
 
               <a
                 href="#services-overview"
-                className="theme-btn-secondary w-full sm:w-auto px-8 py-4 group active:scale-95"
+                className="theme-btn-secondary w-full sm:w-auto px-7 py-3.5 group active:scale-95"
               >
                 <span>Explore Our Solutions</span>
               </a>
             </div>
 
             {/* Clean AI Performance & Reliability Proof Strip */}
-            <div className="pt-5 mt-1 border-t border-gray-200/80 grid grid-cols-3 gap-6 sm:gap-8 w-full max-w-md">
+            <div className="pt-3.5 mt-0.5 border-t border-gray-200/80 grid grid-cols-3 gap-6 sm:gap-8 w-full max-w-md">
               {HERO_METRICS.map((item) => (
                 <div key={item.label} className="text-center lg:text-left">
                   <div className="text-lg sm:text-xl font-heading font-extrabold text-[#111827] tracking-tight">
@@ -193,7 +193,7 @@ export const Hero: React.FC = () => {
             transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-6 flex items-center justify-center"
           >
-            <div style={{ perspective: 1100 }} className="w-full max-w-[480px] sm:max-w-[540px] lg:max-w-[580px]">
+            <div style={{ perspective: 1100 }} className="w-full max-w-[440px] sm:max-w-[500px] lg:max-w-[520px]">
               <motion.div
                 ref={stageRef}
                 role="button"
