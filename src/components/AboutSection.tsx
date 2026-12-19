@@ -187,9 +187,10 @@ export const AboutSection: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left Column: Mission Narrative & Story */}
           <div className="lg:col-span-6 space-y-6">
-            <div className="theme-pill">
-              <Sparkles className="w-3.5 h-3.5 text-[var(--color-emerald)]" />
-              <span>About JUSTDIRECT AI</span>
+            <div className="theme-pill !normal-case tracking-normal">
+              <span>
+                Inside justdirect<span className="text-[#C30A0F]">AI</span>
+              </span>
             </div>
 
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-extrabold text-forest tracking-tight leading-tight">
