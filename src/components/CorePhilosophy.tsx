@@ -191,7 +191,7 @@ export const CorePhilosophy: React.FC = () => {
               transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
               className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-[#C30A0F] via-[#DC2626] to-[#9E060A]"
             >
-              Businesses Forward.
+              Businesses Forward
             </motion.span>
           </h2>
 
