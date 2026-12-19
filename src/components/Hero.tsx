@@ -24,12 +24,6 @@ interface HeroSignalTrack {
   layer: number;
 }
 
-const HERO_METRICS = [
-  { value: "<10ms", label: "Neural Inference" },
-  { value: "99.99%", label: "Autonomous SLA" },
-  { value: "24/7", label: "Self-Healing Ops" },
-];
-
 // Coordinates calibrated precisely to /images/jd-logo-3d.jpg in 320x200 viewBox
 const HERO_SIGNAL_TRACKS: HeroSignalTrack[] = [
   // J frosted-glass crimson core light tube
@@ -120,7 +114,7 @@ export const Hero: React.FC = () => {
   };
 
   return (
-    <section className="theme-section relative pt-[88px] pb-8 sm:pt-[92px] sm:pb-10 lg:pt-[92px] lg:pb-10 overflow-hidden bg-transparent">
+    <section className="theme-section relative pt-[88px] pb-3 sm:pt-[92px] sm:pb-4 lg:pt-[92px] lg:pb-4 overflow-hidden bg-transparent">
       {/* Matching Subtle Cherry Ambient Bloom */}
       <div
         className="absolute inset-0 pointer-events-none"
@@ -169,20 +163,6 @@ export const Hero: React.FC = () => {
               >
                 <span>Explore Our Solutions</span>
               </a>
-            </div>
-
-            {/* Clean AI Performance & Reliability Proof Strip */}
-            <div className="pt-5 mt-1 border-t border-gray-200/80 grid grid-cols-3 gap-6 sm:gap-8 w-full max-w-md">
-              {HERO_METRICS.map((item) => (
-                <div key={item.label} className="text-center lg:text-left">
-                  <div className="text-lg sm:text-xl font-heading font-extrabold text-[#111827] tracking-tight">
-                    {item.value}
-                  </div>
-                  <div className="text-[11px] font-medium text-bodyText-muted mt-0.5">
-                    {item.label}
-                  </div>
-                </div>
-              ))}
             </div>
           </motion.div>
 
