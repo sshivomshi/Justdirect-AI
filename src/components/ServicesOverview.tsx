@@ -329,9 +329,9 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
             End-to-End Digital Engineering & AI Solutions
           </h2>
           <p className="text-base sm:text-lg text-bodyText leading-relaxed">
-            From strategic consulting to intelligent product development and
-            ongoing optimization, explore our complete range of enterprise
-            technology capabilities.
+            Serving 8+ high-impact sectors—from FinTech, Healthcare, and SaaS to
+            Logistics and E-Commerce—we deliver end-to-end AI solutions from
+            architecture blueprint to cloud launch and ongoing optimization.
           </p>
         </div>
 

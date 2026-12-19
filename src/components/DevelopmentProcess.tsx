@@ -112,7 +112,7 @@ export const DevelopmentProcess: React.FC = () => {
                           : "bg-white text-[#374151] border-2 border-gray-300 group-hover:border-[#111827] group-hover:text-[#111827]"
                       }`}
                     >
-                      {step.step}
+                      {idx + 1}
                     </motion.div>
                   </div>
 
@@ -162,7 +162,7 @@ export const DevelopmentProcess: React.FC = () => {
                     : "bg-white text-gray-600 border-gray-200 hover:border-[#111827]"
                 }`}
               >
-                <div className="text-[10px] font-mono opacity-80">{step.step}</div>
+                <div className="text-[10px] font-mono opacity-80">{idx + 1}</div>
                 <div className="text-xs font-bold truncate">{step.name}</div>
               </button>
             );
@@ -206,7 +206,7 @@ export const DevelopmentProcess: React.FC = () => {
                     </motion.div>
                     <div>
                       <span className="text-xs font-mono font-extrabold text-[#C30A0F] tracking-wide">
-                        PHASE {activeStep.step} OF 06
+                        PHASE {activeStepIdx + 1} OF {DEVELOPMENT_PROCESS.length}
                       </span>
                       <h3 className="text-2xl font-heading font-extrabold text-[#0B0F19]">
                         {activeStep.name}
@@ -278,7 +278,7 @@ export const DevelopmentProcess: React.FC = () => {
                   key={step.step}
                   type="button"
                   onClick={() => handleSelectStep(idx)}
-                  aria-label={`Go to phase ${step.step}: ${step.name}`}
+                  aria-label={`Go to phase ${idx + 1}: ${step.name}`}
                   className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
                     idx === activeStepIdx
                       ? "w-6 bg-[#C30A0F]"

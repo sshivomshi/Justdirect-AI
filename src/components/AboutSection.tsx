@@ -9,6 +9,9 @@ import {
   ShieldCheck,
   Target,
   RefreshCw,
+  Building2,
+  CheckCircle2,
+  ArrowRight,
 } from "lucide-react";
 import { getClickableCardProps, scrollToSection } from "@/lib/cardInteraction";
 
@@ -49,6 +52,40 @@ export const AboutSection: React.FC = () => {
       desc: "Active AgentOps telemetry, prompt caching, hallucination mitigation, and model fine-tuning loops.",
       icon: RefreshCw,
       target: "contact",
+    },
+  ];
+
+  const sectors = [
+    { name: "FinTech & Banking", focus: "Risk scoring, document AI & compliance automation" },
+    { name: "Healthcare & Life Sciences", focus: "Clinical intake agents, medical RAG & workflow tools" },
+    { name: "E-Commerce & Retail", focus: "Smart search, personalization & demand forecasting" },
+    { name: "SaaS & Enterprise Tech", focus: "Embedded AI copilots, multi-tenant APIs & web apps" },
+    { name: "Logistics & Supply Chain", focus: "Dispatch automation, ERP sync & live telemetry" },
+    { name: "Real Estate & PropTech", focus: "Lead qualification, lease parsing & valuation tools" },
+    { name: "EdTech & Training", focus: "Adaptive tutoring assistants & automated grading" },
+    { name: "Media & Digital Growth", focus: "Creative generation, campaign intelligence & SEO" },
+  ];
+
+  const deliverySteps = [
+    {
+      step: "1",
+      title: "Discovery & Architecture Blueprint",
+      detail: "We map workflows, data readiness, and ROI goals into a concrete system blueprint before development begins.",
+    },
+    {
+      step: "2",
+      title: "Iterative Sprint Engineering",
+      detail: "Dedicated AI and full-stack engineers ship weekly milestones with automated quality gates and live demos.",
+    },
+    {
+      step: "3",
+      title: "Cloud Integration & Launch",
+      detail: "Containerized CI/CD rollouts into your cloud VPC with role-based access control and zero operational disruption.",
+    },
+    {
+      step: "4",
+      title: "Continuous Ops & Optimization",
+      detail: "Post-launch telemetry, model evaluation, latency tuning, and ongoing cost optimization keep ROI compounding.",
     },
   ];
 
@@ -97,7 +134,41 @@ export const AboutSection: React.FC = () => {
           <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
             {pillars.map((pillar, idx) => {
               const Icon = pillar.icon;
-              return (
+              const sectors = [
+    { name: "FinTech & Banking", focus: "Risk scoring, document AI & compliance automation" },
+    { name: "Healthcare & Life Sciences", focus: "Clinical intake agents, medical RAG & workflow tools" },
+    { name: "E-Commerce & Retail", focus: "Smart search, personalization & demand forecasting" },
+    { name: "SaaS & Enterprise Tech", focus: "Embedded AI copilots, multi-tenant APIs & web apps" },
+    { name: "Logistics & Supply Chain", focus: "Dispatch automation, ERP sync & live telemetry" },
+    { name: "Real Estate & PropTech", focus: "Lead qualification, lease parsing & valuation tools" },
+    { name: "EdTech & Training", focus: "Adaptive tutoring assistants & automated grading" },
+    { name: "Media & Digital Growth", focus: "Creative generation, campaign intelligence & SEO" },
+  ];
+
+  const deliverySteps = [
+    {
+      step: "1",
+      title: "Discovery & Architecture Blueprint",
+      detail: "We map workflows, data readiness, and ROI goals into a concrete system blueprint before development begins.",
+    },
+    {
+      step: "2",
+      title: "Iterative Sprint Engineering",
+      detail: "Dedicated AI and full-stack engineers ship weekly milestones with automated quality gates and live demos.",
+    },
+    {
+      step: "3",
+      title: "Cloud Integration & Launch",
+      detail: "Containerized CI/CD rollouts into your cloud VPC with role-based access control and zero operational disruption.",
+    },
+    {
+      step: "4",
+      title: "Continuous Ops & Optimization",
+      detail: "Post-launch telemetry, model evaluation, latency tuning, and ongoing cost optimization keep ROI compounding.",
+    },
+  ];
+
+  return (
                 <motion.div
                   key={pillar.title}
                   initial={{ opacity: 0, y: 16 }}
@@ -121,6 +192,128 @@ export const AboutSection: React.FC = () => {
               );
             })}
           </div>
+        </div>
+
+        {/* Sectors We Cover & How We Deliver Solutions */}
+        <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          {/* Sectors Coverage Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.45 }}
+            className="lg:col-span-6 theme-card p-6 sm:p-7 flex flex-col justify-between"
+          >
+            <div className="space-y-4">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl theme-icon-badge flex items-center justify-center shrink-0">
+                    <Building2 className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#C30A0F]">
+                      8 Core Sectors Covered
+                    </div>
+                    <h3 className="text-lg font-heading font-extrabold text-[#111827]">
+                      Industries We Engineer Solutions For
+                    </h3>
+                  </div>
+                </div>
+              </div>
+
+              <p className="text-xs sm:text-sm text-bodyText leading-relaxed">
+                Our architecture adapts across regulated and high-velocity verticals, tailoring domain workflows, security boundaries, and AI models to each sector.
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                {sectors.map((sector) => (
+                  <div
+                    key={sector.name}
+                    className="p-3 rounded-xl bg-gray-50/90 border border-gray-200/90 hover:border-[#0A0A0A] hover:bg-white transition-colors"
+                  >
+                    <div className="text-xs font-bold text-[#111827]">{sector.name}</div>
+                    <div className="text-[11px] text-bodyText mt-0.5 leading-snug">
+                      {sector.focus}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-5 pt-4 border-t border-gray-100 flex items-center justify-between">
+              <span className="text-xs font-semibold text-[#374151]">
+                Custom vertical workflows supported
+              </span>
+              <a
+                href="#contact"
+                className="text-xs font-bold text-[#C30A0F] hover:text-[#9E060A] inline-flex items-center gap-1"
+              >
+                <span>Discuss Your Sector</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </motion.div>
+
+          {/* How We Deliver Solutions Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.45, delay: 0.1 }}
+            className="lg:col-span-6 theme-card p-6 sm:p-7 flex flex-col justify-between"
+          >
+            <div className="space-y-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl theme-icon-badge flex items-center justify-center shrink-0">
+                  <CheckCircle2 className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#C30A0F]">
+                    End-to-End Execution
+                  </div>
+                  <h3 className="text-lg font-heading font-extrabold text-[#111827]">
+                    How We Deliver Your Solution
+                  </h3>
+                </div>
+              </div>
+
+              <p className="text-xs sm:text-sm text-bodyText leading-relaxed">
+                From initial feasibility discovery to production deployment and post-launch AgentOps, every solution follows a predictable, milestone-driven delivery cadence.
+              </p>
+
+              <div className="space-y-2.5 pt-1">
+                {deliverySteps.map((item) => (
+                  <div
+                    key={item.step}
+                    className="p-3 rounded-xl bg-gray-50/90 border border-gray-200/90 hover:border-[#0A0A0A] hover:bg-white transition-colors flex items-start gap-3"
+                  >
+                    <span className="w-6 h-6 rounded-full bg-[#C30A0F] text-white text-xs font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">
+                      {item.step}
+                    </span>
+                    <div>
+                      <div className="text-xs font-bold text-[#111827]">{item.title}</div>
+                      <div className="text-[11px] text-bodyText mt-0.5 leading-snug">
+                        {item.detail}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-5 pt-4 border-t border-gray-100 flex items-center justify-between">
+              <span className="text-xs font-semibold text-[#374151]">
+                6-phase transparent engineering lifecycle
+              </span>
+              <a
+                href="#process"
+                className="text-xs font-bold text-[#C30A0F] hover:text-[#9E060A] inline-flex items-center gap-1"
+              >
+                <span>View Full Process</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>
