@@ -94,7 +94,7 @@ function SolutionSquareTrack({
 }) {
   return (
     <div
-      className="flex items-stretch gap-5 sm:gap-6 pr-5 sm:pr-6 shrink-0"
+      className="flex items-stretch gap-5 sm:gap-7 lg:gap-8 pr-5 sm:pr-7 lg:pr-8 shrink-0"
       aria-hidden={ariaHidden}
     >
       {SOLUTION_BOX_ITEMS.map((item) => (
@@ -103,41 +103,41 @@ function SolutionSquareTrack({
           type="button"
           tabIndex={ariaHidden ? -1 : 0}
           onClick={() => onSelectItem(item)}
-          className="group/box relative shrink-0 w-[210px] h-[210px] sm:w-[230px] sm:h-[230px] rounded-2xl bg-white/95 border border-gray-200/95 p-3 sm:p-3.5 shadow-[0_10px_28px_-10px_rgba(17,24,39,0.1)] hover:z-30 hover:scale-[1.08] hover:-translate-y-2.5 hover:border-[#0A0A0A] hover:shadow-[0_24px_44px_-12px_rgba(195,10,15,0.28),0_0_0_1px_#0A0A0A] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer flex flex-col justify-between text-left focus:outline-none focus:ring-2 focus:ring-[#C30A0F]/40"
+          className="group/box relative shrink-0 w-[280px] h-[280px] sm:w-[330px] sm:h-[330px] lg:w-[360px] lg:h-[360px] xl:w-[380px] xl:h-[380px] rounded-2xl bg-white/95 border border-gray-200/95 p-4 sm:p-5 shadow-[0_12px_32px_-12px_rgba(17,24,39,0.12)] hover:z-30 hover:scale-[1.045] hover:-translate-y-2.5 hover:border-[#0A0A0A] hover:shadow-[0_26px_48px_-12px_rgba(195,10,15,0.28),0_0_0_1px_#0A0A0A] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer flex flex-col justify-between text-left focus:outline-none focus:ring-2 focus:ring-[#C30A0F]/40"
         >
           {/* Floating Pop-Up Pill on Hover */}
           <div
-            className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 translate-y-1.5 scale-95 opacity-0 group-hover/box:opacity-100 group-hover/box:translate-y-0 group-hover/box:scale-100 transition-all duration-200 ease-out z-40 whitespace-nowrap rounded-lg bg-[#111827] text-white px-2.5 py-1 text-[11px] font-semibold shadow-xl border border-[#C30A0F]/50 flex items-center gap-1"
+            className="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 translate-y-1.5 scale-95 opacity-0 group-hover/box:opacity-100 group-hover/box:translate-y-0 group-hover/box:scale-100 transition-all duration-200 ease-out z-40 whitespace-nowrap rounded-lg bg-[#111827] text-white px-3 py-1.5 text-[11.5px] font-semibold shadow-xl border border-[#C30A0F]/50 flex items-center gap-1"
             aria-hidden="true"
           >
             <span>Explore Solution</span>
-            <ArrowUpRight className="w-3 h-3 text-[#EF4444]" />
+            <ArrowUpRight className="w-3.5 h-3.5 text-[#EF4444]" />
             <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 rotate-45 bg-[#111827] border-r border-b border-[#C30A0F]/50" />
           </div>
 
           {/* Top Artwork Header */}
-          <div className="relative w-full h-[106px] sm:h-[118px] rounded-xl overflow-hidden border border-gray-100 group-hover/box:border-[#0A0A0A]/20 bg-white shrink-0 transition-colors duration-200">
+          <div className="relative w-full h-[145px] sm:h-[175px] lg:h-[195px] xl:h-[210px] rounded-xl overflow-hidden border border-gray-100 group-hover/box:border-[#0A0A0A]/20 bg-white shrink-0 transition-colors duration-200">
             <Image
               src={item.image}
               alt={item.title}
               fill
-              sizes="(max-width: 640px) 210px, 230px"
+              sizes="(max-width: 640px) 280px, (max-width: 1024px) 330px, 380px"
               className="object-cover object-center group-hover/box:scale-105 transition-transform duration-500"
             />
           </div>
 
           {/* Bottom Content: Solution Category, Title & Short Summary */}
-          <div className="pt-2.5 space-y-1 w-full min-w-0">
-            <div className="flex items-center justify-between gap-1">
-              <span className="text-[9.5px] font-mono font-bold uppercase tracking-wider text-[#C30A0F] truncate">
+          <div className="pt-3 sm:pt-3.5 space-y-1.5 w-full min-w-0">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[10.5px] font-mono font-bold uppercase tracking-wider text-[#C30A0F] truncate">
                 {item.tag}
               </span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-gray-400 group-hover/box:text-[#C30A0F] group-hover/box:translate-x-0.5 group-hover/box:-translate-y-0.5 shrink-0 transition-all duration-200" />
+              <ArrowUpRight className="w-4 h-4 text-gray-400 group-hover/box:text-[#C30A0F] group-hover/box:translate-x-0.5 group-hover/box:-translate-y-0.5 shrink-0 transition-all duration-200" />
             </div>
-            <div className="text-[14.5px] sm:text-[15px] font-heading font-extrabold text-[#111827] group-hover/box:text-[#C30A0F] leading-tight truncate transition-colors duration-200">
+            <div className="text-[16px] sm:text-[18px] xl:text-[19px] font-heading font-extrabold text-[#111827] group-hover/box:text-[#C30A0F] leading-tight truncate transition-colors duration-200">
               {item.title}
             </div>
-            <p className="text-[11px] font-medium text-[#374151] leading-snug line-clamp-2">
+            <p className="text-[12px] sm:text-[13px] font-medium text-[#374151] leading-relaxed line-clamp-2">
               {item.description}
             </p>
           </div>
@@ -179,7 +179,10 @@ export const TransitionBoxesMarquee: React.FC<TransitionBoxesMarqueeProps> = ({
             "linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%)",
         }}
       >
-        <div className="animate-jd-marquee-rtl">
+        <div
+          className="animate-jd-marquee-rtl"
+          style={{ animationDuration: "52s" }}
+        >
           <SolutionSquareTrack onSelectItem={handleSelectItem} />
           <SolutionSquareTrack ariaHidden onSelectItem={handleSelectItem} />
         </div>
