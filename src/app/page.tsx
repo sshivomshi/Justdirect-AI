@@ -101,7 +101,7 @@ export default function HomePage() {
 
         {/* 2. MOVING CAPABILITY BOXES + CORE PHILOSOPHY + TOP MARQUEE — Light Slate-Blue */}
         <div className="w-full relative" style={{ background: PHILOSOPHY_BLUE_BG }}>
-          <TransitionBoxesMarquee />
+          <TransitionBoxesMarquee onSelectSubservice={handleSelectSubservice} />
           <CorePhilosophy />
 
           {/* Diagonal Ribbon Divider: bridges Light Slate-Blue above into Soft Cherry below */}
