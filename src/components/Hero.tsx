@@ -193,7 +193,7 @@ export const Hero: React.FC = () => {
             transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-6 flex items-center justify-center"
           >
-            <div style={{ perspective: 1100 }} className="w-full max-w-[480px] sm:max-w-[540px] lg:max-w-[580px]">
+            <div style={{ perspective: 1100 }} className="w-full max-w-[380px] sm:max-w-[430px] lg:max-w-[460px]">
               <motion.div
                 ref={stageRef}
                 role="button"
@@ -220,7 +220,7 @@ export const Hero: React.FC = () => {
                 {/* Video-Like Smooth Floating & Scaling Monogram Stage */}
                 <motion.div
                   animate={{
-                    scale: isHovered ? [1.14, 1.18, 1.14] : [1.1, 1.14, 1.1],
+                    scale: isHovered ? [1.06, 1.1, 1.06] : [1.0, 1.04, 1.0],
                     y: [0, -5, 0],
                   }}
                   transition={{
