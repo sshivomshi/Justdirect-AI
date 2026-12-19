@@ -56,14 +56,18 @@ export const AboutSection: React.FC = () => {
   ];
 
   const sectors = [
-    { name: "FinTech & Banking", focus: "Risk scoring, document AI & compliance automation" },
-    { name: "Healthcare & Life Sciences", focus: "Clinical intake agents, medical RAG & workflow tools" },
-    { name: "E-Commerce & Retail", focus: "Smart search, personalization & demand forecasting" },
-    { name: "SaaS & Enterprise Tech", focus: "Embedded AI copilots, multi-tenant APIs & web apps" },
-    { name: "Logistics & Supply Chain", focus: "Dispatch automation, ERP sync & live telemetry" },
-    { name: "Real Estate & PropTech", focus: "Lead qualification, lease parsing & valuation tools" },
-    { name: "EdTech & Training", focus: "Adaptive tutoring assistants & automated grading" },
-    { name: "Media & Digital Growth", focus: "Creative generation, campaign intelligence & SEO" },
+    { name: "FinTech & Banking", focus: "Risk scoring, document AI & compliance" },
+    { name: "Healthcare & MedTech", focus: "Clinical intake, medical RAG & workflows" },
+    { name: "E-Commerce & Retail", focus: "Smart search, personalization & forecasting" },
+    { name: "SaaS & Technology", focus: "Embedded copilots, APIs & web apps" },
+    { name: "Logistics & Supply Chain", focus: "Dispatch automation & ERP telemetry" },
+    { name: "Real Estate & PropTech", focus: "Lead qualification, lease AI & valuation" },
+    { name: "EdTech & Training", focus: "Adaptive tutoring & automated grading" },
+    { name: "Manufacturing & IoT", focus: "Predictive maintenance & QA vision" },
+    { name: "Legal & Compliance", focus: "Contract review, clause search & audit" },
+    { name: "Energy & Climate", focus: "Grid forecasting & asset monitoring" },
+    { name: "Travel & Hospitality", focus: "Concierge bots & dynamic pricing" },
+    { name: "Media & Digital Growth", focus: "Creative generation, ads & AI SEO" },
   ];
 
   const deliverySteps = [
@@ -134,41 +138,7 @@ export const AboutSection: React.FC = () => {
           <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
             {pillars.map((pillar, idx) => {
               const Icon = pillar.icon;
-              const sectors = [
-    { name: "FinTech & Banking", focus: "Risk scoring, document AI & compliance automation" },
-    { name: "Healthcare & Life Sciences", focus: "Clinical intake agents, medical RAG & workflow tools" },
-    { name: "E-Commerce & Retail", focus: "Smart search, personalization & demand forecasting" },
-    { name: "SaaS & Enterprise Tech", focus: "Embedded AI copilots, multi-tenant APIs & web apps" },
-    { name: "Logistics & Supply Chain", focus: "Dispatch automation, ERP sync & live telemetry" },
-    { name: "Real Estate & PropTech", focus: "Lead qualification, lease parsing & valuation tools" },
-    { name: "EdTech & Training", focus: "Adaptive tutoring assistants & automated grading" },
-    { name: "Media & Digital Growth", focus: "Creative generation, campaign intelligence & SEO" },
-  ];
-
-  const deliverySteps = [
-    {
-      step: "1",
-      title: "Discovery & Architecture Blueprint",
-      detail: "We map workflows, data readiness, and ROI goals into a concrete system blueprint before development begins.",
-    },
-    {
-      step: "2",
-      title: "Iterative Sprint Engineering",
-      detail: "Dedicated AI and full-stack engineers ship weekly milestones with automated quality gates and live demos.",
-    },
-    {
-      step: "3",
-      title: "Cloud Integration & Launch",
-      detail: "Containerized CI/CD rollouts into your cloud VPC with role-based access control and zero operational disruption.",
-    },
-    {
-      step: "4",
-      title: "Continuous Ops & Optimization",
-      detail: "Post-launch telemetry, model evaluation, latency tuning, and ongoing cost optimization keep ROI compounding.",
-    },
-  ];
-
-  return (
+              return (
                 <motion.div
                   key={pillar.title}
                   initial={{ opacity: 0, y: 16 }}
@@ -195,7 +165,7 @@ export const AboutSection: React.FC = () => {
         </div>
 
         {/* Sectors We Cover & How We Deliver Solutions */}
-        <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div id="about-sectors" className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch scroll-mt-24">
           {/* Sectors Coverage Card */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
@@ -212,7 +182,7 @@ export const AboutSection: React.FC = () => {
                   </div>
                   <div>
                     <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#C30A0F]">
-                      8 Core Sectors Covered
+                      12 Core Sectors Covered
                     </div>
                     <h3 className="text-lg font-heading font-extrabold text-[#111827]">
                       Industries We Engineer Solutions For
@@ -225,14 +195,18 @@ export const AboutSection: React.FC = () => {
                 Our architecture adapts across regulated and high-velocity verticals, tailoring domain workflows, security boundaries, and AI models to each sector.
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2.5 pt-1">
                 {sectors.map((sector) => (
                   <div
                     key={sector.name}
-                    className="p-3 rounded-xl bg-gray-50/90 border border-gray-200/90 hover:border-[#0A0A0A] hover:bg-white transition-colors"
+                    {...getClickableCardProps(
+                      () => scrollToSection("contact", '#contact input[type="text"]'),
+                      `Explore AI solutions for ${sector.name}`
+                    )}
+                    className="p-2.5 rounded-xl bg-gray-50/90 border border-gray-200/90 hover:border-[#0A0A0A] hover:bg-white hover:-translate-y-0.5 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#C30A0F]/40"
                   >
-                    <div className="text-xs font-bold text-[#111827]">{sector.name}</div>
-                    <div className="text-[11px] text-bodyText mt-0.5 leading-snug">
+                    <div className="text-[11.5px] font-bold text-[#111827] leading-snug">{sector.name}</div>
+                    <div className="text-[10.5px] text-bodyText mt-0.5 leading-snug">
                       {sector.focus}
                     </div>
                   </div>

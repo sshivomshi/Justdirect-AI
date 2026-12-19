@@ -329,10 +329,35 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
             End-to-End Digital Engineering & AI Solutions
           </h2>
           <p className="text-base sm:text-lg text-bodyText leading-relaxed">
-            Serving 8+ high-impact sectors—from FinTech, Healthcare, and SaaS to
-            Logistics and E-Commerce—we deliver end-to-end AI solutions from
-            architecture blueprint to cloud launch and ongoing optimization.
+            Serving 12+ high-impact sectors—from FinTech, Healthcare, and SaaS
+            to Logistics, Manufacturing, and Retail—we deliver end-to-end AI
+            solutions from architecture blueprint to cloud launch and ongoing
+            optimization.
           </p>
+          <div className="pt-2 flex flex-wrap items-center justify-center gap-2">
+            {[
+              "FinTech",
+              "Healthcare",
+              "E-Commerce",
+              "SaaS",
+              "Logistics",
+              "Real Estate",
+              "EdTech",
+              "Manufacturing",
+              "LegalTech",
+              "Energy",
+              "Hospitality",
+              "Media & Growth",
+            ].map((sector) => (
+              <a
+                key={sector}
+                href="#about-sectors"
+                className="text-[11.5px] font-semibold px-3 py-1 rounded-full bg-white/95 text-[#111827] border border-gray-200 hover:border-[#C30A0F] hover:text-[#C30A0F] shadow-xs transition-colors"
+              >
+                {sector}
+              </a>
+            ))}
+          </div>
         </div>
 
         {/* 6 Showcase Cards */}
