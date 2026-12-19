@@ -9,6 +9,7 @@ interface SolutionBoxItem {
   tag: string;
   title: string;
   description: string;
+  sectors: string;
   image: string;
   categoryId: string;
   subserviceId: string;
@@ -19,6 +20,7 @@ const SOLUTION_BOX_ITEMS: SolutionBoxItem[] = [
     tag: "AI Engineering",
     title: "Agentic AI Systems",
     description: "Autonomous multi-agent workflows & tool orchestration.",
+    sectors: "FinTech · Logistics · SaaS · Telecom",
     image: "/images/sol-agentic-ai.jpg",
     categoryId: "ai-development",
     subserviceId: "agentic-ai-development",
@@ -27,6 +29,7 @@ const SOLUTION_BOX_ITEMS: SolutionBoxItem[] = [
     tag: "Knowledge AI",
     title: "Enterprise RAG Search",
     description: "Grounded retrieval over enterprise docs with citations.",
+    sectors: "Healthcare · Legal · Banking · EdTech",
     image: "/images/sol-rag-search.jpg",
     categoryId: "ai-development",
     subserviceId: "rag-enterprise-knowledge",
@@ -35,6 +38,7 @@ const SOLUTION_BOX_ITEMS: SolutionBoxItem[] = [
     tag: "Conversational AI",
     title: "Custom AI Copilots",
     description: "Domain-tuned assistants & intelligent support bots.",
+    sectors: "SaaS · E-Commerce · Hospitality · EdTech",
     image: "/images/sol-ai-copilots.jpg",
     categoryId: "ai-development",
     subserviceId: "ai-chatbots-conversational",
@@ -43,6 +47,7 @@ const SOLUTION_BOX_ITEMS: SolutionBoxItem[] = [
     tag: "Real-Time Voice",
     title: "Voice AI Agents",
     description: "Sub-second conversational voice workflows & routing.",
+    sectors: "Telecom · Healthcare · Travel · Banking",
     image: "/images/sol-voice-ai.jpg",
     categoryId: "ai-development",
     subserviceId: "voice-ai-development",
@@ -51,6 +56,7 @@ const SOLUTION_BOX_ITEMS: SolutionBoxItem[] = [
     tag: "Digital Product",
     title: "SaaS & Web Platforms",
     description: "Scalable full-stack web, mobile & streaming apps.",
+    sectors: "SaaS · Real Estate · FinTech · Retail",
     image: "/images/sol-saas-platforms.jpg",
     categoryId: "digital-product",
     subserviceId: "saas-product-development",
@@ -59,6 +65,7 @@ const SOLUTION_BOX_ITEMS: SolutionBoxItem[] = [
     tag: "Cloud & DevOps",
     title: "Cloud & MLOps Scale",
     description: "Resilient Kubernetes pipelines & automated deployment.",
+    sectors: "Cybersecurity · Manufacturing · Energy",
     image: "/images/sol-cloud-mlops.jpg",
     categoryId: "data-cloud-devops",
     subserviceId: "mlops-llmops",
@@ -67,6 +74,7 @@ const SOLUTION_BOX_ITEMS: SolutionBoxItem[] = [
     tag: "AI Strategy",
     title: "AI Roadmaps & Audits",
     description: "Readiness assessments, ROI strategy & governance.",
+    sectors: "Insurance · Legal · Finance · Enterprise",
     image: "/images/sol-ai-strategy.jpg",
     categoryId: "ai-consulting",
     subserviceId: "ai-strategy-roadmap",
@@ -75,6 +83,7 @@ const SOLUTION_BOX_ITEMS: SolutionBoxItem[] = [
     tag: "Growth Solutions",
     title: "AI Growth & Marketing",
     description: "Automated ad creatives, lead gen & AI SEO.",
+    sectors: "E-Commerce · Media · Marketing · Retail",
     image: "/images/sol-ai-growth.jpg",
     categoryId: "ai-marketing-growth",
     subserviceId: "ai-marketing-automation",
@@ -116,7 +125,7 @@ function SolutionSquareTrack({
           </div>
 
           {/* Top Artwork Header */}
-          <div className="relative w-full h-[120px] sm:h-[130px] lg:h-[136px] xl:h-[142px] rounded-xl overflow-hidden border border-gray-100 group-hover/box:border-[#0A0A0A]/20 bg-white shrink-0 transition-colors duration-200">
+          <div className="relative w-full h-[104px] sm:h-[112px] lg:h-[116px] xl:h-[118px] rounded-xl overflow-hidden border border-gray-100 group-hover/box:border-[#0A0A0A]/20 bg-white shrink-0 transition-colors duration-200">
             <Image
               src={item.image}
               alt={item.title}
@@ -126,20 +135,25 @@ function SolutionSquareTrack({
             />
           </div>
 
-          {/* Bottom Content: Solution Category, Title & Short Summary */}
-          <div className="pt-2.5 space-y-1 w-full min-w-0">
+          {/* Bottom Content: Solution Category, Title, Summary & Covered Sectors */}
+          <div className="pt-2 space-y-1 w-full min-w-0">
             <div className="flex items-center justify-between gap-2">
               <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C30A0F] truncate">
                 {item.tag}
               </span>
               <ArrowUpRight className="w-3.5 h-3.5 text-gray-400 group-hover/box:text-[#C30A0F] group-hover/box:translate-x-0.5 group-hover/box:-translate-y-0.5 shrink-0 transition-all duration-200" />
             </div>
-            <div className="text-[15.5px] sm:text-[17px] xl:text-[18px] font-heading font-extrabold text-[#111827] group-hover/box:text-[#C30A0F] leading-tight truncate transition-colors duration-200">
+            <div className="text-[15.5px] sm:text-[17px] xl:text-[17.5px] font-heading font-extrabold text-[#111827] group-hover/box:text-[#C30A0F] leading-tight truncate transition-colors duration-200">
               {item.title}
             </div>
-            <p className="text-[11.5px] sm:text-[12px] font-medium text-[#374151] leading-snug line-clamp-2">
+            <p className="text-[11.5px] sm:text-[12px] font-medium text-[#374151] leading-snug line-clamp-1">
               {item.description}
             </p>
+            <div className="pt-0.5">
+              <span className="block truncate rounded-md bg-red-50/90 border border-red-100 px-2 py-0.5 text-[10.5px] font-semibold text-[#9E060A]">
+                Sectors: {item.sectors}
+              </span>
+            </div>
           </div>
         </button>
       ))}

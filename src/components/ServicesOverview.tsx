@@ -303,6 +303,15 @@ const DIVISION_VISUALS: Record<ServiceCategory["illustrationType"], DivisionVisu
   },
 };
 
+const CATEGORY_SECTORS: Record<string, string> = {
+  "ai-consulting": "FinTech · Insurance · Legal · Enterprise Tech",
+  "ai-development": "Healthcare · Banking · Logistics · Telecom",
+  "digital-product": "SaaS · PropTech · EdTech · E-Commerce",
+  "data-cloud-devops": "Cybersecurity · Manufacturing · Energy · Finance",
+  "ai-managed-services": "Enterprise SaaS · Healthcare · Retail · Telecom",
+  "ai-marketing-growth": "E-Commerce · Media · Hospitality · Retail",
+};
+
 export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
   onSelectCategoryModal,
 }) => {
@@ -510,6 +519,15 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
                       ))}
                     </div>
                   </div>
+
+                  {/* Sectors Covered in This Division */}
+                  {CATEGORY_SECTORS[cat.id] && (
+                    <div className="pt-1">
+                      <span className="inline-block w-full truncate rounded-lg bg-red-50/75 border border-red-100 px-2.5 py-1.5 text-[11px] font-semibold text-[#9E060A]">
+                        Sectors Covered: {CATEGORY_SECTORS[cat.id]}
+                      </span>
+                    </div>
+                  )}
                 </div>
 
                 {/* Card Footer: Explore Services CTA */}
