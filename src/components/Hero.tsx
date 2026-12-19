@@ -114,7 +114,7 @@ export const Hero: React.FC = () => {
   };
 
   return (
-    <section className="theme-section relative pt-[88px] pb-3 sm:pt-[92px] sm:pb-4 lg:pt-[92px] lg:pb-4 overflow-hidden bg-transparent">
+    <section className="theme-section relative pt-[88px] pb-6 sm:pt-[92px] sm:pb-8 lg:pt-[92px] lg:pb-8 overflow-hidden bg-transparent">
       {/* Matching Subtle Cherry Ambient Bloom */}
       <div
         className="absolute inset-0 pointer-events-none"
@@ -125,16 +125,16 @@ export const Hero: React.FC = () => {
         aria-hidden="true"
       />
       <div className="max-w-[1400px] w-full mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          {/* Left Column: Core Narrative, Action Buttons & AI Metrics */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-6 items-center">
+          {/* Left Column: Core Narrative & Action Buttons */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-6 space-y-6 text-center lg:text-left flex flex-col items-center lg:items-start"
+            className="lg:col-span-7 space-y-6 text-center lg:text-left flex flex-col items-center lg:items-start"
           >
             {/* Main Headline */}
-            <h1 className="text-4xl sm:text-5xl xl:text-[3.55rem] font-heading font-extrabold text-[#111827] leading-[1.08] tracking-tight">
+            <h1 className="text-[2.15rem] sm:text-5xl lg:text-[2.55rem] xl:text-[3.15rem] 2xl:text-[3.4rem] font-heading font-extrabold text-[#111827] leading-[1.08] tracking-tight">
               Smart Solutions <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#C30A0F] via-[#DC2626] to-[#9E060A]">
                 Powered by Autonomous&nbsp;AI
@@ -142,7 +142,7 @@ export const Hero: React.FC = () => {
             </h1>
 
             {/* Description */}
-            <p className="text-base sm:text-lg text-[var(--text-secondary)] max-w-xl leading-relaxed font-medium">
+            <p className="text-base sm:text-lg text-[var(--text-secondary)] max-w-2xl leading-relaxed font-medium">
               We design, build, and scale multi-agent AI platforms, modern web
               &amp; mobile products, and cloud infrastructure for high-growth teams.
             </p>
@@ -171,7 +171,7 @@ export const Hero: React.FC = () => {
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-6 flex items-center justify-center lg:justify-end"
+            className="lg:col-span-5 flex items-center justify-center lg:justify-start"
           >
             <div style={{ perspective: 1100 }} className="w-full max-w-[380px] sm:max-w-[430px] lg:max-w-[460px]">
               <motion.div
