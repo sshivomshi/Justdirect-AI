@@ -91,7 +91,13 @@ export default function HomePage() {
       {/* Sticky Navigation Bar */}
       <Navbar onSelectSubservice={handleSelectSubservice} />
 
-      <main className="flex-1 bg-transparent overflow-x-clip">
+      <main className="flex-1 relative bg-transparent overflow-x-clip">
+        {/* Continuous Light Grid & Theme Texture Overlay */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-[1] bg-theme-grid-light"
+        />
+
         {/* 1. HERO SECTION — Soft Cherry */}
         <div className="w-full relative" style={{ background: HERO_CHERRY_BG }}>
           <Hero />

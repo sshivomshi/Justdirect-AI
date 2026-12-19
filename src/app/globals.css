@@ -60,17 +60,33 @@ h1, h2, h3, h4, h5, h6 {
   background: var(--color-emerald);
 }
 
-/* Subtle Technical Circuit & Grid Backgrounds */
+/* Subtle Technical Circuit & Light Theme Grid Textures */
 .bg-tech-grid {
-  background-size: 48px 48px;
-  background-image: 
-    linear-gradient(to right, rgba(6, 63, 48, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(6, 63, 48, 0.03) 1px, transparent 1px);
+  background-size: 44px 44px;
+  background-image:
+    linear-gradient(to right, rgba(17, 24, 39, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 24, 39, 0.045) 1px, transparent 1px);
 }
 
 .bg-dot-matrix {
-  background-image: radial-gradient(rgba(7, 149, 104, 0.12) 1px, transparent 0);
+  background-image: radial-gradient(rgba(195, 10, 15, 0.14) 1px, transparent 0);
   background-size: 24px 24px;
+}
+
+.bg-theme-grid-light {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(195, 10, 15, 0.16) 1px, transparent 0),
+    linear-gradient(to right, rgba(17, 24, 39, 0.042) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 24, 39, 0.042) 1px, transparent 1px),
+    repeating-linear-gradient(
+      135deg,
+      rgba(195, 10, 15, 0.015) 0px,
+      rgba(195, 10, 15, 0.015) 1px,
+      transparent 1px,
+      transparent 14px
+    );
+  background-size: 44px 44px, 44px 44px, 44px 44px, auto;
+  background-position: 0 0, 0 0, 0 0, 0 0;
 }
 
 .gradient-green-radial {
