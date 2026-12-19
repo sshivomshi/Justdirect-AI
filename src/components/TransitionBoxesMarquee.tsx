@@ -1,26 +1,17 @@
 "use client";
 
 import React from "react";
-import {
-  Bot,
-  Database,
-  MessageSquareCode,
-  AudioLines,
-  Layers,
-  Cloud,
-  Compass,
-  Megaphone,
-  ArrowUpRight,
-} from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import { SERVICE_CATEGORIES, ServiceCategory, SubService } from "@/data/servicesData";
 
 interface SolutionBoxItem {
   tag: string;
   title: string;
   description: string;
+  image: string;
   categoryId: string;
   subserviceId: string;
-  icon: React.ReactNode;
 }
 
 const SOLUTION_BOX_ITEMS: SolutionBoxItem[] = [
@@ -28,65 +19,65 @@ const SOLUTION_BOX_ITEMS: SolutionBoxItem[] = [
     tag: "AI Engineering",
     title: "Agentic AI Systems",
     description: "Autonomous multi-agent workflows & tool orchestration.",
+    image: "/images/division-ai.jpg",
     categoryId: "ai-development",
     subserviceId: "agentic-ai-development",
-    icon: <Bot className="w-5 h-5" />,
   },
   {
     tag: "Knowledge AI",
     title: "Enterprise RAG Search",
     description: "Grounded retrieval over enterprise docs with citations.",
+    image: "/images/philosophy-autonomous.jpg",
     categoryId: "ai-development",
     subserviceId: "rag-enterprise-knowledge",
-    icon: <Database className="w-5 h-5" />,
   },
   {
     tag: "Conversational AI",
     title: "Custom AI Copilots",
     description: "Domain-tuned assistants & intelligent support bots.",
+    image: "/images/hero-ai-core.jpg",
     categoryId: "ai-development",
     subserviceId: "ai-chatbots-conversational",
-    icon: <MessageSquareCode className="w-5 h-5" />,
   },
   {
     tag: "Real-Time Voice",
     title: "Voice AI Agents",
     description: "Sub-second conversational voice workflows & routing.",
+    image: "/images/division-ops.jpg",
     categoryId: "ai-development",
     subserviceId: "voice-ai-development",
-    icon: <AudioLines className="w-5 h-5" />,
   },
   {
     tag: "Digital Product",
     title: "SaaS & Web Platforms",
     description: "Scalable full-stack web, mobile & streaming apps.",
+    image: "/images/division-product.jpg",
     categoryId: "digital-product",
     subserviceId: "saas-product-development",
-    icon: <Layers className="w-5 h-5" />,
   },
   {
     tag: "Cloud & DevOps",
     title: "Cloud & MLOps Scale",
     description: "Resilient Kubernetes pipelines & automated deployment.",
+    image: "/images/division-cloud.jpg",
     categoryId: "data-cloud-devops",
     subserviceId: "mlops-llmops",
-    icon: <Cloud className="w-5 h-5" />,
   },
   {
     tag: "AI Strategy",
     title: "AI Roadmaps & Audits",
     description: "Readiness assessments, ROI strategy & governance.",
+    image: "/images/division-strategy.jpg",
     categoryId: "ai-consulting",
     subserviceId: "ai-strategy-roadmap",
-    icon: <Compass className="w-5 h-5" />,
   },
   {
     tag: "Growth Solutions",
     title: "AI Growth & Marketing",
     description: "Automated ad creatives, lead gen & AI SEO.",
+    image: "/images/division-marketing.jpg",
     categoryId: "ai-marketing-growth",
     subserviceId: "ai-marketing-automation",
-    icon: <Megaphone className="w-5 h-5" />,
   },
 ];
 
@@ -112,7 +103,7 @@ function SolutionSquareTrack({
           type="button"
           tabIndex={ariaHidden ? -1 : 0}
           onClick={() => onSelectItem(item)}
-          className="group/box relative shrink-0 w-[180px] h-[180px] sm:w-[200px] sm:h-[200px] rounded-2xl bg-white/95 border border-gray-200/95 p-4 sm:p-5 shadow-[0_10px_28px_-10px_rgba(17,24,39,0.1)] hover:z-30 hover:scale-[1.08] hover:-translate-y-2.5 hover:border-[#0A0A0A] hover:shadow-[0_24px_44px_-12px_rgba(195,10,15,0.28),0_0_0_1px_#0A0A0A] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer flex flex-col justify-between text-left focus:outline-none focus:ring-2 focus:ring-[#C30A0F]/40"
+          className="group/box relative shrink-0 w-[210px] h-[210px] sm:w-[230px] sm:h-[230px] rounded-2xl bg-white/95 border border-gray-200/95 p-3 sm:p-3.5 shadow-[0_10px_28px_-10px_rgba(17,24,39,0.1)] hover:z-30 hover:scale-[1.08] hover:-translate-y-2.5 hover:border-[#0A0A0A] hover:shadow-[0_24px_44px_-12px_rgba(195,10,15,0.28),0_0_0_1px_#0A0A0A] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer flex flex-col justify-between text-left focus:outline-none focus:ring-2 focus:ring-[#C30A0F]/40"
         >
           {/* Floating Pop-Up Pill on Hover */}
           <div
@@ -124,23 +115,29 @@ function SolutionSquareTrack({
             <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 rotate-45 bg-[#111827] border-r border-b border-[#C30A0F]/50" />
           </div>
 
-          {/* Top Row: Icon Badge & Action Arrow */}
-          <div className="flex items-center justify-between w-full">
-            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-red-50 border border-red-200/80 text-[#C30A0F] group-hover/box:bg-[#C30A0F] group-hover/box:border-[#0A0A0A] group-hover/box:text-white flex items-center justify-center shrink-0 transition-colors duration-200">
-              {item.icon}
-            </div>
-            <ArrowUpRight className="w-4 h-4 text-gray-400 group-hover/box:text-[#C30A0F] group-hover/box:translate-x-0.5 group-hover/box:-translate-y-0.5 transition-all duration-200" />
+          {/* Top Artwork Header */}
+          <div className="relative w-full h-[106px] sm:h-[118px] rounded-xl overflow-hidden border border-gray-100 group-hover/box:border-[#0A0A0A]/20 bg-white shrink-0 transition-colors duration-200">
+            <Image
+              src={item.image}
+              alt={item.title}
+              fill
+              sizes="(max-width: 640px) 210px, 230px"
+              className="object-cover object-center group-hover/box:scale-105 transition-transform duration-500"
+            />
           </div>
 
           {/* Bottom Content: Solution Category, Title & Short Summary */}
-          <div className="space-y-1.5">
-            <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C30A0F]">
-              {item.tag}
+          <div className="pt-2.5 space-y-1 w-full min-w-0">
+            <div className="flex items-center justify-between gap-1">
+              <span className="text-[9.5px] font-mono font-bold uppercase tracking-wider text-[#C30A0F] truncate">
+                {item.tag}
+              </span>
+              <ArrowUpRight className="w-3.5 h-3.5 text-gray-400 group-hover/box:text-[#C30A0F] group-hover/box:translate-x-0.5 group-hover/box:-translate-y-0.5 shrink-0 transition-all duration-200" />
             </div>
-            <div className="text-[15px] sm:text-[16px] font-heading font-extrabold text-[#111827] group-hover/box:text-[#C30A0F] leading-snug transition-colors duration-200">
+            <div className="text-[14.5px] sm:text-[15px] font-heading font-extrabold text-[#111827] group-hover/box:text-[#C30A0F] leading-tight truncate transition-colors duration-200">
               {item.title}
             </div>
-            <p className="text-[12px] font-medium text-[#374151] leading-snug line-clamp-2">
+            <p className="text-[11px] font-medium text-[#374151] leading-snug line-clamp-2">
               {item.description}
             </p>
           </div>
