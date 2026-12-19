@@ -78,128 +78,128 @@ export const AboutSection: React.FC = () => {
       focus: "Fraud detection, risk scoring, KYC automation & financial compliance AI",
       icon: Landmark,
       image: "/images/division-strategy.jpg",
-      imgOpacity: "opacity-55 group-hover:opacity-75 saturate-[1.5] contrast-[1.08]",
-      tint: "linear-gradient(135deg, rgba(37,99,235,0.12) 0%, rgba(195,10,15,0.18) 100%)",
+      imgOpacity: "opacity-65 group-hover:opacity-85 saturate-[1.45] contrast-[1.08]",
+      tint: "linear-gradient(135deg, rgba(15,23,82,0.78) 0%, rgba(37,99,235,0.62) 100%)",
     },
     {
       name: "Healthcare & MedTech",
       focus: "Clinical intake agents, medical RAG knowledge bases & patient workflows",
       icon: HeartPulse,
       image: "/images/division-ai.jpg",
-      imgOpacity: "opacity-52 group-hover:opacity-72 saturate-[1.45] contrast-[1.06]",
-      tint: "linear-gradient(135deg, rgba(13,148,136,0.16) 0%, rgba(14,165,233,0.18) 100%)",
+      imgOpacity: "opacity-62 group-hover:opacity-82 saturate-[1.4] contrast-[1.08]",
+      tint: "linear-gradient(135deg, rgba(13,74,78,0.78) 0%, rgba(14,165,233,0.62) 100%)",
     },
     {
       name: "E-Commerce & Retail",
       focus: "Visual product search, dynamic pricing, personalization & demand forecasting",
       icon: ShoppingBag,
       image: "/images/sector-ecommerce.jpg",
-      imgOpacity: "opacity-90 group-hover:opacity-100 saturate-[1.8] contrast-[1.08]",
-      tint: "linear-gradient(135deg, rgba(99,102,241,0.12) 0%, rgba(225,29,72,0.16) 100%)",
+      imgOpacity: "opacity-85 group-hover:opacity-100 saturate-[1.7] contrast-[1.08]",
+      tint: "linear-gradient(135deg, rgba(110,14,38,0.76) 0%, rgba(225,29,72,0.60) 100%)",
     },
     {
       name: "SaaS & Enterprise Tech",
       focus: "Embedded AI copilots, multi-tenant APIs & scalable web applications",
       icon: Code2,
       image: "/images/sector-saas.jpg",
-      imgOpacity: "opacity-90 group-hover:opacity-100 saturate-[1.8] contrast-[1.08]",
-      tint: "linear-gradient(135deg, rgba(37,99,235,0.14) 0%, rgba(124,58,237,0.16) 100%)",
+      imgOpacity: "opacity-85 group-hover:opacity-100 saturate-[1.7] contrast-[1.08]",
+      tint: "linear-gradient(135deg, rgba(30,27,94,0.80) 0%, rgba(99,102,241,0.62) 100%)",
     },
     {
       name: "Logistics & Supply Chain",
       focus: "Route optimization, warehouse telemetry, fleet tracking & ERP automation",
       icon: Truck,
       image: "/images/sector-logistics.jpg",
-      imgOpacity: "opacity-90 group-hover:opacity-100 saturate-[1.8] contrast-[1.08]",
-      tint: "linear-gradient(135deg, rgba(245,158,11,0.14) 0%, rgba(37,99,235,0.16) 100%)",
+      imgOpacity: "opacity-85 group-hover:opacity-100 saturate-[1.7] contrast-[1.08]",
+      tint: "linear-gradient(135deg, rgba(120,53,15,0.76) 0%, rgba(217,119,6,0.58) 100%)",
     },
     {
       name: "Real Estate & PropTech",
       focus: "Smart lead qualification, lease parsing & automated property valuation",
       icon: Home,
       image: "/images/sector-realestate.jpg",
-      imgOpacity: "opacity-90 group-hover:opacity-100 saturate-[1.8] contrast-[1.08]",
-      tint: "linear-gradient(135deg, rgba(234,88,12,0.12) 0%, rgba(195,10,15,0.16) 100%)",
+      imgOpacity: "opacity-85 group-hover:opacity-100 saturate-[1.7] contrast-[1.08]",
+      tint: "linear-gradient(135deg, rgba(124,28,18,0.78) 0%, rgba(234,88,12,0.58) 100%)",
     },
     {
       name: "EdTech & Training",
       focus: "Adaptive tutoring assistants, automated grading & learning personalization",
       icon: GraduationCap,
       image: "/images/sector-edtech.jpg",
-      imgOpacity: "opacity-90 group-hover:opacity-100 saturate-[1.8] contrast-[1.08]",
-      tint: "linear-gradient(135deg, rgba(14,165,233,0.16) 0%, rgba(99,102,241,0.18) 100%)",
+      imgOpacity: "opacity-85 group-hover:opacity-100 saturate-[1.7] contrast-[1.08]",
+      tint: "linear-gradient(135deg, rgba(12,74,110,0.80) 0%, rgba(59,130,246,0.62) 100%)",
     },
     {
       name: "Manufacturing & IoT",
       focus: "Predictive maintenance, computer-vision QA inspection & digital twins",
       icon: Factory,
       image: "/images/sector-manufacturing.jpg",
-      imgOpacity: "opacity-90 group-hover:opacity-100 saturate-[1.8] contrast-[1.08]",
-      tint: "linear-gradient(135deg, rgba(59,130,246,0.14) 0%, rgba(195,10,15,0.16) 100%)",
+      imgOpacity: "opacity-85 group-hover:opacity-100 saturate-[1.7] contrast-[1.08]",
+      tint: "linear-gradient(135deg, rgba(15,41,66,0.80) 0%, rgba(37,99,235,0.60) 100%)",
     },
     {
       name: "Legal & Compliance",
       focus: "Contract intelligence, clause extraction, policy search & audit workflows",
       icon: Scale,
       image: "/images/sector-legal.jpg",
-      imgOpacity: "opacity-90 group-hover:opacity-100 saturate-[1.8] contrast-[1.08]",
-      tint: "linear-gradient(135deg, rgba(100,116,139,0.12) 0%, rgba(124,58,237,0.16) 100%)",
+      imgOpacity: "opacity-85 group-hover:opacity-100 saturate-[1.7] contrast-[1.08]",
+      tint: "linear-gradient(135deg, rgba(49,20,74,0.80) 0%, rgba(109,40,217,0.60) 100%)",
     },
     {
       name: "Insurance & InsurTech",
       focus: "Claims triage automation, underwriting copilots & document extraction",
       icon: Umbrella,
       image: "/images/sector-insurance.jpg",
-      imgOpacity: "opacity-90 group-hover:opacity-100 saturate-[1.8] contrast-[1.08]",
-      tint: "linear-gradient(135deg, rgba(37,99,235,0.14) 0%, rgba(6,182,212,0.16) 100%)",
+      imgOpacity: "opacity-85 group-hover:opacity-100 saturate-[1.7] contrast-[1.08]",
+      tint: "linear-gradient(135deg, rgba(12,54,92,0.80) 0%, rgba(6,182,212,0.58) 100%)",
     },
     {
       name: "Media & Entertainment",
       focus: "Generative content workflows, audience analytics & moderation systems",
       icon: Clapperboard,
       image: "/images/sector-media.jpg",
-      imgOpacity: "opacity-90 group-hover:opacity-100 saturate-[1.85] contrast-[1.08]",
-      tint: "linear-gradient(135deg, rgba(168,85,247,0.15) 0%, rgba(225,29,72,0.16) 100%)",
+      imgOpacity: "opacity-85 group-hover:opacity-100 saturate-[1.75] contrast-[1.08]",
+      tint: "linear-gradient(135deg, rgba(76,20,96,0.80) 0%, rgba(192,38,211,0.56) 100%)",
     },
     {
       name: "Travel & Hospitality",
       focus: "Multilingual booking concierges, dynamic pricing & itinerary automation",
       icon: Plane,
       image: "/images/sectors-bg.jpg",
-      imgOpacity: "opacity-85 group-hover:opacity-100 saturate-[1.7] contrast-[1.08]",
-      tint: "linear-gradient(135deg, rgba(14,165,233,0.15) 0%, rgba(244,63,94,0.15) 100%)",
+      imgOpacity: "opacity-80 group-hover:opacity-95 saturate-[1.6] contrast-[1.08]",
+      tint: "linear-gradient(135deg, rgba(12,74,110,0.76) 0%, rgba(244,63,94,0.56) 100%)",
     },
     {
       name: "Energy & Climate",
       focus: "Grid load forecasting, sensor anomaly alerts & sustainability reporting",
       icon: Zap,
       image: "/images/sector-energy.jpg",
-      imgOpacity: "opacity-90 group-hover:opacity-100 saturate-[1.85] contrast-[1.08]",
-      tint: "linear-gradient(135deg, rgba(16,185,129,0.16) 0%, rgba(14,165,233,0.16) 100%)",
+      imgOpacity: "opacity-85 group-hover:opacity-100 saturate-[1.75] contrast-[1.08]",
+      tint: "linear-gradient(135deg, rgba(6,78,59,0.80) 0%, rgba(16,185,129,0.58) 100%)",
     },
     {
       name: "Telecom & Customer Ops",
       focus: "Omnichannel voice/chat support automation, churn signals & NOC triage",
       icon: Radio,
       image: "/images/sector-telecom.jpg",
-      imgOpacity: "opacity-90 group-hover:opacity-100 saturate-[1.85] contrast-[1.08]",
-      tint: "linear-gradient(135deg, rgba(6,182,212,0.16) 0%, rgba(59,130,246,0.18) 100%)",
+      imgOpacity: "opacity-85 group-hover:opacity-100 saturate-[1.75] contrast-[1.08]",
+      tint: "linear-gradient(135deg, rgba(8,51,88,0.80) 0%, rgba(14,165,233,0.60) 100%)",
     },
     {
       name: "Cybersecurity & Risk",
       focus: "Threat log correlation, automated incident response & anomaly detection",
       icon: Lock,
       image: "/images/sector-cybersecurity.jpg",
-      imgOpacity: "opacity-90 group-hover:opacity-100 saturate-[1.85] contrast-[1.08]",
-      tint: "linear-gradient(135deg, rgba(30,64,175,0.16) 0%, rgba(195,10,15,0.18) 100%)",
+      imgOpacity: "opacity-85 group-hover:opacity-100 saturate-[1.75] contrast-[1.08]",
+      tint: "linear-gradient(135deg, rgba(15,23,52,0.84) 0%, rgba(195,10,15,0.60) 100%)",
     },
     {
       name: "Marketing & Growth",
       focus: "AI ad creatives, multi-channel attribution, lead scoring & programmatic SEO",
       icon: TrendingUp,
       image: "/images/division-marketing.jpg",
-      imgOpacity: "opacity-55 group-hover:opacity-75 saturate-[1.55] contrast-[1.08]",
-      tint: "linear-gradient(135deg, rgba(225,29,72,0.16) 0%, rgba(249,115,22,0.15) 100%)",
+      imgOpacity: "opacity-65 group-hover:opacity-85 saturate-[1.5] contrast-[1.08]",
+      tint: "linear-gradient(135deg, rgba(127,15,32,0.80) 0%, rgba(249,115,22,0.58) 100%)",
     },
   ];
 
@@ -351,9 +351,9 @@ export const AboutSection: React.FC = () => {
                     () => scrollToSection("contact", '#contact input[type="text"]'),
                     `Explore AI solutions for ${sector.name}`
                   )}
-                  className="theme-card group relative overflow-hidden p-4 cursor-pointer flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-[#C30A0F]/40"
+                  className="group relative overflow-hidden rounded-2xl border border-white/25 hover:border-white/55 p-4 cursor-pointer flex flex-col justify-between shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#C30A0F]/40"
                 >
-                  {/* Subtle Sector Background Image */}
+                  {/* Vibrant Sector Background Image + Deep Rich Tint */}
                   <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
                     <Image
                       src={sector.image}
@@ -363,28 +363,28 @@ export const AboutSection: React.FC = () => {
                       className={`object-cover object-right transition-all duration-500 group-hover:scale-105 ${sector.imgOpacity}`}
                     />
                     <div
-                      className="absolute inset-0"
+                      className="absolute inset-0 transition-opacity duration-300"
                       style={{ background: sector.tint }}
                     />
                     <div
                       className="absolute inset-0"
                       style={{
                         background:
-                          "linear-gradient(105deg, rgba(255,255,255,0.86) 0%, rgba(255,255,255,0.56) 48%, rgba(255,255,255,0.12) 100%)",
+                          "linear-gradient(110deg, rgba(15,23,42,0.38) 0%, rgba(15,23,42,0.14) 55%, rgba(15,23,42,0.02) 100%)",
                       }}
                     />
                   </div>
                   <div className="space-y-2.5 relative z-10">
                     <div className="flex items-center justify-between">
-                      <div className="w-9 h-9 rounded-lg theme-icon-badge theme-icon-badge-hover group-hover:scale-105 flex items-center justify-center transition-all duration-200">
+                      <div className="w-9 h-9 rounded-lg bg-white/20 backdrop-blur-sm border border-white/30 text-white group-hover:bg-white group-hover:text-[#111827] group-hover:scale-105 flex items-center justify-center transition-all duration-200">
                         <Icon className="w-4 h-4" />
                       </div>
-                      <ArrowRight className="w-3.5 h-3.5 text-gray-400 group-hover:text-[#C30A0F] group-hover:translate-x-0.5 transition-all" />
+                      <ArrowRight className="w-3.5 h-3.5 text-white/75 group-hover:text-white group-hover:translate-x-0.5 transition-all" />
                     </div>
-                    <h4 className="text-sm font-heading font-bold text-[#111827] group-hover:text-[#C30A0F] transition-colors">
+                    <h4 className="text-sm font-heading font-bold text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.22)] transition-colors">
                       {sector.name}
                     </h4>
-                    <p className="text-xs text-bodyText leading-relaxed">
+                    <p className="text-xs text-white/90 leading-relaxed drop-shadow-[0_1px_1px_rgba(0,0,0,0.18)]">
                       {sector.focus}
                     </p>
                   </div>
