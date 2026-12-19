@@ -58,7 +58,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
           <div className="bg-white px-6 py-5 border-b border-gray-200 flex items-center justify-between">
             <div className="flex items-center gap-3">
               <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md theme-icon-badge">
-                Division {category.number} • {category.title}
+                {category.title}
               </span>
             </div>
             <button

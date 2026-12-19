@@ -44,9 +44,6 @@ export const CategoryDetailModal: React.FC<CategoryDetailModalProps> = ({
           <div className="bg-white px-6 sm:px-8 py-5 border-b border-gray-200 flex items-start justify-between">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-mono font-extrabold px-2.5 py-0.5 rounded-md theme-icon-badge">
-                  Division {category.number}
-                </span>
                 <span className="text-xs font-bold uppercase tracking-wider text-[#C30A0F]">
                   Enterprise Solutions
                 </span>
