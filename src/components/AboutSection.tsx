@@ -4,12 +4,11 @@ import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import {
-  Sparkles,
-  Cpu,
-  Layers,
-  ShieldCheck,
-  Target,
-  RefreshCw,
+  Wand2,
+  Compass,
+  Boxes,
+  BadgeCheck,
+  Orbit,
   Building2,
   CheckCircle2,
   ArrowRight,
@@ -37,37 +36,43 @@ export const AboutSection: React.FC = () => {
     {
       title: "Innovation-Driven Engineering",
       desc: "Pushing boundaries with autonomous multi-agent graphs and multimodal neural pipelines.",
-      icon: Cpu,
+      icon: Zap,
+      badgeCls: "bg-gradient-to-br from-[#C30A0F] to-[#E11D48] shadow-[0_6px_16px_-4px_rgba(195,10,15,0.45)]",
       target: "services-overview",
     },
     {
       title: "AI-First Development",
       desc: "Integrating cognitive reasoning, semantic search, and intelligence at the core architectural level.",
-      icon: Sparkles,
+      icon: Wand2,
+      badgeCls: "bg-gradient-to-br from-[#4F46E5] to-[#7C3AED] shadow-[0_6px_16px_-4px_rgba(79,70,229,0.45)]",
       target: "services-overview",
     },
     {
       title: "Business-Focused Solutions",
       desc: "Prioritizing measurable operational efficiency, verifiable ROI, and strategic margin expansion.",
-      icon: Target,
+      icon: Compass,
+      badgeCls: "bg-gradient-to-br from-[#D97706] to-[#EA580C] shadow-[0_6px_16px_-4px_rgba(217,119,6,0.45)]",
       target: "engagement",
     },
     {
       title: "Scalable Architecture",
       desc: "Cloud-native microservices, isolated multi-tenant databases, and sub-second P99 response times.",
-      icon: Layers,
+      icon: Boxes,
+      badgeCls: "bg-gradient-to-br from-[#0284C7] to-[#2563EB] shadow-[0_6px_16px_-4px_rgba(37,99,235,0.45)]",
       target: "process",
     },
     {
       title: "Reliable Implementation",
       desc: "Strict automated testing, privacy-first boundaries, and zero-downtime blue/green rollouts.",
-      icon: ShieldCheck,
+      icon: BadgeCheck,
+      badgeCls: "bg-gradient-to-br from-[#059669] to-[#0D9488] shadow-[0_6px_16px_-4px_rgba(5,150,105,0.45)]",
       target: "process",
     },
     {
       title: "Continuous Improvement",
       desc: "Active AgentOps telemetry, prompt caching, hallucination mitigation, and model fine-tuning loops.",
-      icon: RefreshCw,
+      icon: Orbit,
+      badgeCls: "bg-gradient-to-br from-[#0F172A] to-[#C30A0F] shadow-[0_6px_16px_-4px_rgba(15,23,42,0.42)]",
       target: "contact",
     },
   ];
@@ -283,8 +288,10 @@ export const AboutSection: React.FC = () => {
                   {...getClickableCardProps(() => scrollToSection(pillar.target), pillar.title)}
                   className="theme-card group p-5 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#C30A0F]/40"
                 >
-                  <div className="w-10 h-10 rounded-xl theme-icon-badge theme-icon-badge-hover group-hover:scale-105 flex items-center justify-center mb-3 transition-all duration-300 relative z-10">
-                    <Icon className="w-5 h-5" />
+                  <div
+                    className={`w-11 h-11 rounded-full ${pillar.badgeCls} text-white ring-4 ring-white group-hover:scale-110 group-hover:-rotate-3 flex items-center justify-center mb-3.5 transition-all duration-300 relative z-10`}
+                  >
+                    <Icon className="w-5 h-5" strokeWidth={2} />
                   </div>
                   <h3 className="text-sm font-heading font-bold text-forest group-hover:text-[#C30A0F] mb-1.5 transition-colors relative z-10">
                     {pillar.title}
