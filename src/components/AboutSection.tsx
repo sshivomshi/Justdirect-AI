@@ -247,17 +247,24 @@ export const AboutSection: React.FC = () => {
             </h2>
 
             <p className="text-base sm:text-lg text-bodyText leading-relaxed">
-              Justdirect AI is an AI-first digital engineering company focused on
-              helping businesses modernize operations, build intelligent products,
-              and adopt emerging technologies.
+              JustdirectAI began with two friends who met in their first year of
+              college. A friendship became a shared, lasting dream: to build
+              something great through technology. With courage and belief in
+              their ideas, they decided to start an agency.
             </p>
 
             <p className="text-sm sm:text-base text-bodyText leading-relaxed">
-              By combining artificial intelligence with modern software
-              engineering, data infrastructure, and automation, we create
-              solutions designed around real business needs. Rather than treating
-              AI as an add-on gimmick, we architect enterprise systems where
-              intelligence and software reliability are fundamentally unified.
+              The journey brought lessons, challenges, and opportunities to
+              grow. Today, JustdirectAI helps businesses modernize operations,
+              build intelligent products, and adopt emerging technologies.
+            </p>
+
+            <p className="text-sm sm:text-base text-bodyText leading-relaxed">
+              But this is only the beginning. Their ambition is to grow
+              JustdirectAI into a global technology company, create
+              opportunities, solve real problems, and inspire others to take the
+              first step. They believe journeys begin with a clear vision,
+              effort, and the courage to create real impact with fresh ideas.
             </p>
           </div>
 
