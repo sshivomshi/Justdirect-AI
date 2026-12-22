@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
 @import "../styles/theme.css";
 
 @tailwind base;
@@ -7,8 +7,9 @@
 
 :root {
   --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-manrope: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sora: 'Sora', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-plus-jakarta: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-manrope: var(--font-inter);
+  --font-sora: var(--font-plus-jakarta);
 
   /* Mapped Brand Palette Hooked directly to Central Theme Variables */
   --color-forest: var(--color-deep-green);
@@ -25,7 +26,7 @@
 
 html {
   scroll-behavior: smooth;
-  font-family: var(--font-manrope), var(--font-inter), sans-serif;
+  font-family: var(--font-inter), sans-serif;
   color: var(--text-primary);
   background: #FFFFFF;
   -webkit-font-smoothing: antialiased;
@@ -40,9 +41,9 @@ body {
 
 /* Headings font */
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-sora), var(--font-manrope), sans-serif;
+  font-family: var(--font-plus-jakarta), var(--font-inter), sans-serif;
   color: var(--color-deep-green);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 /* Custom Scrollbar */

@@ -64,8 +64,8 @@ module.exports = {
         textPrimary: "var(--text-primary)",
       },
       fontFamily: {
-        sans: ["var(--font-manrope)", "var(--font-inter)", "sans-serif"],
-        heading: ["var(--font-sora)", "var(--font-manrope)", "sans-serif"],
+        sans: ["var(--font-inter)", "var(--font-plus-jakarta)", "sans-serif"],
+        heading: ["var(--font-plus-jakarta)", "var(--font-inter)", "sans-serif"],
       },
       borderRadius: {
         card: "var(--card-radius)",

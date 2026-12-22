@@ -18,7 +18,7 @@ export const TECH_CATEGORIES: TechCategory[] = [
   {
     id: "ai-llms",
     name: "AI & Large Language Models",
-    iconName: "BrainCircuit",
+    iconName: "Cpu",
     description: "Frontier multimodal foundation models and state-of-the-art agent orchestration frameworks.",
     items: [
       {
