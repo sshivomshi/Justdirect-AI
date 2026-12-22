@@ -77,16 +77,16 @@ export const AboutSection: React.FC = () => {
       name: "FinTech & Banking",
       focus: "Fraud detection, risk scoring, KYC automation & financial compliance AI",
       icon: Landmark,
-      image: "/images/division-strategy.jpg",
-      imgOpacity: "opacity-65 group-hover:opacity-85 saturate-[1.45] contrast-[1.08]",
+      image: "/images/sector-fintech.jpg",
+      imgOpacity: "opacity-85 group-hover:opacity-100 saturate-[1.7] contrast-[1.08]",
       tint: "linear-gradient(135deg, rgba(15,23,82,0.78) 0%, rgba(37,99,235,0.62) 100%)",
     },
     {
       name: "Healthcare & MedTech",
       focus: "Clinical intake agents, medical RAG knowledge bases & patient workflows",
       icon: HeartPulse,
-      image: "/images/division-ai.jpg",
-      imgOpacity: "opacity-62 group-hover:opacity-82 saturate-[1.4] contrast-[1.08]",
+      image: "/images/sector-healthcare.jpg",
+      imgOpacity: "opacity-85 group-hover:opacity-100 saturate-[1.7] contrast-[1.08]",
       tint: "linear-gradient(135deg, rgba(13,74,78,0.78) 0%, rgba(14,165,233,0.62) 100%)",
     },
     {
@@ -197,8 +197,8 @@ export const AboutSection: React.FC = () => {
       name: "Marketing & Growth",
       focus: "AI ad creatives, multi-channel attribution, lead scoring & programmatic SEO",
       icon: TrendingUp,
-      image: "/images/division-marketing.jpg",
-      imgOpacity: "opacity-65 group-hover:opacity-85 saturate-[1.5] contrast-[1.08]",
+      image: "/images/sector-marketing.jpg",
+      imgOpacity: "opacity-85 group-hover:opacity-100 saturate-[1.7] contrast-[1.08]",
       tint: "linear-gradient(135deg, rgba(127,15,32,0.80) 0%, rgba(249,115,22,0.58) 100%)",
     },
   ];
@@ -398,8 +398,8 @@ export const AboutSection: React.FC = () => {
         <div className="mt-12 space-y-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-gray-200/80 pb-5">
             <div className="space-y-2 max-w-2xl">
-              <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C30A0F]">
-                <CheckCircle2 className="w-4 h-4" />
+              <div className="inline-flex items-center gap-2 text-sm font-heading font-bold uppercase tracking-[0.08em] text-[#1E293B]">
+                <CheckCircle2 className="w-4 h-4 text-[#C30A0F]" />
                 <span>End-to-End Execution</span>
               </div>
               <h3 className="text-2xl sm:text-3xl font-heading font-extrabold text-[#111827] tracking-tight">
