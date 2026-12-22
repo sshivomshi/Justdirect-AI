@@ -2,9 +2,8 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles, CheckCircle2, ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { DEVELOPMENT_PROCESS } from "@/data/processData";
-import { PhaseStepIcon } from "./TechBrandIcon";
 import { getClickableCardProps, scrollToSection } from "@/lib/cardInteraction";
 
 const phaseSlideVariants = {
@@ -44,7 +43,6 @@ export const DevelopmentProcess: React.FC = () => {
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4 mb-10 md:mb-12">
           <div className="theme-pill">
-            <Sparkles className="w-3.5 h-3.5 text-[var(--color-emerald)]" />
             <span>Structured Methodology</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-extrabold text-forest tracking-tight">
@@ -196,18 +194,7 @@ export const DevelopmentProcess: React.FC = () => {
               >
                 <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-gray-100 pb-6 mb-6">
                   <div className="flex items-center gap-4">
-                    <motion.div
-                      initial={{ scale: 0.85, rotate: -6 }}
-                      animate={{ scale: 1, rotate: 0 }}
-                      transition={{ type: "spring", stiffness: 320, damping: 20 }}
-                      className="w-14 h-14 rounded-2xl theme-icon-badge flex items-center justify-center shrink-0"
-                    >
-                      <PhaseStepIcon step={activeStep.step} className="w-7 h-7" />
-                    </motion.div>
                     <div>
-                      <span className="text-xs font-mono font-extrabold text-[#C30A0F] tracking-wide">
-                        PHASE {activeStepIdx + 1} OF {DEVELOPMENT_PROCESS.length}
-                      </span>
                       <h3 className="text-2xl font-heading font-extrabold text-[#0B0F19]">
                         {activeStep.name}
                       </h3>
@@ -243,9 +230,8 @@ export const DevelopmentProcess: React.FC = () => {
                             () => scrollToSection("contact", '#contact input[type="text"]'),
                             `Inquire about ${del}`
                           )}
-                          className="group p-3 bg-white rounded-lg border border-gray-200 hover:border-[#C30A0F]/45 hover:bg-[#FFF9FA] hover:-translate-y-0.5 hover:shadow-sm transition-all duration-200 text-xs font-semibold text-[#111827] flex items-center gap-2 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#C30A0F]/40"
+                          className="group p-3 bg-white rounded-lg border border-gray-200 hover:border-[#C30A0F]/45 hover:bg-[#FFF9FA] hover:-translate-y-0.5 hover:shadow-sm transition-all duration-200 text-xs font-semibold text-[#111827] flex items-center justify-center text-center cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#C30A0F]/40"
                         >
-                          <CheckCircle2 className="w-4 h-4 text-[#C30A0F] group-hover:scale-110 transition-transform duration-200 shrink-0" />
                           <span>{del}</span>
                         </motion.div>
                       ))}
