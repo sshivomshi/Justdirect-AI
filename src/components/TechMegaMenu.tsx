@@ -24,11 +24,6 @@ export const TechMegaMenu: React.FC<TechMegaMenuProps> = ({
     TECH_CATEGORIES.find((cat) => cat.id === activeCategoryId) ||
     TECH_CATEGORIES[0];
 
-  const totalTechCount = TECH_CATEGORIES.reduce(
-    (sum, cat) => sum + cat.items.length,
-    0
-  );
-
   if (!isOpen) return null;
 
   return (
@@ -43,14 +38,10 @@ export const TechMegaMenu: React.FC<TechMegaMenuProps> = ({
         >
           <div className="bg-white rounded-3xl shadow-[0_24px_70px_rgba(10,10,10,0.16)] border border-gray-200 ring-1 ring-[#C30A0F]/10 overflow-hidden">
             {/* Top Bar */}
-            <div className="bg-[#FAF7F7] px-6 py-3 border-b border-gray-200 flex items-center justify-between text-xs">
-              <div className="flex items-center gap-2.5 text-[#0B0F19] font-bold">
-                <span className="w-2 h-2 rounded-full bg-[#C30A0F] animate-pulse" />
-                <span>Enterprise Technology Stack</span>
-                <span className="text-[#374151] font-medium hidden sm:inline">
-                  • {TECH_CATEGORIES.length} Core Ecosystems &amp; {totalTechCount} Production Tools
-                </span>
-              </div>
+            <div className="relative bg-[#FAF7F7] px-6 py-3.5 border-b border-gray-200 flex items-center justify-between md:justify-end text-xs">
+              <span className="md:absolute md:left-1/2 md:-translate-x-1/2 font-heading font-extrabold text-sm text-[#0B0F19] tracking-tight pointer-events-none">
+                Enterprise Technology Stack
+              </span>
               <div className="flex items-center gap-4">
                 <a
                   href="#contact"
