@@ -345,29 +345,29 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
           </p>
           <div className="pt-2 flex flex-wrap items-center justify-center gap-2">
             {[
-              "FinTech",
-              "Healthcare",
-              "E-Commerce",
-              "SaaS",
-              "Logistics",
-              "Real Estate",
-              "EdTech",
-              "Manufacturing",
-              "LegalTech",
-              "Insurance",
-              "Media & Gaming",
-              "Hospitality",
-              "Energy",
-              "Telecom",
-              "Cybersecurity",
-              "Marketing",
+              { name: "FinTech", cls: "bg-blue-50 text-blue-900 border-blue-200/90 hover:bg-blue-100 hover:border-blue-300" },
+              { name: "Healthcare", cls: "bg-teal-50 text-teal-900 border-teal-200/90 hover:bg-teal-100 hover:border-teal-300" },
+              { name: "E-Commerce", cls: "bg-rose-50 text-rose-900 border-rose-200/90 hover:bg-rose-100 hover:border-rose-300" },
+              { name: "SaaS", cls: "bg-indigo-50 text-indigo-900 border-indigo-200/90 hover:bg-indigo-100 hover:border-indigo-300" },
+              { name: "Logistics", cls: "bg-amber-50 text-amber-900 border-amber-200/90 hover:bg-amber-100 hover:border-amber-300" },
+              { name: "Real Estate", cls: "bg-orange-50 text-orange-900 border-orange-200/90 hover:bg-orange-100 hover:border-orange-300" },
+              { name: "EdTech", cls: "bg-sky-50 text-sky-900 border-sky-200/90 hover:bg-sky-100 hover:border-sky-300" },
+              { name: "Manufacturing", cls: "bg-slate-100 text-slate-900 border-slate-300/90 hover:bg-slate-200 hover:border-slate-400" },
+              { name: "LegalTech", cls: "bg-purple-50 text-purple-900 border-purple-200/90 hover:bg-purple-100 hover:border-purple-300" },
+              { name: "Insurance", cls: "bg-cyan-50 text-cyan-900 border-cyan-200/90 hover:bg-cyan-100 hover:border-cyan-300" },
+              { name: "Media & Gaming", cls: "bg-fuchsia-50 text-fuchsia-900 border-fuchsia-200/90 hover:bg-fuchsia-100 hover:border-fuchsia-300" },
+              { name: "Hospitality", cls: "bg-pink-50 text-pink-900 border-pink-200/90 hover:bg-pink-100 hover:border-pink-300" },
+              { name: "Energy", cls: "bg-emerald-50 text-emerald-900 border-emerald-200/90 hover:bg-emerald-100 hover:border-emerald-300" },
+              { name: "Telecom", cls: "bg-sky-50 text-blue-900 border-sky-200/90 hover:bg-sky-100 hover:border-sky-300" },
+              { name: "Cybersecurity", cls: "bg-red-50 text-red-900 border-red-200/90 hover:bg-red-100 hover:border-red-300" },
+              { name: "Marketing", cls: "bg-orange-50 text-amber-900 border-orange-200/90 hover:bg-orange-100 hover:border-orange-300" },
             ].map((sector) => (
               <a
-                key={sector}
+                key={sector.name}
                 href="#about-sectors"
-                className="text-[11.5px] font-semibold px-3 py-1 rounded-full bg-white/95 text-[#111827] border border-gray-200 hover:border-[#C30A0F] hover:text-[#C30A0F] shadow-xs transition-colors"
+                className={`text-[11.5px] font-semibold px-3 py-1 rounded-full border shadow-xs transition-all duration-200 hover:-translate-y-0.5 ${sector.cls}`}
               >
-                {sector}
+                {sector.name}
               </a>
             ))}
           </div>
