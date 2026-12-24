@@ -499,15 +499,8 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
                     </motion.div>
                   </div>
 
-                  {/* Service Header Info */}
-                  <div className="flex items-center justify-start pt-1">
-                    <span className="text-xs font-semibold text-[#C30A0F] bg-red-50 px-2.5 py-1 rounded-md border border-red-200 group-hover:border-[#0A0A0A] transition-colors">
-                      {cat.subservices.length} Specialized Offerings
-                    </span>
-                  </div>
-
                   {/* Category Title */}
-                  <h3 className="text-[20px] sm:text-[21px] font-heading font-extrabold text-[#0B0F19] group-hover:text-[#C30A0F] leading-snug transition-colors">
+                  <h3 className="text-[20px] sm:text-[21px] font-heading font-extrabold text-[#0B0F19] group-hover:text-[#C30A0F] leading-snug transition-colors pt-1">
                     {cat.title}
                   </h3>
 
