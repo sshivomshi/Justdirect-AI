@@ -6,6 +6,19 @@ import { ChevronRight, ArrowRight, X } from "lucide-react";
 import { SERVICE_CATEGORIES, ServiceCategory, SubService } from "@/data/servicesData";
 import { DynamicIcon } from "./DynamicIcon";
 
+const SUBSERVICE_ICON_COLORS = [
+  "bg-blue-50 text-blue-600 border border-blue-200/80 group-hover:bg-blue-600 group-hover:text-white group-hover:border-blue-600",
+  "bg-violet-50 text-violet-600 border border-violet-200/80 group-hover:bg-violet-600 group-hover:text-white group-hover:border-violet-600",
+  "bg-teal-50 text-teal-600 border border-teal-200/80 group-hover:bg-teal-600 group-hover:text-white group-hover:border-teal-600",
+  "bg-rose-50 text-rose-600 border border-rose-200/80 group-hover:bg-rose-600 group-hover:text-white group-hover:border-rose-600",
+  "bg-amber-50 text-amber-600 border border-amber-200/80 group-hover:bg-amber-500 group-hover:text-white group-hover:border-amber-500",
+  "bg-emerald-50 text-emerald-600 border border-emerald-200/80 group-hover:bg-emerald-600 group-hover:text-white group-hover:border-emerald-600",
+  "bg-indigo-50 text-indigo-600 border border-indigo-200/80 group-hover:bg-indigo-600 group-hover:text-white group-hover:border-indigo-600",
+  "bg-cyan-50 text-cyan-600 border border-cyan-200/80 group-hover:bg-cyan-600 group-hover:text-white group-hover:border-cyan-600",
+  "bg-fuchsia-50 text-fuchsia-600 border border-fuchsia-200/80 group-hover:bg-fuchsia-600 group-hover:text-white group-hover:border-fuchsia-600",
+  "bg-orange-50 text-orange-600 border border-orange-200/80 group-hover:bg-orange-500 group-hover:text-white group-hover:border-orange-500",
+];
+
 interface MegaMenuProps {
   isOpen: boolean;
   onClose: () => void;
@@ -136,7 +149,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({
 
                 {/* Subservices Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {activeCategory.subservices.map((subservice) => (
+                  {activeCategory.subservices.map((subservice, sIdx) => (
                     <div
                       key={subservice.id}
                       onClick={() => {
@@ -147,7 +160,11 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({
                       }}
                       className="group p-2.5 rounded-xl border border-gray-200 bg-white hover:border-[#0A0A0A] hover:shadow-sm transition-all cursor-pointer flex items-start gap-3"
                     >
-                      <div className="w-9 h-9 rounded-xl theme-icon-badge theme-icon-badge-hover flex items-center justify-center shrink-0 transition-all">
+                      <div
+                        className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-all duration-200 group-hover:scale-105 ${
+                          SUBSERVICE_ICON_COLORS[sIdx % SUBSERVICE_ICON_COLORS.length]
+                        }`}
+                      >
                         <DynamicIcon
                           name={subservice.iconName}
                           className="w-[18px] h-[18px]"
