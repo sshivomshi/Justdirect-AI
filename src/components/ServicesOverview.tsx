@@ -329,7 +329,7 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
 
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-3 mb-6 md:mb-8">
+        <div className="text-center max-w-4xl mx-auto space-y-3 mb-6 md:mb-8">
           <div className="theme-pill">
             <Sparkles className="w-3.5 h-3.5 text-[var(--color-emerald)]" />
             <span>Complete Technology Capabilities</span>
@@ -337,11 +337,8 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-extrabold text-forest tracking-tight">
             End-to-End Digital Engineering & AI Solutions
           </h2>
-          <p className="text-base sm:text-lg text-bodyText leading-relaxed">
-            Serving 16+ high-impact sectors—from FinTech, Healthcare, and SaaS
-            to Logistics, Manufacturing, and Energy—we deliver end-to-end AI
-            solutions from architecture blueprint to cloud launch and ongoing
-            optimization.
+          <p className="text-base sm:text-lg text-[#1E293B] font-semibold leading-relaxed max-w-3xl mx-auto">
+            Serving 16+ high-impact sectors, from FinTech, Healthcare, and SaaS to Logistics, Manufacturing, and Energy. We deliver end-to-end AI solutions from architecture blueprint to cloud launch and ongoing optimization.
           </p>
         </div>
 
