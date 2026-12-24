@@ -64,13 +64,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onSelectSubservice }) => {
             href="#"
             className="flex items-center gap-3 group focus:outline-none shrink-0"
           >
-            <div className="relative flex items-center h-8 sm:h-9 w-auto">
+            <div className="relative flex items-center h-6 sm:h-7 w-auto">
               <Image
                 src="/logo.png"
                 alt="JUSTDIRECT AI Logo"
-                width={180}
-                height={38}
-                className="h-8 sm:h-9 w-auto object-contain mix-blend-multiply transition-transform duration-200 group-hover:scale-[1.02]"
+                width={140}
+                height={28}
+                className="h-6 sm:h-7 w-auto object-contain mix-blend-multiply transition-transform duration-200 group-hover:scale-[1.02]"
                 priority
               />
             </div>

@@ -251,7 +251,7 @@ export const AboutSection: React.FC = () => {
               We Didn&apos;t Wait for the Future. We Started Building It.
             </h2>
 
-            <p className="text-base sm:text-lg text-bodyText leading-relaxed">
+            <p className="text-sm sm:text-base text-bodyText leading-relaxed">
               JustdirectAI began with two passionate technology enthusiasts who
               met during their first year of college. United by a shared vision
               and a strong passion for innovation, they dreamed of building
