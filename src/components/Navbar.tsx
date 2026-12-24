@@ -70,7 +70,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onSelectSubservice }) => {
                 alt="JUSTDIRECT AI Logo"
                 width={140}
                 height={28}
-                className="h-6 sm:h-7 w-auto object-contain mix-blend-multiply transition-transform duration-200 group-hover:scale-[1.02]"
+                className="h-6 sm:h-7 w-auto object-contain mix-blend-multiply origin-left transition-transform duration-300 ease-out group-hover:scale-125"
                 priority
               />
             </div>
