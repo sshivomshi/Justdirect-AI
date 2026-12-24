@@ -1,8 +1,8 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { SERVICE_CATEGORIES, ServiceCategory, SubService } from "@/data/servicesData";
 
 interface SolutionBoxItem {
@@ -164,6 +164,60 @@ function SolutionSquareTrack({
 export const TransitionBoxesMarquee: React.FC<TransitionBoxesMarqueeProps> = ({
   onSelectSubservice,
 }) => {
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+  const isPausedRef = useRef<boolean>(false);
+  const manualPauseUntilRef = useRef<number>(0);
+  const [isHovered, setIsHovered] = useState<boolean>(false);
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+
+    let rafId = 0;
+    let lastTime = performance.now();
+
+    const step = (now: number) => {
+      const dt = Math.min(now - lastTime, 50);
+      lastTime = now;
+
+      const halfWidth = el.scrollWidth / 2;
+      if (
+        !isPausedRef.current &&
+        now >= manualPauseUntilRef.current &&
+        halfWidth > 0
+      ) {
+        el.scrollLeft += dt * 0.05;
+        if (el.scrollLeft >= halfWidth) {
+          el.scrollLeft -= halfWidth;
+        }
+      }
+      rafId = requestAnimationFrame(step);
+    };
+
+    rafId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(rafId);
+  }, []);
+
+  const handleSwipe = (direction: "left" | "right") => {
+    const el = scrollRef.current;
+    if (!el) return;
+
+    const halfWidth = el.scrollWidth / 2;
+    const stepSize = el.clientWidth < 640 ? 310 : 412;
+
+    if (direction === "left" && el.scrollLeft < stepSize) {
+      el.scrollLeft += halfWidth;
+    } else if (direction === "right" && el.scrollLeft >= halfWidth) {
+      el.scrollLeft -= halfWidth;
+    }
+
+    manualPauseUntilRef.current = performance.now() + 2500;
+    el.scrollBy({
+      left: direction === "left" ? -stepSize : stepSize,
+      behavior: "smooth",
+    });
+  };
+
   const handleSelectItem = (item: SolutionBoxItem) => {
     const category = SERVICE_CATEGORIES.find((c) => c.id === item.categoryId);
     const subservice = category?.subservices.find((s) => s.id === item.subserviceId);
@@ -183,20 +237,50 @@ export const TransitionBoxesMarquee: React.FC<TransitionBoxesMarqueeProps> = ({
     <section
       aria-label="Solutions We Deliver Marquee"
       className="w-full relative z-20 pt-0 pb-1 sm:pb-2 -mt-6 overflow-x-clip bg-transparent"
+      onMouseEnter={() => {
+        isPausedRef.current = true;
+        setIsHovered(true);
+      }}
+      onMouseLeave={() => {
+        isPausedRef.current = false;
+        setIsHovered(false);
+      }}
     >
+      {/* Left Swipe Arrow */}
+      <button
+        type="button"
+        onClick={() => handleSwipe("left")}
+        aria-label="Previous solution card"
+        className={`absolute left-3 sm:left-5 top-[56%] -translate-y-1/2 z-40 w-9 h-9 rounded-full bg-white/95 border border-gray-200/95 shadow-md text-[#111827] hover:bg-[#C30A0F] hover:text-white hover:border-[#C30A0F] hover:scale-105 active:scale-95 transition-all duration-200 flex items-center justify-center cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#C30A0F]/40 ${
+          isHovered ? "opacity-100" : "opacity-85"
+        }`}
+      >
+        <ChevronLeft className="w-4 h-4" strokeWidth={2.4} />
+      </button>
+
+      {/* Right Swipe Arrow */}
+      <button
+        type="button"
+        onClick={() => handleSwipe("right")}
+        aria-label="Next solution card"
+        className={`absolute right-3 sm:right-5 top-[56%] -translate-y-1/2 z-40 w-9 h-9 rounded-full bg-white/95 border border-gray-200/95 shadow-md text-[#111827] hover:bg-[#C30A0F] hover:text-white hover:border-[#C30A0F] hover:scale-105 active:scale-95 transition-all duration-200 flex items-center justify-center cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#C30A0F]/40 ${
+          isHovered ? "opacity-100" : "opacity-85"
+        }`}
+      >
+        <ChevronRight className="w-4 h-4" strokeWidth={2.4} />
+      </button>
+
       <div
-        className="marquee-group w-full overflow-x-clip pt-11 pb-5"
+        ref={scrollRef}
+        className="w-full overflow-x-auto pt-11 pb-5 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
         style={{
           maskImage:
-            "linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%)",
+            "linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%)",
           WebkitMaskImage:
-            "linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%)",
+            "linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%)",
         }}
       >
-        <div
-          className="animate-jd-marquee-rtl"
-          style={{ animationDuration: "52s" }}
-        >
+        <div className="flex w-max items-stretch">
           <SolutionSquareTrack onSelectItem={handleSelectItem} />
           <SolutionSquareTrack ariaHidden onSelectItem={handleSelectItem} />
         </div>
