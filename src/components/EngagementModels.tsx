@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Sparkles, Check, ArrowRight } from "lucide-react";
+import { Check, ArrowRight } from "lucide-react";
 import { ENGAGEMENT_MODELS } from "@/data/engagementModels";
 import { DynamicIcon } from "./DynamicIcon";
 import { getClickableCardProps, scrollToSection } from "@/lib/cardInteraction";
@@ -13,10 +13,6 @@ export const EngagementModels: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4 mb-10 md:mb-12">
-          <div className="theme-pill">
-            <Sparkles className="w-3.5 h-3.5 text-[var(--color-emerald)]" />
-            <span>Collaboration Frameworks</span>
-          </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-extrabold text-forest tracking-tight">
             Flexible Ways to Work With Us.
           </h2>
