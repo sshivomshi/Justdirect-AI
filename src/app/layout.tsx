@@ -22,9 +22,9 @@ export const metadata: Metadata = {
   authors: [{ name: "Justdirect AI Team" }],
   icons: {
     icon: [
-      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/images/jd-logo-3d-cutout.png", type: "image/png" },
     ],
-    shortcut: "/favicon.svg",
+    shortcut: "/images/jd-logo-3d-cutout.png",
     apple: "/images/jd-logo-3d-cutout.png",
   },
   openGraph: {

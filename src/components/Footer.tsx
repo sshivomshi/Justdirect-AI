@@ -119,13 +119,13 @@ export const Footer: React.FC = () => {
               agent networks, scalable digital products, and high-throughput data platforms.
             </p>
 
-            {/* Platform-Colored Social Icons */}
-            <div className="flex items-center gap-3 pt-2">
+            {/* Uniform White-Box Platform-Colored Social Icons */}
+            <div className="flex items-center gap-2.5 pt-2">
               <a
                 href="https://linkedin.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-lg bg-[#0A66C2] hover:bg-[#0958A8] text-white flex items-center justify-center shadow-sm hover:-translate-y-0.5 transition-all"
+                className="w-8 h-8 rounded-lg bg-white hover:bg-gray-50 text-[#0A66C2] border border-gray-100 flex items-center justify-center shadow-sm hover:-translate-y-0.5 transition-all"
                 aria-label="LinkedIn"
               >
                 <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
@@ -136,10 +136,10 @@ export const Footer: React.FC = () => {
                 href="https://github.com/sshivomshi/Justdirect-AI"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-lg bg-[#24292F] hover:bg-[#1B1F23] text-white border border-white/25 flex items-center justify-center shadow-sm hover:-translate-y-0.5 transition-all"
+                className="w-8 h-8 rounded-lg bg-white hover:bg-gray-50 text-[#181717] border border-gray-100 flex items-center justify-center shadow-sm hover:-translate-y-0.5 transition-all"
                 aria-label="GitHub"
               >
-                <svg viewBox="0 0 24 24" className="w-[18px] h-[18px] fill-current" aria-hidden="true">
+                <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
                   <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.8c.85 0 1.7.11 2.5.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" />
                 </svg>
               </a>
@@ -147,10 +147,17 @@ export const Footer: React.FC = () => {
                 href="https://instagram.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-lg bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#515BD4] hover:brightness-110 text-white flex items-center justify-center shadow-sm hover:-translate-y-0.5 transition-all"
+                className="w-8 h-8 rounded-lg bg-white hover:bg-gray-50 border border-gray-100 flex items-center justify-center shadow-sm hover:-translate-y-0.5 transition-all"
                 aria-label="Instagram"
               >
-                <svg viewBox="0 0 24 24" className="w-[18px] h-[18px] fill-none stroke-current" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <svg viewBox="0 0 24 24" className="w-4 h-4 fill-none" stroke="url(#footer-ig-grad)" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="footer-ig-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+                      <stop offset="0%" stopColor="#F58529" />
+                      <stop offset="50%" stopColor="#DD2A7B" />
+                      <stop offset="100%" stopColor="#515BD4" />
+                    </linearGradient>
+                  </defs>
                   <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
                   <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                   <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
@@ -160,10 +167,10 @@ export const Footer: React.FC = () => {
                 href="https://slack.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-lg bg-white hover:bg-gray-50 flex items-center justify-center shadow-sm hover:-translate-y-0.5 transition-all"
+                className="w-8 h-8 rounded-lg bg-white hover:bg-gray-50 border border-gray-100 flex items-center justify-center shadow-sm hover:-translate-y-0.5 transition-all"
                 aria-label="Slack"
               >
-                <svg viewBox="0 0 24 24" className="w-[18px] h-[18px]" aria-hidden="true">
+                <svg viewBox="0 0 24 24" className="w-4 h-4" aria-hidden="true">
                   <path fill="#E01E5A" d="M6 15a2 2 0 1 1-2-2h2v2Zm1 0a2 2 0 0 1 4 0v5a2 2 0 1 1-4 0v-5Z" />
                   <path fill="#36C5F0" d="M9 6a2 2 0 1 1 2-2v2H9Zm0 1a2 2 0 0 1 0 4H4a2 2 0 1 1 0-4h5Z" />
                   <path fill="#2EB67D" d="M18 9a2 2 0 1 1 2 2h-2V9Zm-1 0a2 2 0 0 1-4 0V4a2 2 0 1 1 4 0v5Z" />
