@@ -252,24 +252,28 @@ export const AboutSection: React.FC = () => {
             </h2>
 
             <p className="text-base sm:text-lg text-bodyText leading-relaxed">
-              JustdirectAI began with two friends who met in their first year of
-              college. A friendship became a shared, lasting dream: to build
-              something great through technology. With courage and belief in
-              their ideas, they decided to start an agency.
+              JustdirectAI began with two passionate technology enthusiasts who
+              met during their first year of college. United by a shared vision
+              and a strong passion for innovation, they dreamed of building
+              something meaningful through technology. With courage,
+              determination, and belief in their ideas, they took their first
+              step towards entrepreneurship by starting their own agency.
             </p>
 
             <p className="text-sm sm:text-base text-bodyText leading-relaxed">
-              The journey brought lessons, challenges, and opportunities to
-              grow. Today, JustdirectAI helps businesses modernize operations,
-              build intelligent products, and adopt emerging technologies.
+              The journey brought valuable lessons, challenges, and
+              opportunities to grow. Today, JustdirectAI helps businesses
+              modernize operations, build intelligent products, and embrace
+              emerging technologies.
             </p>
 
             <p className="text-sm sm:text-base text-bodyText leading-relaxed">
-              But this is only the beginning. Their ambition is to grow
+              But this is only the beginning. Their ambition is to transform
               JustdirectAI into a global technology company, create
-              opportunities, solve real problems, and inspire others to take the
-              first step. They believe journeys begin with a clear vision,
-              effort, and the courage to create real impact with fresh ideas.
+              opportunities, solve real-world problems, and inspire aspiring
+              entrepreneurs to take their first step. They believe every great
+              journey begins with a clear vision, consistent effort, and the
+              courage to turn innovative ideas into meaningful impact.
             </p>
           </div>
 

@@ -75,7 +75,7 @@ export const Footer: React.FC = () => {
         {/* Top Pre-Footer Plain Text CTA Row */}
         <div className="pb-12 mb-14 border-b border-white/15 flex flex-col md:flex-row items-center justify-between gap-6 [text-shadow:0_1px_2px_rgba(0,0,0,0.85)]">
           <div className="space-y-2 text-center md:text-left">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-red-400">
+            <span className="text-sm font-heading font-bold uppercase tracking-[0.08em] text-red-400">
               Accelerate Your Enterprise Transformation
             </span>
             <h3 className="text-2xl sm:text-3xl font-heading font-extrabold text-white">
