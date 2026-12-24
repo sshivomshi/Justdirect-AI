@@ -200,9 +200,11 @@ export const CorePhilosophy: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.6, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-            className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed max-w-2xl mx-auto font-normal"
+            className="text-base sm:text-lg text-[#1E293B] leading-relaxed max-w-3xl mx-auto font-semibold"
           >
-            We engineer dependable, enterprise-grade AI built to perform at scale — combining autonomous multi-agent workflows with resilient cloud infrastructure.
+            We engineer dependable, enterprise-grade AI built to perform at scale —{" "}
+            <br className="hidden sm:block" />
+            combining autonomous multi-agent workflows with resilient cloud infrastructure.
           </motion.p>
         </div>
 
