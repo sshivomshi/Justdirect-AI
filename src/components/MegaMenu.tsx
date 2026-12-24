@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronRight, ArrowRight, X } from "lucide-react";
 import { SERVICE_CATEGORIES, ServiceCategory, SubService } from "@/data/servicesData";
@@ -174,26 +173,15 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({
             {/* RIGHT COLUMN: Subservices under selected category */}
             <div className="col-span-12 md:col-span-7 p-6 bg-white flex flex-col justify-between overflow-y-auto max-h-[540px]">
               <div>
-                {/* Header for Category with Colored Division Preview Image */}
+                {/* Header for Category */}
                 <div className="flex items-center justify-between pb-3 mb-4 border-b border-gray-200/80 gap-4">
-                  <div className="flex items-center gap-3.5 min-w-0">
-                    <div className="relative hidden sm:block w-24 h-16 rounded-xl overflow-hidden border border-gray-200/90 bg-gray-50 shadow-xs shrink-0">
-                      <Image
-                        src={(DIVISION_META[activeCategory.id] || DIVISION_META["ai-development"]).image}
-                        alt={activeCategory.title}
-                        fill
-                        sizes="96px"
-                        className="object-cover object-center"
-                      />
-                    </div>
-                    <div className="min-w-0">
-                      <h3 className="font-heading text-base font-extrabold text-[#0B0F19] tracking-tight mb-0.5 truncate">
-                        {activeCategory.title}
-                      </h3>
-                      <p className="text-xs font-medium text-[#1F2937] line-clamp-2 max-w-lg leading-relaxed">
-                        {activeCategory.fullDescription}
-                      </p>
-                    </div>
+                  <div className="min-w-0">
+                    <h3 className="font-heading text-base font-extrabold text-[#0B0F19] tracking-tight mb-0.5 truncate">
+                      {activeCategory.title}
+                    </h3>
+                    <p className="text-xs font-medium text-[#1F2937] line-clamp-2 max-w-lg leading-relaxed">
+                      {activeCategory.fullDescription}
+                    </p>
                   </div>
                   <span className="hidden sm:inline-flex text-[11px] font-bold px-2.5 py-1 rounded-md bg-[#FFF5F6] text-[#C30A0F] border border-[#FECACA] shrink-0">
                     {activeCategory.subservices.length} Solutions
