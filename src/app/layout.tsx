@@ -21,7 +21,11 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Justdirect AI Team" }],
   icons: {
-    icon: "/logo.png",
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    shortcut: "/favicon.svg",
+    apple: "/images/jd-logo-3d-cutout.png",
   },
   openGraph: {
     title: "JUSTDIRECT AI — Intelligence Engineered. Possibilities Unlocked.",
