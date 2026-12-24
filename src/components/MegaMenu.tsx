@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronRight, ArrowRight, Sparkles, X } from "lucide-react";
+import { ChevronRight, ArrowRight, X } from "lucide-react";
 import { SERVICE_CATEGORIES, ServiceCategory, SubService } from "@/data/servicesData";
 import { DynamicIcon } from "./DynamicIcon";
 
@@ -122,10 +122,9 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({
                 {/* Header for Category */}
                 <div className="flex items-center justify-between pb-3 mb-4 border-b border-gray-200/80 gap-3">
                   <div>
-                    <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#C30A0F] mb-1">
-                      <Sparkles className="w-3.5 h-3.5" />
-                      <span>{activeCategory.title}</span>
-                    </div>
+                    <h3 className="font-heading text-base font-extrabold text-[#0B0F19] tracking-tight mb-1">
+                      {activeCategory.title}
+                    </h3>
                     <p className="text-xs font-medium text-[#1F2937] line-clamp-2 max-w-lg leading-relaxed">
                       {activeCategory.fullDescription}
                     </p>

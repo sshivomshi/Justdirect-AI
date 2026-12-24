@@ -122,10 +122,9 @@ export const TechMegaMenu: React.FC<TechMegaMenuProps> = ({
                   {/* Category Header */}
                   <div className="flex items-center justify-between pb-3 mb-4 border-b border-gray-200/80 gap-3">
                     <div>
-                      <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#C30A0F] mb-1">
-                        <DynamicIcon name={activeCategory.iconName} className="w-4 h-4" strokeWidth={2.15} />
-                        <span>{activeCategory.name}</span>
-                      </div>
+                      <h3 className="font-heading text-base font-extrabold text-[#0B0F19] tracking-tight mb-1">
+                        {activeCategory.name}
+                      </h3>
                       <p className="text-xs font-medium text-[#1F2937] line-clamp-2 max-w-lg leading-relaxed">
                         {activeCategory.description}
                       </p>
