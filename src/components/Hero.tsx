@@ -111,6 +111,7 @@ export const Hero: React.FC = () => {
   const handleLogoClick = () => {
     setBurstCount((c) => c + 1);
     setActiveLayer((prev) => (prev + 1) % 3);
+    window.open(window.location.origin, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -178,7 +179,7 @@ export const Hero: React.FC = () => {
                 ref={stageRef}
                 role="button"
                 tabIndex={0}
-                aria-label="Justdirect AI combined JD 3D monogram — hover to tilt, click to pulse"
+                aria-label="Justdirect AI combined JD 3D monogram — hover to tilt, click to open in a new tab"
                 onMouseEnter={() => setIsHovered(true)}
                 onMouseMove={handlePointerMove}
                 onMouseLeave={handlePointerLeave}
