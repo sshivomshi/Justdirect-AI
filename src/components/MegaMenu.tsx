@@ -1,10 +1,53 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronRight, ArrowRight, X } from "lucide-react";
 import { SERVICE_CATEGORIES, ServiceCategory, SubService } from "@/data/servicesData";
 import { DynamicIcon } from "./DynamicIcon";
+
+const DIVISION_META: Record<
+  string,
+  { image: string; badgeInactive: string; badgeActive: string; activeRow: string }
+> = {
+  "ai-consulting": {
+    image: "/images/division-strategy.jpg",
+    badgeInactive: "bg-amber-50 text-amber-600 border border-amber-200/80 group-hover:bg-amber-500 group-hover:text-white group-hover:border-amber-500",
+    badgeActive: "bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-sm",
+    activeRow: "bg-amber-50/70 border border-amber-300/70",
+  },
+  "ai-development": {
+    image: "/images/division-ai.jpg",
+    badgeInactive: "bg-red-50 text-[#C30A0F] border border-red-200/80 group-hover:bg-[#C30A0F] group-hover:text-white group-hover:border-[#C30A0F]",
+    badgeActive: "bg-gradient-to-br from-[#C30A0F] to-rose-600 text-white shadow-sm",
+    activeRow: "bg-[#FFF5F6] border border-[#C30A0F]/40",
+  },
+  "digital-product": {
+    image: "/images/division-product.jpg",
+    badgeInactive: "bg-indigo-50 text-indigo-600 border border-indigo-200/80 group-hover:bg-indigo-600 group-hover:text-white group-hover:border-indigo-600",
+    badgeActive: "bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-sm",
+    activeRow: "bg-indigo-50/70 border border-indigo-300/70",
+  },
+  "data-cloud-devops": {
+    image: "/images/division-cloud.jpg",
+    badgeInactive: "bg-sky-50 text-sky-600 border border-sky-200/80 group-hover:bg-sky-600 group-hover:text-white group-hover:border-sky-600",
+    badgeActive: "bg-gradient-to-br from-sky-500 to-blue-600 text-white shadow-sm",
+    activeRow: "bg-sky-50/70 border border-sky-300/70",
+  },
+  "ai-managed-services": {
+    image: "/images/division-ops.jpg",
+    badgeInactive: "bg-emerald-50 text-emerald-600 border border-emerald-200/80 group-hover:bg-emerald-600 group-hover:text-white group-hover:border-emerald-600",
+    badgeActive: "bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-sm",
+    activeRow: "bg-emerald-50/70 border border-emerald-300/70",
+  },
+  "ai-marketing-growth": {
+    image: "/images/division-marketing.jpg",
+    badgeInactive: "bg-fuchsia-50 text-fuchsia-600 border border-fuchsia-200/80 group-hover:bg-fuchsia-600 group-hover:text-white group-hover:border-fuchsia-600",
+    badgeActive: "bg-gradient-to-br from-fuchsia-600 to-rose-500 text-white shadow-sm",
+    activeRow: "bg-fuchsia-50/70 border border-fuchsia-300/70",
+  },
+};
 
 const SUBSERVICE_ICON_COLORS = [
   "bg-blue-50 text-blue-600 border border-blue-200/80 group-hover:bg-blue-600 group-hover:text-white group-hover:border-blue-600",
@@ -85,6 +128,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({
               </div>
               {SERVICE_CATEGORIES.map((category) => {
                 const isActive = category.id === activeCategoryId;
+                const meta = DIVISION_META[category.id] || DIVISION_META["ai-development"];
                 return (
                   <button
                     key={category.id}
@@ -92,15 +136,13 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({
                     onClick={() => setActiveCategoryId(category.id)}
                     className={`w-full text-left p-3 rounded-xl transition-all flex items-start gap-3 group relative ${
                       isActive
-                        ? "bg-[#FFF5F6] text-[#0B0F19] shadow-xs border border-[#C30A0F]/40 font-semibold"
+                        ? `${meta.activeRow} text-[#0B0F19] shadow-xs font-semibold`
                         : "hover:bg-white text-[#1F2937] hover:text-[#0B0F19] border border-transparent hover:border-gray-200"
                     }`}
                   >
                     <div
-                      className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-all ${
-                        isActive
-                          ? "theme-icon-badge-active"
-                          : "theme-icon-badge theme-icon-badge-hover"
+                      className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-all duration-200 group-hover:scale-105 ${
+                        isActive ? meta.badgeActive : meta.badgeInactive
                       }`}
                     >
                       <DynamicIcon name={category.iconName} className="w-[18px] h-[18px]" strokeWidth={2.15} />
@@ -132,15 +174,26 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({
             {/* RIGHT COLUMN: Subservices under selected category */}
             <div className="col-span-12 md:col-span-7 p-6 bg-white flex flex-col justify-between overflow-y-auto max-h-[540px]">
               <div>
-                {/* Header for Category */}
-                <div className="flex items-center justify-between pb-3 mb-4 border-b border-gray-200/80 gap-3">
-                  <div>
-                    <h3 className="font-heading text-base font-extrabold text-[#0B0F19] tracking-tight mb-1">
-                      {activeCategory.title}
-                    </h3>
-                    <p className="text-xs font-medium text-[#1F2937] line-clamp-2 max-w-lg leading-relaxed">
-                      {activeCategory.fullDescription}
-                    </p>
+                {/* Header for Category with Colored Division Preview Image */}
+                <div className="flex items-center justify-between pb-3 mb-4 border-b border-gray-200/80 gap-4">
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <div className="relative hidden sm:block w-24 h-16 rounded-xl overflow-hidden border border-gray-200/90 bg-gray-50 shadow-xs shrink-0">
+                      <Image
+                        src={(DIVISION_META[activeCategory.id] || DIVISION_META["ai-development"]).image}
+                        alt={activeCategory.title}
+                        fill
+                        sizes="96px"
+                        className="object-cover object-center"
+                      />
+                    </div>
+                    <div className="min-w-0">
+                      <h3 className="font-heading text-base font-extrabold text-[#0B0F19] tracking-tight mb-0.5 truncate">
+                        {activeCategory.title}
+                      </h3>
+                      <p className="text-xs font-medium text-[#1F2937] line-clamp-2 max-w-lg leading-relaxed">
+                        {activeCategory.fullDescription}
+                      </p>
+                    </div>
                   </div>
                   <span className="hidden sm:inline-flex text-[11px] font-bold px-2.5 py-1 rounded-md bg-[#FFF5F6] text-[#C30A0F] border border-[#FECACA] shrink-0">
                     {activeCategory.subservices.length} Solutions
