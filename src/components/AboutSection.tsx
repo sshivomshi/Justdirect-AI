@@ -240,7 +240,7 @@ export const AboutSection: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Column: Mission Narrative & Story */}
-          <div className="lg:col-span-6 space-y-6">
+          <div className="lg:col-span-6 lg:-mt-5 space-y-6">
             <div className="theme-pill !normal-case tracking-normal !text-sm sm:!text-[15px] !px-4 !py-1.5 !font-heading !font-bold">
               <span>
                 justdirect<span className="text-[#C30A0F]">AI</span>
