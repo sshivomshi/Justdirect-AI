@@ -329,7 +329,7 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
 
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-3 mb-8 md:mb-10">
+        <div className="text-center max-w-3xl mx-auto space-y-3 mb-6 md:mb-8">
           <div className="theme-pill">
             <Sparkles className="w-3.5 h-3.5 text-[var(--color-emerald)]" />
             <span>Complete Technology Capabilities</span>
@@ -343,7 +343,11 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
             solutions from architecture blueprint to cloud launch and ongoing
             optimization.
           </p>
-          <div className="pt-2 flex flex-wrap items-center justify-center gap-2">
+        </div>
+
+        {/* Full-Width Edge-to-Edge Sector Pills */}
+        <div className="relative left-1/2 -translate-x-1/2 w-screen px-4 sm:px-6 lg:px-8 mb-8 md:mb-10">
+          <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
             {[
               { name: "FinTech", cls: "bg-blue-50 text-blue-900 border-blue-200/90 hover:bg-blue-100 hover:border-blue-300" },
               { name: "Healthcare", cls: "bg-teal-50 text-teal-900 border-teal-200/90 hover:bg-teal-100 hover:border-teal-300" },
@@ -365,7 +369,7 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
               <a
                 key={sector.name}
                 href="#about-sectors"
-                className={`text-[11.5px] font-semibold px-3 py-1 rounded-full border shadow-xs transition-all duration-200 hover:-translate-y-0.5 ${sector.cls}`}
+                className={`text-sm sm:text-[15px] font-heading font-bold px-5 py-2.5 rounded-full border shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${sector.cls}`}
               >
                 {sector.name}
               </a>
