@@ -342,12 +342,11 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
           </p>
         </div>
 
-        {/* Full-Width Edge-to-Edge Sector Pills */}
-        <div className="relative left-1/2 -translate-x-1/2 w-screen px-4 sm:px-6 lg:px-8 mb-8 md:mb-10">
+        {/* Full-Width Edge-to-Edge Sector Pills (2 Explicit Rows) */}
+        <div className="relative left-1/2 -translate-x-1/2 w-screen px-4 sm:px-6 lg:px-8 mb-8 md:mb-10 space-y-2.5 sm:space-y-3">
           <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
             {[
               { name: "FinTech", cls: "bg-blue-50 text-blue-900 border-blue-200/90 hover:bg-blue-100 hover:border-blue-300" },
-              { name: "Healthcare", cls: "bg-teal-50 text-teal-900 border-teal-200/90 hover:bg-teal-100 hover:border-teal-300" },
               { name: "E-Commerce", cls: "bg-rose-50 text-rose-900 border-rose-200/90 hover:bg-rose-100 hover:border-rose-300" },
               { name: "SaaS", cls: "bg-indigo-50 text-indigo-900 border-indigo-200/90 hover:bg-indigo-100 hover:border-indigo-300" },
               { name: "Logistics", cls: "bg-amber-50 text-amber-900 border-amber-200/90 hover:bg-amber-100 hover:border-amber-300" },
@@ -355,8 +354,21 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
               { name: "EdTech", cls: "bg-sky-50 text-sky-900 border-sky-200/90 hover:bg-sky-100 hover:border-sky-300" },
               { name: "Manufacturing", cls: "bg-slate-100 text-slate-900 border-slate-300/90 hover:bg-slate-200 hover:border-slate-400" },
               { name: "LegalTech", cls: "bg-purple-50 text-purple-900 border-purple-200/90 hover:bg-purple-100 hover:border-purple-300" },
-              { name: "Insurance", cls: "bg-cyan-50 text-cyan-900 border-cyan-200/90 hover:bg-cyan-100 hover:border-cyan-300" },
               { name: "Media & Gaming", cls: "bg-fuchsia-50 text-fuchsia-900 border-fuchsia-200/90 hover:bg-fuchsia-100 hover:border-fuchsia-300" },
+            ].map((sector) => (
+              <a
+                key={sector.name}
+                href="#about-sectors"
+                className={`text-sm sm:text-[15px] font-heading font-bold px-5 py-2.5 rounded-full border shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${sector.cls}`}
+              >
+                {sector.name}
+              </a>
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+            {[
+              { name: "Healthcare", cls: "bg-teal-50 text-teal-900 border-teal-200/90 hover:bg-teal-100 hover:border-teal-300" },
+              { name: "Insurance", cls: "bg-cyan-50 text-cyan-900 border-cyan-200/90 hover:bg-cyan-100 hover:border-cyan-300" },
               { name: "Hospitality", cls: "bg-pink-50 text-pink-900 border-pink-200/90 hover:bg-pink-100 hover:border-pink-300" },
               { name: "Energy", cls: "bg-emerald-50 text-emerald-900 border-emerald-200/90 hover:bg-emerald-100 hover:border-emerald-300" },
               { name: "Telecom", cls: "bg-sky-50 text-blue-900 border-sky-200/90 hover:bg-sky-100 hover:border-sky-300" },
